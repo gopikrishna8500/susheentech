@@ -873,7 +873,7 @@ export function AboutPage() {
                 <ContactRow
                   icon={Phone}
                   label="Phone"
-                  value={`Mobile: ${site.mobile} · Landline: ${site.landline}`}
+                  value={`Mobile1: ${site.Mobile1} · Mobile2: ${site.Mobile2}`}
                 />
 
                 <ContactRow

@@ -127,7 +127,7 @@ const submit = async (e: FormEvent<HTMLFormElement>) => {
     {
       icon: Phone,
       label: "Call Us",
-      value: `Mobile: ${site.mobile}\nLandline: ${site.landline}`,
+      value: `Mobile1: ${site.Mobile1}\nMobile2: ${site.Mobile2}`,
       number: "02",
     },
     {
@@ -145,7 +145,7 @@ const submit = async (e: FormEvent<HTMLFormElement>) => {
     {
       icon: Clock,
       label: "Business Hours",
-      value: "Monday – Saturday\n9:30 AM – 7:00 PM",
+      value: "Monday – Saturday\n9:30 AM – 6:00 PM",
       number: "05",
     },
   ];
@@ -645,7 +645,7 @@ const submit = async (e: FormEvent<HTMLFormElement>) => {
   }
 }
 
-/* Mobile adjustments */
+/* Mobile1 adjustments */
 
 @media (max-width: 480px) {
   .contact-network-node .contact-node-icon {
@@ -718,7 +718,7 @@ const submit = async (e: FormEvent<HTMLFormElement>) => {
                 </a>
 
                 <a
-                  href={`tel:${site.mobile}`}
+                  href={`tel:${site.Mobile1}`}
                   className="inline-flex items-center gap-3 px-7 py-4 rounded-xl bg-white border border-[#E5DED0] text-[#101D32] font-semibold text-sm hover:border-[#B88A3B] hover:bg-[#FBF9F4] transition-all duration-300"
                 >
                   <Phone className="w-4 h-4 text-[#B88A3B]" />
@@ -1221,7 +1221,7 @@ const submit = async (e: FormEvent<HTMLFormElement>) => {
               <div className="flex flex-wrap items-center justify-center gap-4 mt-9">
 
                 <a
-                  href={`tel:${site.mobile}`}
+                  href={`tel:${site.Mobile1}`}
                   className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-[#E8D5A3] text-[#101D32] font-bold hover:bg-white transition-all duration-300 shadow-xl hover:-translate-y-1"
                 >
                   <Phone className="w-5 h-5" />

@@ -397,7 +397,7 @@ export function ProductsPage() {
   const [error, setError] = useState("");
 
 const [selectedCategory, setSelectedCategory] = useState("All");
-const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
+const [Mobile1CategoriesOpen, setMobile1CategoriesOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [refresh, setRefresh] = useState(0);
 
@@ -529,13 +529,13 @@ const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const selectAllCategories = () => {
     setSelectedCategory("All");
     setSearch("");
-    setMobileCategoriesOpen(false);
+    setMobile1CategoriesOpen(false);
   };
 
   const selectMainCategory = (name: string) => {
     setSelectedCategory(name);
     setSearch("");
-    setMobileCategoriesOpen(false);
+    setMobile1CategoriesOpen(false);
   };
 
   const clearFilters = () => {
@@ -545,7 +545,7 @@ const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
   const hasActiveFilters =
     selectedCategory !== "All" || search.trim() !== "";
 
-  // Reusable category buttons for desktop and mobile
+  // Reusable category buttons for desktop and Mobile1
   const categoryButtons = (
     <>
       <button
@@ -713,14 +713,14 @@ const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
 
                {/* SIDEBAR + PRODUCTS */}
 
-        {/* MOBILE CATEGORY BUTTON */}
+        {/* Mobile1 CATEGORY BUTTON */}
         <div className="mb-4 lg:hidden">
           <button
             type="button"
-            onClick={() => setMobileCategoriesOpen(true)}
+            onClick={() => setMobile1CategoriesOpen(true)}
             className="flex w-full items-center justify-between rounded-xl border border-[#101D32]/10 bg-white px-4 py-3.5 text-sm font-extrabold text-[#101D32] shadow-sm"
-            aria-expanded={mobileCategoriesOpen}
-            aria-controls="mobile-product-categories"
+            aria-expanded={Mobile1CategoriesOpen}
+            aria-controls="Mobile1-product-categories"
           >
             <span className="flex items-center gap-2">
               <SlidersHorizontal className="h-4 w-4 text-[#B88A3B]" />
@@ -736,20 +736,20 @@ const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
           </button>
         </div>
 
-        {/* MOBILE SLIDE-OUT CATEGORY DRAWER */}
-        {mobileCategoriesOpen && (
+        {/* Mobile1 SLIDE-OUT CATEGORY DRAWER */}
+        {Mobile1CategoriesOpen && (
           <div className="fixed inset-0 z-[100] lg:hidden">
             {/* Background overlay */}
             <button
               type="button"
               aria-label="Close categories menu"
-              onClick={() => setMobileCategoriesOpen(false)}
+              onClick={() => setMobile1CategoriesOpen(false)}
               className="absolute inset-0 bg-[#101D32]/60"
             />
 
             {/* Slide-out panel */}
             <aside
-              id="mobile-product-categories"
+              id="Mobile1-product-categories"
               className="absolute left-0 top-0 flex h-full w-[min(88vw,360px)] flex-col bg-white shadow-2xl"
             >
               <div className="flex items-center justify-between bg-[#101D32] px-5 py-4">
@@ -763,7 +763,7 @@ const [mobileCategoriesOpen, setMobileCategoriesOpen] = useState(false);
 
                 <button
                   type="button"
-                  onClick={() => setMobileCategoriesOpen(false)}
+                  onClick={() => setMobile1CategoriesOpen(false)}
                   aria-label="Close categories"
                   className="rounded-lg p-2 text-white/80 transition hover:bg-white/10 hover:text-white"
                 >

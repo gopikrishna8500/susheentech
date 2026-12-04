@@ -115,7 +115,7 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   const createWhatsAppUrl = () => {
-    const rawNumber = String(site.whatsapp || site.mobile || "");
+    const rawNumber = String(site.whatsapp || site.Mobile1 || "");
     let whatsappNumber = rawNumber.replace(/\D/g, "");
 
     if (whatsappNumber.length === 10) {
@@ -138,7 +138,7 @@ export function ProductCard({ product }: { product: Product }) {
       "--------------------------",
       `Name: ${customerName.trim()}`,
       `Company: ${companyName.trim() || "Not provided"}`,
-      `Mobile: ${phone.trim()}`,
+      `Mobile1: ${phone.trim()}`,
       `Email: ${email.trim()}`,
       "",
       "REQUIREMENTS",
@@ -600,7 +600,7 @@ export function ProductCard({ product }: { product: Product }) {
                         htmlFor="enquiry-phone"
                         className="mb-2 block text-xs font-bold text-[#101D32]"
                       >
-                        Mobile Number *
+                        Mobile1 Number *
                       </label>
 
                       <input
@@ -610,7 +610,7 @@ export function ProductCard({ product }: { product: Product }) {
                         maxLength={20}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="Enter mobile number"
+                        placeholder="Enter Mobile1 number"
                         className="w-full rounded-lg border border-[#101D32]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#B88A3B]"
                       />
                     </div>

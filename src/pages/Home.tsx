@@ -50,60 +50,60 @@ const COLORS = {
 
 export function HomePage() {
   const { navigate } = useRouter();
-const [featured, setFeatured] = useState<Product[]>([]);
-const [topSelling, setTopSelling] = useState<Product[]>([]);
-const [loading, setLoading] = useState(true);
+  const [featured, setFeatured] = useState<Product[]>([]);
+  const [topSelling, setTopSelling] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
 
-useEffect(() => {
-  let active = true;
+  useEffect(() => {
+    let active = true;
 
-  (async () => {
-    try {
-      // Load products for the Popular Power Products section
-      const { data, error } = await supabase
-        .from("products")
-        .select("*")
-        .order("display_order", { ascending: true })
-        .limit(6);
-
-      if (!active) return;
-
-      if (error) {
-        console.error("Unable to load featured products:", error);
-      } else {
-        setFeatured((data as Product[]) ?? []);
-      }
-
-      // Load all three products for Top Selling Products
-      const { data: topSellingData, error: topSellingError } =
-        await supabase
+    (async () => {
+      try {
+        // Load products for the Popular Power Products section
+        const { data, error } = await supabase
           .from("products")
           .select("*")
-          .in("slug", [
-            "tall-tubular-batteries",
-            "dhu-series-1kva-1-5kva",
-            "nxhi-solar-off-grid-inverter",
-          ])
-          .order("display_order", { ascending: true });
+          .order("display_order", { ascending: true })
+          .limit(6);
 
-      if (!active) return;
+        if (!active) return;
 
-      if (topSellingError) {
-        console.error("Unable to load top selling products:", topSellingError);
-      } else {
-        setTopSelling((topSellingData as Product[]) ?? []);
+        if (error) {
+          console.error("Unable to load featured products:", error);
+        } else {
+          setFeatured((data as Product[]) ?? []);
+        }
+
+        // Load all three products for Top Selling Products
+        const { data: topSellingData, error: topSellingError } =
+          await supabase
+            .from("products")
+            .select("*")
+            .in("slug", [
+              "tall-tubular-batteries",
+              "dhu-series-1kva-1-5kva",
+              "nxhi-solar-off-grid-inverter",
+            ])
+            .order("display_order", { ascending: true });
+
+        if (!active) return;
+
+        if (topSellingError) {
+          console.error("Unable to load top selling products:", topSellingError);
+        } else {
+          setTopSelling((topSellingData as Product[]) ?? []);
+        }
+      } catch (error) {
+        console.error("Home page products error:", error);
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch (error) {
-      console.error("Home page products error:", error);
-    } finally {
-      if (active) setLoading(false);
-    }
-  })();
+    })();
 
-  return () => {
-    active = false;
-  };
-}, []);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const categories = [
     {
@@ -149,7 +149,7 @@ useEffect(() => {
 
 
 
- 
+
       {/* =====================================================
     PREMIUM STPS SHOWROOM HERO SECTION
 ===================================================== */}
@@ -246,7 +246,7 @@ useEffect(() => {
                   "Battery Systems",
                   "Inverters",
                   "Voltage Stabilizers",
-                  
+
                 ].map((item) => (
                   <span
                     key={item}
@@ -399,7 +399,7 @@ useEffect(() => {
           <div className="relative min-h-[340px] sm:min-h-[440px] lg:min-h-full overflow-hidden bg-[#192B46]">
 
             <img
-              src="https://www.voomstore.ci/81194-large_default/onduleur-monophase-itys-6kva-230v-on-line-batterie-ity3-tw060b.jpg"
+              src="/ups-server-room.png"
               alt="Online UPS power protection system in a server room"
               className="absolute inset-0 w-full h-full object-cover object-center"
               loading="eager"
@@ -437,84 +437,84 @@ useEffect(() => {
           STATS BAND
       ===================================================== */}
       <StatsBand />
-{/* =====================================================
+      {/* =====================================================
     FEATURED PRODUCTS
 ===================================================== */}
 
 
-{/* =====================================================
+      {/* =====================================================
     TOP SELLING PRODUCTS
 ===================================================== */}
 
-<section className="relative overflow-hidden bg-white py-20 md:py-28">
-  <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="relative overflow-hidden bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
 
-    <Reveal>
-      <SectionHeading
-        eyebrow="Customer Favourites"
-        title="Top Selling Products"
-        subtitle="Explore popular power backup and energy solutions selected for residential and commercial requirements."
-      />
-    </Reveal>
-{loading ? (
-  <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-    {[1, 2, 3].map((item) => (
-      <div
-        key={item}
-        className="h-80 bg-white border border-[#E9E3D8] animate-pulse"
-      />
-    ))}
-  </div>
-) : topSelling.length > 0 ? (
-      <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-        {topSelling.map((product, index) => (
-          <Reveal
-            key={product.id}
-            delay={`delay-${index + 1}`}
-            variant="up"
-          >
-            <ProductCard product={product} />
+          <Reveal>
+            <SectionHeading
+              eyebrow="Customer Favourites"
+              title="Top Selling Products"
+              subtitle="Explore popular power backup and energy solutions selected for residential and commercial requirements."
+            />
           </Reveal>
-        ))}
-      </div>
-    ) : (
-      <div className="mt-12 border border-[#E9E3D8] bg-white px-6 py-12 text-center">
-        <Battery className="mx-auto mb-4 h-10 w-10 text-[#B88A3B]" />
+          {loading ? (
+            <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3].map((item) => (
+                <div
+                  key={item}
+                  className="h-80 bg-white border border-[#E9E3D8] animate-pulse"
+                />
+              ))}
+            </div>
+          ) : topSelling.length > 0 ? (
+            <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {topSelling.map((product, index) => (
+                <Reveal
+                  key={product.id}
+                  delay={`delay-${index + 1}`}
+                  variant="up"
+                >
+                  <ProductCard product={product} />
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <div className="mt-12 border border-[#E9E3D8] bg-white px-6 py-12 text-center">
+              <Battery className="mx-auto mb-4 h-10 w-10 text-[#B88A3B]" />
 
-        <h3 className="text-lg font-bold text-[#101D32]">
-          Products Coming Soon
-        </h3>
+              <h3 className="text-lg font-bold text-[#101D32]">
+                Products Coming Soon
+              </h3>
 
-        <p className="mt-2 text-sm text-slate-500">
-          Please visit our product catalogue or contact our team.
-        </p>
+              <p className="mt-2 text-sm text-slate-500">
+                Please visit our product catalogue or contact our team.
+              </p>
 
-        <button
-          type="button"
-          onClick={() => navigate("/products")}
-          className="mt-5 inline-flex items-center gap-2 bg-[#101D32] px-6 py-3 text-sm font-bold text-[#E8D5A3] hover:bg-[#192B46]"
-        >
-          Explore Products
-          <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
-    )}
+              <button
+                type="button"
+                onClick={() => navigate("/products")}
+                className="mt-5 inline-flex items-center gap-2 bg-[#101D32] px-6 py-3 text-sm font-bold text-[#E8D5A3] hover:bg-[#192B46]"
+              >
+                Explore Products
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
 
-    <Reveal variant="up">
-      <div className="mt-12 text-center">
-        <button
-          type="button"
-          onClick={() => navigate("/products")}
-          className="inline-flex items-center gap-3 border border-[#101D32] px-8 py-4 text-sm font-bold text-[#101D32] transition-all duration-300 hover:bg-[#101D32] hover:text-[#E8D5A3]"
-        >
-          View Complete Product Catalogue
-          <ArrowRight className="h-4 w-4" />
-        </button>
-      </div>
-    </Reveal>
+          <Reveal variant="up">
+            <div className="mt-12 text-center">
+              <button
+                type="button"
+                onClick={() => navigate("/products")}
+                className="inline-flex items-center gap-3 border border-[#101D32] px-8 py-4 text-sm font-bold text-[#101D32] transition-all duration-300 hover:bg-[#101D32] hover:text-[#E8D5A3]"
+              >
+                View Complete Product Catalogue
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </Reveal>
 
-  </div>
-</section>
+        </div>
+      </section>
 
       {/* =====================================================
           CATEGORIES

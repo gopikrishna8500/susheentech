@@ -1,10 +1,14 @@
+
 import { useEffect, useState } from "react";
+
 import { RouterProvider, useRouter } from "@/lib/router";
 import { CartProvider } from "@/lib/cart";
+
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CartDrawer } from "@/components/CartDrawer";
+import { CartDrawer, CheckoutPage } from "@/components/CartDrawer";
 import { FloatingContact } from "@/components/FloatingContact";
+
 import { HomePage } from "@/pages/Home";
 import { ProductsPage } from "@/pages/Products";
 import { ProductDetailPage } from "@/pages/ProductDetail";
@@ -12,28 +16,83 @@ import { AboutPage } from "@/pages/About";
 import { ServicesPage } from "@/pages/Services";
 import { ContactPage } from "@/pages/Contact";
 import { BlogsPage } from "@/pages/BlogsPage";
-import { CheckoutPage } from "@/components/CartDrawer";
+
+import HBLVRLA12VPage from "@/pages/products/HBLVRLA12VPage";
+import AmaronQuantaPage from "@/pages/products/AmaronQuantaPage";
+import ExidePowersafePlusPage from "@/pages/products/ExidePowersafePlusPage";
+
+import AlfaOnlineSolarPCUPage from "@/pages/products/AlfaOnlineSolarPCUPage";
+import MarsOnlineSolarPCUPage from "@/pages/products/MarsOnlineSolarPCUPage";
+import StarOnlineSolarPCUPage from "@/pages/products/StarOnlineSolarPCUPage";
+
 function Routes() {
   const { path } = useRouter();
   const clean = path.split("?")[0];
-  if (clean === "/") return <HomePage />;
 
-  if (clean === "/products") return <ProductsPage />;
+  // HOME
+  if (clean === "/") {
+    return <HomePage />;
+  }
 
+  // PRODUCTS MAIN PAGE
+  if (clean === "/products") {
+    return <ProductsPage />;
+  }
+
+  // DEDICATED BATTERY PAGES
+  if (clean === "/products/hbl-vrla-12v") {
+    return <HBLVRLA12VPage />;
+  }
+  
+
+  if (clean === "/products/amaron-quanta") {
+    return <AmaronQuantaPage />;
+  }
+
+  if (clean === "/products/exide-powersafe-plus") {
+    return <ExidePowersafePlusPage />;
+  }
+if (clean === "/products/alfa-online-solar-pcu") {
+  return <AlfaOnlineSolarPCUPage />;
+}
+if (clean === "/products/mars-online-solar-pcu") {
+  return <MarsOnlineSolarPCUPage />;
+}
+
+if (clean === "/products/star-online-solar-pcu") {
+  return <StarOnlineSolarPCUPage />;
+}
+  // GENERAL PRODUCT DETAILS
   if (clean.startsWith("/products/")) {
     return <ProductDetailPage slug={clean.split("/")[2]} />;
   }
 
-  if (clean === "/about") return <AboutPage />;
+  // ABOUT
+  if (clean === "/about") {
+    return <AboutPage />;
+  }
 
-  if (clean === "/services") return <ServicesPage />;
+  // SERVICES
+  if (clean === "/services") {
+    return <ServicesPage />;
+  }
 
-  if (clean === "/blogs") return <BlogsPage />;
+  // BLOGS
+  if (clean === "/blogs") {
+    return <BlogsPage />;
+  }
 
-  if (clean === "/contact") return <ContactPage />;
+  // CONTACT
+  if (clean === "/contact") {
+    return <ContactPage />;
+  }
 
-  if (clean === "/checkout") return <CheckoutPage />;
+  // CHECKOUT
+  if (clean === "/checkout") {
+    return <CheckoutPage />;
+  }
 
+  // PAGE NOT FOUND
   return (
     <div className="pt-32 pb-20 min-h-screen text-center bg-white">
       <h1 className="text-3xl font-bold text-[#101D32]">
@@ -75,6 +134,7 @@ export default function App() {
     <RouterProvider>
       <CartProvider>
         <div className="min-h-screen bg-white text-[#101D32] font-sans antialiased">
+
           <Navbar />
 
           <PageWrapper>
@@ -83,10 +143,10 @@ export default function App() {
 
           <Footer />
 
-          {/* Floating WhatsApp and Call buttons on every page */}
           <FloatingContact />
 
           <CartDrawer />
+
         </div>
       </CartProvider>
     </RouterProvider>

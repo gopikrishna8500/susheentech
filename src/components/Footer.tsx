@@ -156,11 +156,11 @@ export function Footer() {
                   </p>
 
                   <p className="text-slate-400 text-sm leading-6 break-words">
-                    Mobile: {site.mobile}
+                    Mobile1: {site.Mobile1}
                   </p>
 
                   <p className="text-slate-400 text-sm leading-6 break-words">
-                    Landline: {site.landline}
+                    Mobile2: {site.Mobile2}
                   </p>
                 </div>
               </li>

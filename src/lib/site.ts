@@ -9,9 +9,9 @@ export const site = {
   address:
     "12-1-508/39, Laxmi Nagar, North Lallaguda, Secunderabad, 500017, TS, India",
 
-  mobile: "9701803035",
-  landline: "4035912400",
-  whatsapp: "919701803035",
+  Mobile1: "+91 9701803035",
+  Mobile2: "+91 9347060861",
+  whatsapp: "+91 9701803035",
 
   emails: [
     "susheentech@live.com",
