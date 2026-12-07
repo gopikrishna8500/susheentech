@@ -22,7 +22,7 @@ import {
   Wifi,
   CheckCircle2,
   Award,
-  ChevronRight,
+  Sun,
 } from "lucide-react";
 
 import { supabase, type Product } from "@/lib/supabase";
@@ -40,70 +40,117 @@ import { Reveal, AnimatedCounter } from "@/lib/useReveal";
    Soft Background: #F7F5F0
 ========================================================= */
 
-const COLORS = {
-  navy: "#101D32",
-  deepNavy: "#192B46",
-  gold: "#B88A3B",
-  champagne: "#E8D5A3",
-  background: "#F7F5F0",
-};
+
+const popularPowerProducts = [
+  {
+    name: "DOU Series Online UPS",
+    category: "Online UPS",
+    capacity: "1kVA – 3kVA",
+    description: "Reliable online power protection for critical equipment and business applications.",
+    icon: Power,
+    href: "https://www.numaxups.co.in/products/DOU%20Series%20(RT)LI%20(1kVA-3kVA)/69aa7e3645a6df5f838829ba",
+    external: true,
+  },
+  {
+    name: "NX890 A Online UPS",
+    category: "Online UPS",
+    capacity: "10kVA – 120kVA",
+    description: "High-capacity online UPS solutions for demanding commercial and industrial applications.",
+    icon: Server,
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx890%20A(10kVA-120kVA)(3%3A3)/67d7e94be01be48a01cedc94",
+    external: true,
+  },
+  {
+    name: "Alfa Online Solar PCU",
+    category: "Solar PCU",
+    capacity: "Solar Power Solution",
+    description: "Solar power conversion solutions designed for dependable backup and energy management.",
+    icon: Zap,
+    href: "/products/alfa-online-solar-pcu",
+    external: false,
+  },
+  {
+    name: "Mars Online Solar PCU",
+    category: "Solar PCU",
+    capacity: "5kVA – 20kVA",
+    description: "Solar PCU range for residential and commercial power requirements.",
+    icon: Sun,
+    href: "/products/mars-online-solar-pcu",
+    external: false,
+  },
+  {
+    name: "HBL VRLA 12V",
+    category: "Battery",
+    capacity: "12V VRLA Battery",
+    description: "Sealed maintenance-free battery solutions for UPS and backup applications.",
+    icon: Battery,
+    href: "/products/hbl-vrla-12v",
+    external: false,
+  },
+  {
+    name: "Exide Powersafe Plus",
+    category: "Battery",
+    capacity: "12V VRLA Battery",
+    description: "Maintenance-free VRLA battery solutions for institutional UPS applications.",
+    icon: Battery,
+    href: "/products/exide-powersafe-plus",
+    external: false,
+  },
+  {
+    name: "Amaron Quanta",
+    category: "Battery",
+    capacity: "12V VRLA Battery",
+    description: "Industrial SMF battery solutions designed for UPS and high-performance applications.",
+    icon: Battery,
+    href: "/products/amaron-quanta",
+    external: false,
+  },
+];
 
 export function HomePage() {
   const { navigate } = useRouter();
-  const [featured, setFeatured] = useState<Product[]>([]);
   const [topSelling, setTopSelling] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    let active = true;
+  
+useEffect(() => {
+  let active = true;
 
-    (async () => {
-      try {
-        // Load products for the Popular Power Products section
-        const { data, error } = await supabase
-          .from("products")
-          .select("*")
-          .order("display_order", { ascending: true })
-          .limit(6);
+  const loadTopSellingProducts = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .in("slug", [
+          "tall-tubular-batteries",
+          "dhu-series-1kva-1-5kva",
+          "nxhi-solar-off-grid-inverter",
+        ])
+        .order("display_order", { ascending: true });
 
-        if (!active) return;
+      if (!active) return;
 
-        if (error) {
-          console.error("Unable to load featured products:", error);
-        } else {
-          setFeatured((data as Product[]) ?? []);
-        }
-
-        // Load all three products for Top Selling Products
-        const { data: topSellingData, error: topSellingError } =
-          await supabase
-            .from("products")
-            .select("*")
-            .in("slug", [
-              "tall-tubular-batteries",
-              "dhu-series-1kva-1-5kva",
-              "nxhi-solar-off-grid-inverter",
-            ])
-            .order("display_order", { ascending: true });
-
-        if (!active) return;
-
-        if (topSellingError) {
-          console.error("Unable to load top selling products:", topSellingError);
-        } else {
-          setTopSelling((topSellingData as Product[]) ?? []);
-        }
-      } catch (error) {
-        console.error("Home page products error:", error);
-      } finally {
-        if (active) setLoading(false);
+      if (error) {
+        console.error("Unable to load top selling products:", error);
+      } else {
+        setTopSelling((data as Product[]) ?? []);
       }
-    })();
+    } catch (error) {
+      console.error("Home page products error:", error);
+    } finally {
+      if (active) {
+        setLoading(false);
+      }
+    }
+  };
 
-    return () => {
-      active = false;
-    };
-  }, []);
+  loadTopSellingProducts();
+
+  return () => {
+    active = false;
+  };
+}, []);
+
 
   const categories = [
     {
@@ -588,71 +635,124 @@ export function HomePage() {
       {/* =====================================================
           FEATURED PRODUCTS
       ===================================================== */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      
+{/* =====================================================
+    POPULAR POWER PRODUCTS
+===================================================== */}
 
-          <div className="flex items-end justify-between flex-wrap gap-5 mb-12">
-            <Reveal variant="left">
-              <SectionHeading
-                eyebrow="Selected Products"
-                title="Popular Power Products"
-                subtitle="Explore selected products from our power solutions range."
-                align="left"
-              />
-            </Reveal>
+<section className="relative overflow-hidden bg-[#F7F5F0] py-20 md:py-28">
+  <div className="max-w-7xl mx-auto px-5 sm:px-8">
 
-            <Reveal variant="right">
-              <button
-                onClick={() => navigate("/products")}
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#A47B36] hover:text-[#101D32] transition-colors"
-              >
-                View All Products
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </Reveal>
-          </div>
+    <Reveal>
+      <SectionHeading
+        eyebrow="Our Product Collection"
+        title="Popular Power Products"
+        subtitle="Explore our range of trusted UPS systems, solar power solutions and industrial batteries for residential, commercial and industrial applications."
+      />
+    </Reveal>
 
-          {loading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[...Array(6)].map((_, index) => (
-                <div
-                  key={index}
-                  className="h-80 rounded-sm bg-[#F1EEE7] animate-pulse"
-                />
-              ))}
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-14">
+
+      {popularPowerProducts.map((product, index) => {
+  const ProductIcon = product.icon;
+
+  return (
+    <Reveal
+      key={product.name}
+      delay={`delay-${(index % 3) + 1}`}
+      variant="up"
+    >
+          <button
+            type="button"
+            onClick={() => {
+              if (product.external) {
+                window.open(
+                  product.href,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+              } else {
+                navigate(product.href);
+              }
+            }}
+            className="group w-full h-full text-left bg-white border border-[#E8E1D5] hover:border-[#B88A3B] shadow-sm hover:shadow-xl hover:shadow-[#101D32]/10 transition-all duration-500 overflow-hidden"
+          >
+
+            {/* PRODUCT VISUAL */}
+            <div className="relative h-56 overflow-hidden bg-gradient-to-br from-[#101D32] to-[#263D5C] flex items-center justify-center">
+
+              <div className="absolute w-48 h-48 rounded-full border border-[#E8D5A3]/20 group-hover:scale-125 transition-transform duration-700" />
+
+              <div className="absolute w-36 h-36 rounded-full border border-[#E8D5A3]/20 group-hover:scale-110 transition-transform duration-700" />
+
+              <div className="relative z-10 w-24 h-24 rounded-2xl border border-[#E8D5A3]/40 bg-white/10 backdrop-blur-sm flex items-center justify-center shadow-2xl group-hover:-translate-y-2 transition-transform duration-500">
+
+<ProductIcon className="w-12 h-12 text-[#E8D5A3]" />
+              </div>
+
+              <span className="absolute top-5 left-5 bg-[#E8D5A3] text-[#101D32] text-[10px] font-extrabold uppercase tracking-wider px-3 py-2">
+                {product.category}
+              </span>
+
+              <span className="absolute bottom-5 right-5 text-white/60 text-xs font-semibold tracking-wider">
+                {product.capacity}
+              </span>
+
+              <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#E8D5A3] to-transparent" />
+
             </div>
-          ) : featured.length > 0 ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featured.map((product, index) => (
-                <Reveal
-                  key={product.id}
-                  delay={`delay-${(index % 3) + 1}`}
-                  variant="up"
-                >
-                  <ProductCard product={product} />
-                </Reveal>
-              ))}
-            </div>
-          ) : (
-            <div className="text-center py-16 bg-white border border-[#E9E3D8]">
-              <Power className="w-10 h-10 text-[#B88A3B] mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-[#101D32]">
-                Products Coming Soon
+
+            {/* PRODUCT DETAILS */}
+            <div className="p-6">
+
+              <h3 className="text-lg font-bold text-[#101D32] group-hover:text-[#A47B36] transition-colors">
+                {product.name}
               </h3>
-              <p className="text-sm text-slate-500 mt-2">
-                Please visit our products page or contact us for assistance.
-              </p>
-              <button
-                onClick={() => navigate("/contact")}
-                className="mt-5 text-sm font-bold text-[#A47B36] hover:text-[#101D32]"
-              >
-                Contact Us <ArrowRight className="inline w-4 h-4 ml-1" />
-              </button>
-            </div>
-          )}
 
-        </div>
-      </section>
+              <p className="text-sm text-slate-500 leading-7 mt-3 min-h-[84px]">
+                {product.description}
+              </p>
+
+              <div className="flex items-center justify-between mt-5 pt-5 border-t border-[#EEEAE1]">
+
+                <span className="text-xs font-extrabold uppercase tracking-wider text-[#A47B36]">
+                  View Product
+                </span>
+
+                <span className="w-9 h-9 flex items-center justify-center bg-[#101D32] text-[#E8D5A3] group-hover:bg-[#B88A3B] group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+
+              </div>
+
+            </div>
+
+          </button>
+          </Reveal>
+  );
+})}
+
+    </div>
+
+    {/* VIEW ALL PRODUCTS */}
+    <Reveal variant="up">
+      <div className="mt-14 text-center">
+
+        <button
+          type="button"
+          onClick={() => navigate("/products")}
+          className="inline-flex items-center gap-3 px-9 py-4 bg-[#101D32] text-[#E8D5A3] text-sm font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-300 shadow-lg"
+        >
+          Explore Complete Product Catalogue
+          <ArrowRight className="w-5 h-5" />
+        </button>
+
+      </div>
+    </Reveal>
+
+  </div>
+</section>
+
 
       {/* =====================================================
           INDUSTRIES

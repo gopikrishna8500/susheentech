@@ -145,7 +145,8 @@ export default function HBLVRLA12VPage() {
 
               <a
                 href={brochureUrl}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-6 w-full flex items-center justify-center gap-3 px-5 py-4 bg-[#101D32] text-[#E8D5A3] rounded-lg font-extrabold text-sm sm:text-base tracking-wide hover:bg-[#B88A3B] hover:text-white transition-all duration-300 shadow-md"
               >
                 <Download className="w-5 h-5" />

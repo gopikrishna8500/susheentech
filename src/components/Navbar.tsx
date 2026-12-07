@@ -128,6 +128,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileSolarOpen, setMobileSolarOpen] = useState<string | null>(null);
+  const [activeProductCategory, setActiveProductCategory] = useState<
+    "onlineUPS" | "solarPCU" | "batteries"
+  >("onlineUPS");
+  const [desktopProductsOpen, setDesktopProductsOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -143,6 +147,7 @@ export function Navbar() {
     setMenuOpen(false);
     setMobileProductsOpen(false);
     setMobileSolarOpen(null);
+    setDesktopProductsOpen(false);
   };
 
   const isActive = (linkPath: string) =>
@@ -156,11 +161,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(16,29,50,0.12)]"
-          : "bg-white shadow-[0_3px_15px_rgba(16,29,50,0.05)]"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
+        ? "bg-white/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(16,29,50,0.12)]"
+        : "bg-white shadow-[0_3px_15px_rgba(16,29,50,0.05)]"
+        }`}
     >
       {/* TOP CONTACT BAR */}
 
@@ -230,189 +234,279 @@ export function Navbar() {
           </span>
         </button>
 
+
         {/* DESKTOP NAVIGATION */}
 
         <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-
           {navLinks.map((link) => {
             if (link.label.toLowerCase() === "products") {
               return (
-                <div key={link.path} className="relative group">
-
+                <div
+                  key={link.path}
+                  className="relative"
+                  onMouseEnter={() => setDesktopProductsOpen(true)}
+                  onMouseLeave={() => setDesktopProductsOpen(false)}
+                >
                   <button
-                    onClick={() => go(link.path)}
-                    className={`flex items-center gap-1 px-3 xl:px-4 py-4 text-sm font-bold tracking-wide transition-colors ${
-                      isActive(link.path) || isBatteryActive
-                        ? "text-[#B88A3B]"
-                        : "text-[#192B46] hover:text-[#B88A3B]"
-                    }`}
+                    onClick={() => go("/products")}
+                    onMouseEnter={() => setDesktopProductsOpen(true)}
+                    className={`flex items-center gap-1 px-3 xl:px-4 py-4 text-sm font-bold tracking-wide transition-colors ${isActive("/products") || isBatteryActive
+                      ? "text-[#B88A3B]"
+                      : "text-[#192B46] hover:text-[#B88A3B]"
+                      }`}
                   >
                     {link.label}
-                    <ChevronDown className="w-4 h-4 transition-transform duration-300 group-hover:rotate-180" />
+
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-300 ${desktopProductsOpen ? "rotate-180" : ""
+                        }`}
+                    />
                   </button>
 
                   {/* PRODUCTS MEGA MENU */}
 
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[1080px] max-w-[95vw] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                  <div
+                    className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[1080px] max-w-[95vw] transition-all duration-300 z-50 ${desktopProductsOpen
+                      ? "opacity-100 visible"
+                      : "opacity-0 invisible"
+                      }`}
+                  >
+                    <div className="bg-white rounded-2xl shadow-[0_20px_60px_rgba(16,29,50,0.18)] border border-[#B88A3B]/25 overflow-hidden">
+                      <div className="flex min-h-[440px]">
 
-                    <div className="bg-white rounded-2xl shadow-[0_20px_60px_rgba(16,29,50,0.18)] border border-[#B88A3B]/25 p-7">
+                        {/* LEFT SIDEBAR */}
 
-                      <div className="grid grid-cols-[1.45fr_1fr_0.85fr] gap-7">
+                        <div className="w-[245px] shrink-0 bg-[#101D32] p-5">
+                          <h3 className="text-[#E8D5A3] text-xs font-extrabold tracking-[0.18em] uppercase mb-5 px-3">
+                            Product Categories
+                          </h3>
 
-                        {/* ONLINE UPS */}
+                          <div className="space-y-2">
+                            <button
+                              onClick={() => setActiveProductCategory("onlineUPS")}
+                              className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "onlineUPS"
+                                ? "bg-[#B88A3B] text-white shadow-lg"
+                                : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                }`}
+                            >
+                              <span className="flex items-center gap-3">
+                                <Zap className="w-5 h-5 shrink-0" />
+                                <span className="text-sm font-bold">Online UPS</span>
+                              </span>
+                              <ChevronRight className="w-4 h-4 shrink-0" />
+                            </button>
 
-                        <div>
-                          <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[#B88A3B]/40">
-                            <span className="w-10 h-10 rounded-xl bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
-                              <Zap className="w-5 h-5" />
-                            </span>
+                            <button
+                              onClick={() => setActiveProductCategory("solarPCU")}
+                              className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "solarPCU"
+                                ? "bg-[#B88A3B] text-white shadow-lg"
+                                : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                }`}
+                            >
+                              <span className="flex items-center gap-3">
+                                <Sun className="w-5 h-5 shrink-0" />
+                                <span className="text-sm font-bold">
+                                  UTL Online Solar PCU
+                                </span>
+                              </span>
+                              <ChevronRight className="w-4 h-4 shrink-0" />
+                            </button>
 
-                            <div>
-                              <h3 className="text-[#101D32] font-extrabold text-base tracking-wide uppercase">
-                                Online UPS
-                              </h3>
-                              <p className="text-[11px] text-gray-500 font-medium mt-0.5">
-                                Reliable Power Protection
-                              </p>
-                            </div>
+                            <button
+                              onClick={() => setActiveProductCategory("batteries")}
+                              className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "batteries"
+                                ? "bg-[#B88A3B] text-white shadow-lg"
+                                : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                }`}
+                            >
+                              <span className="flex items-center gap-3">
+                                <BatteryCharging className="w-5 h-5 shrink-0" />
+                                <span className="text-sm font-bold">Batteries</span>
+                              </span>
+                              <ChevronRight className="w-4 h-4 shrink-0" />
+                            </button>
                           </div>
 
-                          <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-                            {onlineUPS.map((product) => (
-                              <a
-                                key={product.url}
-                                href={product.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-start gap-2 py-2 text-[12px] leading-relaxed font-semibold text-[#192B46] hover:text-[#B88A3B] transition-colors group/item"
-                              >
-                                <ChevronRight className="w-4 h-4 mt-0.5 shrink-0 text-[#B88A3B] group-hover/item:translate-x-1 transition-transform" />
-                                <span>{product.label}</span>
-                              </a>
-                            ))}
+                          <div className="mt-10 px-3">
+                            <p className="text-[#E8D5A3] text-[11px] font-bold tracking-wider">
+                              SUSHEEN TECHNO
+                            </p>
+                            <p className="text-white/50 text-[10px] mt-1">
+                              House of Power Devices
+                            </p>
                           </div>
                         </div>
 
-                        {/* SOLAR PCU */}
+                        {/* RIGHT CONTENT AREA */}
 
-                        <div>
-                          <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[#B88A3B]/40">
-                            <span className="w-10 h-10 rounded-xl bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
-                              <Sun className="w-5 h-5" />
-                            </span>
+                        <div className="flex-1 p-7 min-w-0">
 
+                          {/* ONLINE UPS CONTENT */}
+
+                          {activeProductCategory === "onlineUPS" && (
                             <div>
-                              <h3 className="text-[#101D32] font-extrabold text-base tracking-wide uppercase">
-                                UTL Online Solar PCU
-                              </h3>
-                              <p className="text-[11px] text-gray-500 font-medium mt-0.5">
-                                Solar Power Solutions
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="space-y-4">
-                            {solarPCU.map((product) => (
-                              <div key={product.label}>
-                                <a
-                                  href={product.url}
-                                  onClick={(e) => {
-                                    if (product.url.startsWith("/")) {
-                                      e.preventDefault();
-                                      go(product.url);
-                                    }
-                                  }}
-                                  className="flex items-center justify-between gap-2 py-3 px-3 rounded-lg bg-[#101D32]/[0.04] text-[#192B46] font-bold text-[13px] hover:bg-[#101D32] hover:text-[#E8D5A3] transition-all"
-                                >
-                                  {product.label}
-                                  <ChevronRight className="w-4 h-4 shrink-0" />
-                                </a>
-
-                                {product.variations && (
-                                  <div className="mt-3">
-                                    <p className="text-[10px] text-[#192B46]/60 font-bold tracking-wider mb-2">
-                                      CAPACITY
-                                    </p>
-
-                                    <div className="grid grid-cols-4 gap-1.5">
-                                      {product.variations.map((variation) => (
-                                        <button
-                                          key={variation}
-                                          onClick={() =>
-                                            go(`${product.url}/${variation}`)
-                                          }
-                                          className="text-center py-2 rounded-md border border-[#B88A3B]/40 text-xs font-extrabold text-[#192B46] hover:bg-[#B88A3B] hover:text-white transition-all"
-                                        >
-                                          {variation}
-                                        </button>
-                                      ))}
-                                    </div>
-                                  </div>
-                                )}
+                              <div className="flex items-center justify-between border-b border-[#B88A3B]/30 pb-4 mb-5">
+                                <div>
+                                  <h3 className="text-[#101D32] text-lg font-extrabold">
+                                    Online UPS
+                                  </h3>
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    Reliable Power Protection Solutions
+                                  </p>
+                                </div>
+                                <Zap className="w-8 h-8 text-[#B88A3B]" />
                               </div>
-                            ))}
-                          </div>
-                        </div>
 
-                        {/* BATTERIES */}
-
-                        <div>
-                          <div className="flex items-center gap-3 mb-5 pb-4 border-b border-[#B88A3B]/40">
-                            <span className="w-10 h-10 rounded-xl bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
-                              <BatteryCharging className="w-5 h-5" />
-                            </span>
-
-                            <div>
-                              <h3 className="text-[#101D32] font-extrabold text-base tracking-wide uppercase">
-                                Batteries
-                              </h3>
-                              <p className="text-[11px] text-gray-500 font-medium mt-0.5">
-                                VRLA Battery Range
-                              </p>
+                              <div className="grid grid-cols-2 gap-x-5 gap-y-2">
+                                {onlineUPS.map((product) => (
+                                  <a
+                                    key={product.url}
+                                    href={product.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-start gap-2 p-3 rounded-lg text-[12px] leading-relaxed font-semibold text-[#192B46] hover:bg-[#101D32]/[0.05] hover:text-[#B88A3B] transition-all"
+                                  >
+                                    <ChevronRight className="w-4 h-4 mt-0.5 shrink-0 text-[#B88A3B]" />
+                                    <span>{product.label}</span>
+                                  </a>
+                                ))}
+                              </div>
                             </div>
+                          )}
+
+                          {/* SOLAR PCU CONTENT */}
+
+                          {activeProductCategory === "solarPCU" && (
+                            <div>
+                              <div className="flex items-center justify-between border-b border-[#B88A3B]/30 pb-4 mb-5">
+                                <div>
+                                  <h3 className="text-[#101D32] text-lg font-extrabold">
+                                    UTL Online Solar PCU
+                                  </h3>
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    Advanced Solar Power Conditioning Units
+                                  </p>
+                                </div>
+                                <Sun className="w-8 h-8 text-[#B88A3B]" />
+                              </div>
+
+                              <div className="space-y-4">
+                                {solarPCU.map((product) => (
+                                  <div
+                                    key={product.label}
+                                    className="p-4 rounded-xl border border-[#101D32]/10 hover:border-[#B88A3B]/50 transition-all"
+                                  >
+                                    <div className="flex items-center justify-between gap-3">
+                                      <div>
+                                        <h4 className="text-sm font-extrabold text-[#192B46]">
+                                          {product.label}
+                                        </h4>
+                                        <p className="text-[11px] text-gray-500 mt-1">
+                                          UTL Solar Power Solutions
+                                        </p>
+                                      </div>
+
+                                      <button
+                                        onClick={() => go(product.url)}
+                                        className="shrink-0 flex items-center gap-1 text-xs font-bold text-[#B88A3B] hover:text-[#101D32]"
+                                      >
+                                        View Product
+                                        <ArrowRight className="w-4 h-4" />
+                                      </button>
+                                    </div>
+
+                                    {product.variations && (
+                                      <div className="mt-4">
+                                        <p className="text-[10px] text-gray-500 font-extrabold tracking-wider mb-2">
+                                          AVAILABLE CAPACITIES (KVA)
+                                        </p>
+
+                                        <div className="flex flex-wrap gap-2">
+                                          {product.variations.map((variation) => (
+                                            <button
+                                              key={variation}
+                                              onClick={() =>
+                                                go(`${product.url}/${variation}`)
+                                              }
+                                              className="min-w-[48px] px-3 py-2 rounded-lg border border-[#B88A3B]/40 text-xs font-extrabold text-[#192B46] hover:bg-[#B88A3B] hover:text-white transition-all"
+                                            >
+                                              {variation}
+                                            </button>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* BATTERIES CONTENT */}
+
+                          {activeProductCategory === "batteries" && (
+                            <div>
+                              <div className="flex items-center justify-between border-b border-[#B88A3B]/30 pb-4 mb-5">
+                                <div>
+                                  <h3 className="text-[#101D32] text-lg font-extrabold">
+                                    Batteries
+                                  </h3>
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    Industrial and UPS Battery Solutions
+                                  </p>
+                                </div>
+                                <BatteryCharging className="w-8 h-8 text-[#B88A3B]" />
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-4">
+                                {batteries.map((battery) => (
+                                  <button
+                                    key={battery.url}
+                                    onClick={() => go(battery.url)}
+                                    className="group/battery w-full text-left flex items-center gap-3 p-4 rounded-xl border border-[#101D32]/10 hover:border-[#B88A3B]/60 hover:bg-[#101D32]/[0.04] transition-all"
+                                  >
+                                    <span className="w-11 h-11 shrink-0 rounded-xl bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
+                                      <BatteryCharging className="w-5 h-5" />
+                                    </span>
+
+                                    <span className="flex-1 min-w-0">
+                                      <span className="block text-sm font-extrabold text-[#192B46] group-hover/battery:text-[#B88A3B] transition-colors">
+                                        {battery.label}
+                                      </span>
+                                      <span className="block text-[11px] text-gray-500 mt-1">
+                                        View Product Details
+                                      </span>
+                                    </span>
+
+                                    <ChevronRight className="w-4 h-4 shrink-0 text-[#B88A3B] group-hover/battery:translate-x-1 transition-transform" />
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* BOTTOM FOOTER */}
+                          {/* VIEW ALL PRODUCTS */}
+
+                          <button
+                            onClick={() => go("/products")}
+                            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#101D32] px-5 py-3.5 text-sm font-extrabold text-[#E8D5A3] transition-all hover:bg-[#B88A3B] hover:text-white"
+                          >
+                            View All Products
+                            <ArrowRight className="w-4 h-4" />
+                          </button>
+
+                          <div className="mt-7 pt-4 border-t border-[#101D32]/10 flex items-center justify-between gap-3">
+                            <p className="text-xs text-[#192B46]/65 font-medium">
+                              Complete Power Backup & Energy Solutions
+                            </p>
+                            <span className="text-[10px] font-extrabold text-[#B88A3B] tracking-wide">
+                              SUSHEEN TECHNO POWER SYSTEMS
+                            </span>
                           </div>
 
-                          <div className="space-y-3">
-                            {batteries.map((battery) => (
-                              <button
-                                key={battery.url}
-                                onClick={() => go(battery.url)}
-                                className="group/battery w-full text-left flex items-center gap-3 p-3 rounded-xl border border-[#101D32]/10 hover:border-[#B88A3B]/60 hover:bg-[#101D32]/[0.04] transition-all"
-                              >
-                                <span className="w-9 h-9 shrink-0 rounded-lg bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
-                                  <BatteryCharging className="w-4 h-4" />
-                                </span>
-
-                                <span className="flex-1">
-                                  <span className="block text-[12px] font-extrabold text-[#192B46] group-hover/battery:text-[#B88A3B] transition-colors">
-                                    {battery.label}
-                                  </span>
-                                  <span className="block text-[10px] text-gray-500 font-medium mt-1">
-                                    VRLA • 12V
-                                  </span>
-                                </span>
-
-                                <ChevronRight className="w-4 h-4 text-[#B88A3B] group-hover/battery:translate-x-1 transition-transform" />
-                              </button>
-                            ))}
-                          </div>
                         </div>
-
                       </div>
-
-                      {/* MENU FOOTER */}
-
-                      <div className="mt-7 pt-5 border-t border-[#101D32]/10 flex items-center justify-between">
-                        <p className="text-xs text-[#192B46]/65 font-medium">
-                          Complete Power Backup & Energy Solutions
-                        </p>
-
-                        <span className="text-xs font-extrabold text-[#B88A3B] flex items-center gap-2">
-                          SUSHEEN TECHNO POWER SYSTEMS
-                          <ArrowRight className="w-4 h-4" />
-                        </span>
-                      </div>
-
                     </div>
                   </div>
                 </div>
@@ -423,23 +517,22 @@ export function Navbar() {
               <button
                 key={link.path}
                 onClick={() => go(link.path)}
-                className={`relative px-3 xl:px-4 py-4 text-[13px] xl:text-sm font-bold tracking-wide transition-colors duration-200 ${
-                  isActive(link.path)
-                    ? "text-[#B88A3B]"
-                    : "text-[#192B46] hover:text-[#B88A3B]"
-                }`}
+                className={`relative px-3 xl:px-4 py-4 text-[13px] xl:text-sm font-bold tracking-wide transition-colors duration-200 ${isActive(link.path)
+                  ? "text-[#B88A3B]"
+                  : "text-[#192B46] hover:text-[#B88A3B]"
+                  }`}
               >
                 {link.label}
 
                 <span
-                  className={`absolute bottom-2 left-4 right-4 h-[2px] rounded-full bg-[#B88A3B] transition-transform duration-300 origin-left ${
-                    isActive(link.path) ? "scale-x-100" : "scale-x-0"
-                  }`}
+                  className={`absolute bottom-2 left-4 right-4 h-[2px] rounded-full bg-[#B88A3B] transition-transform duration-300 origin-left ${isActive(link.path) ? "scale-x-100" : "scale-x-0"
+                    }`}
                 />
               </button>
             );
           })}
         </div>
+
 
         {/* CART AND MOBILE MENU */}
 
@@ -476,11 +569,10 @@ export function Navbar() {
       {/* MOBILE NAVIGATION */}
 
       <div
-        className={`lg:hidden overflow-y-auto transition-all duration-300 bg-white ${
-          menuOpen
-            ? "max-h-[75vh] border-t border-[#B88A3B]/25 shadow-xl"
-            : "max-h-0"
-        }`}
+        className={`lg:hidden overflow-y-auto transition-all duration-300 bg-white ${menuOpen
+          ? "max-h-[75vh] border-t border-[#B88A3B]/25 shadow-xl"
+          : "max-h-0"
+          }`}
       >
         <div className="px-5 py-5 flex flex-col gap-1 max-w-7xl mx-auto">
 
@@ -492,18 +584,16 @@ export function Navbar() {
                     onClick={() =>
                       setMobileProductsOpen(!mobileProductsOpen)
                     }
-                    className={`w-full flex items-center justify-between text-left px-4 py-3.5 rounded-lg text-sm font-extrabold transition-all ${
-                      mobileProductsOpen || isBatteryActive
-                        ? "text-[#B88A3B] bg-[#101D32]/[0.06]"
-                        : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
-                    }`}
+                    className={`w-full flex items-center justify-between text-left px-4 py-3.5 rounded-lg text-sm font-extrabold transition-all ${mobileProductsOpen || isBatteryActive
+                      ? "text-[#B88A3B] bg-[#101D32]/[0.06]"
+                      : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
+                      }`}
                   >
                     Products
 
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform ${
-                        mobileProductsOpen ? "rotate-180" : ""
-                      }`}
+                      className={`w-4 h-4 transition-transform ${mobileProductsOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -511,6 +601,13 @@ export function Navbar() {
                     <div className="pl-3 pr-1 py-3 space-y-5">
 
                       {/* MOBILE ONLINE UPS */}
+                      <button
+                        onClick={() => go("/products")}
+                        className="flex w-full items-center justify-between rounded-xl bg-[#101D32] px-4 py-3.5 text-sm font-extrabold text-[#E8D5A3]"
+                      >
+                        View All Products
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
 
                       <div>
                         <h3 className="px-3 py-2 text-xs font-extrabold tracking-widest text-[#B88A3B] uppercase">
@@ -554,11 +651,10 @@ export function Navbar() {
                               {product.label}
 
                               <ChevronDown
-                                className={`w-4 h-4 transition-transform ${
-                                  mobileSolarOpen === product.label
-                                    ? "rotate-180"
-                                    : ""
-                                }`}
+                                className={`w-4 h-4 transition-transform ${mobileSolarOpen === product.label
+                                  ? "rotate-180"
+                                  : ""
+                                  }`}
                               />
                             </button>
 
@@ -624,11 +720,10 @@ export function Navbar() {
               <button
                 key={link.path}
                 onClick={() => go(link.path)}
-                className={`text-left px-4 py-3.5 rounded-lg text-sm font-bold transition-all ${
-                  isActive(link.path)
-                    ? "text-[#B88A3B] bg-[#101D32]/[0.06] border-l-[3px] border-[#B88A3B]"
-                    : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
-                }`}
+                className={`text-left px-4 py-3.5 rounded-lg text-sm font-bold transition-all ${isActive(link.path)
+                  ? "text-[#B88A3B] bg-[#101D32]/[0.06] border-l-[3px] border-[#B88A3B]"
+                  : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
+                  }`}
               >
                 {link.label}
               </button>
