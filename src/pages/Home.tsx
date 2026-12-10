@@ -31,15 +31,6 @@ import { ProductCard } from "@/components/ProductCard";
 import { site } from "@/lib/site";
 import { Reveal, AnimatedCounter } from "@/lib/useReveal";
 
-/* =========================================================
-   DESIGN COLOURS
-   Midnight Navy:   #101D32
-   Deep Navy:       #192B46
-   Champagne Gold:  #E8D5A3
-   Warm Gold:       #B88A3B
-   Soft Background: #F7F5F0
-========================================================= */
-
 
 const popularPowerProducts = [
   {
@@ -204,7 +195,7 @@ useEffect(() => {
 
         {/* BACKGROUND SHOWROOM IMAGE */}
         <img
-          src="/stps-showroom.jpg"
+          src="/stps-showroom.jpg "
           alt="Susheen Techno Power Systems showroom"
           loading="eager"
           fetchPriority="high"

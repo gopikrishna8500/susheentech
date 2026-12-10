@@ -25,6 +25,10 @@ import AlfaOnlineSolarPCUPage from "@/pages/products/AlfaOnlineSolarPCUPage";
 import MarsOnlineSolarPCUPage from "@/pages/products/MarsOnlineSolarPCUPage";
 import StarOnlineSolarPCUPage from "@/pages/products/StarOnlineSolarPCUPage";
 
+import LentoZector1To3KVA from "@/pages/products/LentoZector1To3KVA";
+import LentoRector10To120KVA from "@/pages/products/LentoRector10To120KVA";
+import LentoZector6To10KVA from "@/pages/products/LentoZector6To10KVA";
+
 function Routes() {
   const { path } = useRouter();
   const clean = path.split("?")[0];
@@ -61,6 +65,15 @@ if (clean === "/products/mars-online-solar-pcu") {
 
 if (clean === "/products/star-online-solar-pcu") {
   return <StarOnlineSolarPCUPage />;
+}
+if (clean === "/products/lento-zector-1-3kva") {
+  return <LentoZector1To3KVA />;
+}
+if (clean === "/products/lento-rector-10-120kva") {
+  return <LentoRector10To120KVA />;
+}
+if (clean === "/products/lento-zector-6-10kva") {
+  return <LentoZector6To10KVA />;
 }
   // GENERAL PRODUCT DETAILS
   if (clean.startsWith("/products/")) {

@@ -1160,10 +1160,10 @@
 //     </div>
 //   );
 // }
-import {
-  useState,
-  type ReactNode,
-} from "react";
+
+
+
+import { useState, type ReactNode } from "react";
 
 import {
   Activity,
@@ -1171,7 +1171,6 @@ import {
   ArrowUpRight,
   BatteryCharging,
   CheckCircle2,
-  ChevronRight,
   Cpu,
   Gauge,
   ShieldCheck,
@@ -1181,9 +1180,9 @@ import {
 
 import { useRouter } from "@/lib/router";
 
-/* =========================================
-   TYPES
-========================================= */
+// =========================================
+// TYPES
+// =========================================
 
 type ProductItem = {
   name: string;
@@ -1195,15 +1194,39 @@ type ProductItem = {
   tag?: string;
 };
 
-/* =========================================
-   ONLINE UPS PRODUCTS
-========================================= */
+// =========================================
+// PRODUCT IMAGE URLS
+// =========================================
+
+const PRODUCT_IMAGES = {
+  numax:
+    "https://5.imimg.com/data5/SELLER/Default/2023/8/339567725/ZG/WO/RD/2528267/numax-10-kva-20-kva-three-phase-online-ups-1000x1000.jpg",
+
+  lento:
+    "https://lentoindia.com/storage/products/Online%20UPS.webp",
+
+  solar:
+    "https://5.imimg.com/data5/SELLER/Default/2023/11/360688351/GC/RR/XQ/75301453/utl-alfa-plus-solar-pcu-2-48-1000x1000.jpg",
+
+  hbl:
+    "https://static1.industrybuying.com/products/electrical/stabilizers-inverters-ups-and-batteries/inverter-battery/ELE.INV.520869563_1692253134366.webp",
+
+  exide:
+    "https://lntsufin.com/storage/mediafiles/catalog/live/17400-522/original/17400-522_image_0.jpeg",
+
+  amaron:
+    "https://prasa-pl.com/wp-content/uploads/2022/06/HWS_product.png",
+};
+
+// =========================================
+// ONLINE UPS PRODUCTS
+// =========================================
 
 const onlineUPS: ProductItem[] = [
   {
     name: "DOU Series (RT)LI",
     description: "1kVA – 3kVA",
-    href: "https://www.numaxups.co.in/products/DOU%20Series%20(RT)LI%20(1kVA-3kVA)",
+    href: "https://www.numaxups.co.in/products/DOU%20Series%20(RT)LI%20(1kVA-3kVA)/69aa7e3645a6df5f838829ba",
     external: true,
     icon: <Zap />,
     tag: "Online UPS",
@@ -1211,7 +1234,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "DOU Series",
     description: "1kVA – 10KVA (1:1)",
-    href: "https://www.numaxups.co.in/products/DOU%20Series%20(1kVA-10KVA)",
+    href: "https://www.numaxups.co.in/products/DOU%20Series%20(1kVA-10KVA)(1%3A1)/67d55a54b7cc770b8b9b1116",
     external: true,
     icon: <Zap />,
     tag: "Online UPS",
@@ -1219,7 +1242,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "DOU Series RT G4",
     description: "1kVA – 3kVA",
-    href: "https://www.numaxups.co.in/products/DOU%20Series%20RT%20G4",
+    href: "https://www.numaxups.co.in/products/DOU%20Series%20RT%20G4(1kVA-3kVA)/67e299aa5271ffb5062d4b45",
     external: true,
     icon: <Zap />,
     tag: "Online UPS",
@@ -1227,7 +1250,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "DOU Series (RT) G4",
     description: "5kVA – 10kVA",
-    href: "https://www.numaxups.co.in/products/DOU%20Series%20(RT)%20G4",
+    href: "https://www.numaxups.co.in/products/DOU%20Series%20(RT)%20G4%20(5%20kVA~10%20KVA)/67e3b3c9fb768865acc2dc45",
     external: true,
     icon: <Zap />,
     tag: "Online UPS",
@@ -1235,7 +1258,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "DOU Series G3",
     description: "1kVA – 3kVA",
-    href: "https://www.numaxups.co.in/products/DOU%20Series%20G3",
+    href: "https://www.numaxups.co.in/products/DOU%20Series%20G3%20(1kva%20-3kva)/69b9290ce2b2e51a0a377dd3",
     external: true,
     icon: <Zap />,
     tag: "Online UPS",
@@ -1243,7 +1266,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS NX900RT G4",
     description: "10kVA – 20kVA (3:1 / 1:1)",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20NX900RT%20G4",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20NX900RT%20G4(10-20kVA%20)(3%3A1%2F1%3A1)/67e3d00accaaa5e281341c15",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
@@ -1251,7 +1274,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS 990 G5 RT",
     description: "10kVA – 60kVA (3:3)",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20990%20G5%20RT",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20990%20G5%20RT(10kVA-60kVA)(3%3A3)/67e4fce5a37d836f3cb5c5f0",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
@@ -1259,7 +1282,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS Nx800",
     description: "10kVA – 30kVA (3:1)",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx800",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx800%20(10kVA-30kVA)(3%3A1)/67d7caab074542eec10787f4",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
@@ -1267,7 +1290,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS Nx890 A",
     description: "10kVA – 120kVA (3:3)",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx890%20A",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx890%20A(10kVA-120kVA)(3%3A3)/67d7e94be01be48a01cedc94",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
@@ -1275,7 +1298,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS Nx890 B",
     description: "80kVA – 600kVA (3:3)",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx890%20B",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx890%20B(80kVA-600kVA)(3%3A3)/67d7d7d59a7e9062c1bcaac6",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
@@ -1283,7 +1306,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS Nx900 G5",
     description: "10kVA – 20kVA",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx900%20G5",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx900%20G5(10%20kVA-20%20kVA)(3%3A1%2F1%3A1)%20/67e126a3ee56d2ad7164b75a",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
@@ -1291,7 +1314,7 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS Nx990 G5",
     description: "10kVA – 60kVA",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx990%20G5",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx990%20G5(10kVA-60kVA)(3%3A3%2F3%3A1)%20/67e136c2caca99dcb219dfca",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
@@ -1299,16 +1322,44 @@ const onlineUPS: ProductItem[] = [
   {
     name: "Online UPS Nx990 G4",
     description: "40kVA – 200kVA",
-    href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx990%20G4",
+    href: "https://www.numaxups.co.in/products/Online%20UPS%20%20Nx990%20G4(40kVA-200%20kVA)(3%3A3)/67e25a7c3b3a83b8f4753b1a",
     external: true,
     icon: <Cpu />,
     tag: "Online UPS",
   },
 ];
 
-/* =========================================
-   SOLAR PCU PRODUCTS
-========================================= */
+// =========================================
+// LENTO PRODUCTS
+// =========================================
+
+const lentoProducts: ProductItem[] = [
+  {
+    name: "Lento Zector Series",
+    description: "Online UPS – 1kVA to 3kVA",
+    href: "/products/lento-zector-1-3kva",
+    icon: <Zap />,
+    tag: "Lento Online UPS",
+  },
+  {
+    name: "Lento Rector Series",
+    description: "Online UPS – 10kVA to 120kVA",
+    href: "/products/lento-rector-10-120kva",
+    icon: <Zap />,
+    tag: "Lento Online UPS",
+  },
+  {
+    name: "Lento Zector Series",
+    description: "Online UPS – 6kVA to 10kVA",
+    href: "/products/lento-zector-6-10kva",
+    icon: <Zap />,
+    tag: "Lento Online UPS",
+  },
+];
+
+// =========================================
+// SOLAR PCU PRODUCTS
+// =========================================
 
 const solarProducts: ProductItem[] = [
   {
@@ -1336,9 +1387,9 @@ const solarProducts: ProductItem[] = [
   },
 ];
 
-/* =========================================
-   BATTERY PRODUCTS
-========================================= */
+// =========================================
+// BATTERY PRODUCTS
+// =========================================
 
 const batteryProducts: ProductItem[] = [
   {
@@ -1364,24 +1415,50 @@ const batteryProducts: ProductItem[] = [
   },
 ];
 
-/* =========================================
-   ANIMATED POWER SHOWCASE
-========================================= */
+// =========================================
+// GET PRODUCT IMAGE
+// =========================================
+
+function getProductImage(product: ProductItem): string {
+  const productName = product.name.toUpperCase();
+
+  if (productName.includes("HBL")) {
+    return PRODUCT_IMAGES.hbl;
+  }
+
+  if (productName.includes("EXIDE")) {
+    return PRODUCT_IMAGES.exide;
+  }
+
+  if (productName.includes("AMARON")) {
+    return PRODUCT_IMAGES.amaron;
+  }
+
+  if (product.tag === "Lento Online UPS") {
+    return PRODUCT_IMAGES.lento;
+  }
+
+  if (product.tag === "Solar PCU") {
+    return PRODUCT_IMAGES.solar;
+  }
+
+  return PRODUCT_IMAGES.numax;
+}
+
+// =========================================
+// ANIMATED POWER SHOWCASE
+// =========================================
 
 function ProductPowerVisual() {
   return (
     <div className="product-showcase relative mx-auto flex min-h-[350px] w-full max-w-[490px] items-center justify-center overflow-hidden rounded-[28px] border border-[#E8D5A3]/20 bg-[#101D32] p-8 shadow-2xl">
-
       <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B88A3B]/15 blur-3xl" />
 
       <div className="product-energy-ring absolute left-1/2 top-1/2 h-64 w-64 rounded-full border border-dashed border-[#E8D5A3]/30" />
 
       <div className="product-energy-ring-reverse absolute left-1/2 top-1/2 h-48 w-48 rounded-full border border-[#E8D5A3]/20" />
 
-      {/* POWER CORE */}
-
       <div className="product-power-core relative z-10 flex h-36 w-36 flex-col items-center justify-center rounded-[30px] border border-[#E8D5A3]/40 bg-[#192B46] shadow-[0_0_55px_rgba(184,138,59,0.2)]">
-
         <div className="absolute inset-2 rounded-[23px] border border-white/5" />
 
         <BatteryCharging className="product-charge-icon h-14 w-14 text-[#E8D5A3]" />
@@ -1389,10 +1466,7 @@ function ProductPowerVisual() {
         <span className="mt-2 text-[10px] font-black tracking-[0.25em] text-white/75">
           STPS POWER
         </span>
-
       </div>
-
-      {/* FLOATING PRODUCT LABELS */}
 
       <div className="product-node product-node-one">
         <Zap className="h-5 w-5 shrink-0 text-[#E8D5A3]" />
@@ -1409,8 +1483,6 @@ function ProductPowerVisual() {
         <span>STABILIZERS</span>
       </div>
 
-      {/* ENERGY EFFECTS */}
-
       <div className="product-energy-pulse absolute bottom-10 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#E8D5A3] to-transparent" />
 
       <div className="product-spark absolute left-[18%] top-[24%] h-2 w-2 rounded-full bg-[#E8D5A3]" />
@@ -1421,55 +1493,49 @@ function ProductPowerVisual() {
         <Activity className="h-3.5 w-3.5 text-[#E8D5A3]" />
         POWERING PERFORMANCE
       </div>
-
     </div>
   );
 }
 
-/* =========================================
-   PRODUCT TILE
-========================================= */
+// =========================================
+// PRODUCT TILE WITH IMAGE
+// =========================================
 
 type ProductTileProps = {
   product: ProductItem;
-  onNavigate: (url: string) => void;
+  onNavigate: (url: string, external?: boolean) => void;
 };
 
-function ProductTile({
-  product,
-  onNavigate,
-}: ProductTileProps) {
-  const Icon = product.icon;
+function ProductTile({ product, onNavigate }: ProductTileProps) {
+  const imageSrc = getProductImage(product);
 
   return (
-    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#101D32]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#B88A3B]/50 hover:shadow-xl">
+    <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#101D32]/10 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-[#B88A3B]/50 hover:shadow-2xl">
+      {/* PRODUCT IMAGE */}
 
-      {/* PRODUCT ICON AREA */}
+      <div className="relative h-56 overflow-hidden bg-white">
+        <img
+          src={imageSrc}
+          alt={product.name}
+          loading="lazy"
+          className="h-full w-full object-contain p-5 transition-transform duration-700 group-hover:scale-110"
+          onError={(event) => {
+            event.currentTarget.style.display = "none";
+          }}
+        />
 
-      <div className="relative flex h-44 items-center justify-center overflow-hidden bg-[#101D32]">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101D32]/15 via-transparent to-transparent" />
 
-        <div className="absolute h-36 w-36 rounded-full bg-[#B88A3B]/10 blur-2xl transition-all duration-500 group-hover:bg-[#B88A3B]/20" />
-
-        <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl border border-[#E8D5A3]/30 bg-[#192B46] text-[#E8D5A3] shadow-xl transition-transform duration-500 group-hover:scale-110">
-
-          <div className="h-9 w-9 [&>svg]:h-full [&>svg]:w-full">
-            {Icon}
-          </div>
-
-        </div>
-
-        <span className="absolute left-4 top-4 rounded-full border border-[#E8D5A3]/20 bg-[#192B46]/80 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-widest text-[#E8D5A3]">
+        <span className="absolute left-4 top-4 rounded-full border border-[#E8D5A3]/40 bg-[#101D32]/90 px-3 py-2 text-[9px] font-extrabold uppercase tracking-widest text-[#E8D5A3] shadow-lg">
           {product.tag}
         </span>
 
         <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#B88A3B] transition-all duration-500 group-hover:w-full" />
-
       </div>
 
       {/* PRODUCT DETAILS */}
 
       <div className="flex flex-1 flex-col p-5">
-
         <h3 className="text-base font-extrabold leading-snug text-[#101D32] transition-colors group-hover:text-[#B88A3B]">
           {product.name}
         </h3>
@@ -1478,17 +1544,13 @@ function ProductTile({
           {product.description}
         </p>
 
-        {/* CAPACITY OPTIONS */}
-
         {product.capacities && (
           <div className="mt-4">
-
             <p className="mb-2 text-[10px] font-extrabold uppercase tracking-wider text-[#192B46]/60">
               Available Capacities
             </p>
 
             <div className="flex flex-wrap gap-2">
-
               {product.capacities.map((capacity) => (
                 <button
                   key={capacity}
@@ -1501,36 +1563,29 @@ function ProductTile({
                   {capacity} kVA
                 </button>
               ))}
-
             </div>
           </div>
         )}
 
         <div className="mt-auto pt-6">
-
           <button
             type="button"
-            onClick={() => onNavigate(product.href)}
-            className="flex w-full items-center justify-between rounded-xl bg-[#101D32] px-4 py-3 text-xs font-extrabold text-[#E8D5A3] transition-all hover:bg-[#B88A3B] hover:text-white"
+            onClick={() => onNavigate(product.href, product.external)}
+            className="flex w-full items-center justify-between rounded-xl bg-[#101D32] px-4 py-3 text-xs font-extrabold text-[#E8D5A3] transition-all duration-300 hover:bg-[#B88A3B] hover:text-white"
           >
-            <span>
-              View Product
-            </span>
+            <span>View Product</span>
 
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
-
         </div>
-
       </div>
-
     </div>
   );
 }
 
-/* =========================================
-   SECTION HEADING
-========================================= */
+// =========================================
+// SECTION HEADING
+// =========================================
 
 type SectionHeadingProps = {
   eyebrow: string;
@@ -1547,7 +1602,6 @@ function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className="mb-9">
-
       <div className="mb-3 flex items-center gap-2 text-[#B88A3B]">
         {icon}
 
@@ -1563,22 +1617,21 @@ function SectionHeading({
       <p className="mt-3 max-w-2xl text-sm leading-7 text-[#192B46]/60">
         {description}
       </p>
-
     </div>
   );
 }
 
-/* =========================================
-   PRODUCTS PAGE
-========================================= */
+// =========================================
+// PRODUCTS PAGE
+// =========================================
 
 export function ProductsPage() {
   const { navigate } = useRouter();
 
   const [activeCategory, setActiveCategory] = useState("All");
 
-  const go = (url: string) => {
-    if (url.startsWith("http")) {
+  const go = (url: string, external = false) => {
+    if (external || url.startsWith("http")) {
       window.open(url, "_blank", "noopener,noreferrer");
       return;
     }
@@ -1591,9 +1644,12 @@ export function ProductsPage() {
     });
   };
 
+  // PRODUCT CATEGORY FILTERS
+
   const categories = [
     "All",
     "Online UPS",
+    "Lento",
     "Solar PCU",
     "Batteries",
   ];
@@ -1601,6 +1657,10 @@ export function ProductsPage() {
   const showUPS =
     activeCategory === "All" ||
     activeCategory === "Online UPS";
+
+  const showLento =
+    activeCategory === "All" ||
+    activeCategory === "Lento";
 
   const showSolar =
     activeCategory === "All" ||
@@ -1612,43 +1672,34 @@ export function ProductsPage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#F7F5F0] pb-20 pt-28">
-
       {/* =====================================
           HERO SECTION
       ===================================== */}
 
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:py-20">
-
         <div className="grid items-center gap-12 lg:grid-cols-2">
-
-          {/* HERO CONTENT */}
-
           <div>
-
             <span className="inline-flex items-center gap-2 rounded-full border border-[#B88A3B]/30 bg-white px-4 py-2 text-[10px] font-black tracking-[0.22em] text-[#B88A3B]">
               <Zap className="h-3.5 w-3.5" />
               HOUSE OF POWER DEVICES
             </span>
 
             <h1 className="mt-7 text-4xl font-black leading-tight tracking-tight text-[#101D32] sm:text-5xl lg:text-6xl">
-
               We Are Dealing With
 
               <span className="mt-2 block text-[#B88A3B]">
                 Complete Power Solutions
               </span>
-
             </h1>
 
             <p className="mt-6 max-w-xl text-sm leading-8 text-[#192B46]/65 sm:text-base">
               Explore our complete range of power protection and
               energy solutions. From advanced online UPS systems
-              and solar PCUs to dependable industrial batteries,
-              we help keep your operations powered.
+              and Lento UPS products to solar PCUs and dependable
+              industrial batteries, we help keep your operations powered.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-
               <button
                 type="button"
                 onClick={() =>
@@ -1670,13 +1721,9 @@ export function ProductsPage() {
                 Enquire Now
                 <ArrowUpRight className="h-4 w-4" />
               </button>
-
             </div>
 
-            {/* HIGHLIGHTS */}
-
             <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
-
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-[#B88A3B]" />
                 <span className="text-xs font-bold text-[#192B46]">
@@ -1697,17 +1744,11 @@ export function ProductsPage() {
                   Expert Support
                 </span>
               </div>
-
             </div>
-
           </div>
 
-          {/* ANIMATED VISUAL */}
-
           <ProductPowerVisual />
-
         </div>
-
       </section>
 
       {/* =====================================
@@ -1718,9 +1759,7 @@ export function ProductsPage() {
         id="product-categories"
         className="mx-auto max-w-7xl scroll-mt-28 px-5 py-8 sm:px-6"
       >
-
         <div className="mb-10 text-center">
-
           <span className="text-[10px] font-black uppercase tracking-[0.22em] text-[#B88A3B]">
             Our Product Range
           </span>
@@ -1733,13 +1772,11 @@ export function ProductsPage() {
             Discover the right power solution for your home,
             business or industrial requirements.
           </p>
-
         </div>
 
         {/* CATEGORY BUTTONS */}
 
         <div className="mb-14 flex flex-wrap justify-center gap-3">
-
           {categories.map((category) => (
             <button
               key={category}
@@ -1754,7 +1791,6 @@ export function ProductsPage() {
               {category === "All" ? "All Products" : category}
             </button>
           ))}
-
         </div>
 
         {/* =====================================
@@ -1763,7 +1799,6 @@ export function ProductsPage() {
 
         {showUPS && (
           <section className="mb-20">
-
             <SectionHeading
               eyebrow="Power Protection"
               title="Online UPS Systems"
@@ -1772,7 +1807,6 @@ export function ProductsPage() {
             />
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
               {onlineUPS.map((product) => (
                 <ProductTile
                   key={product.name}
@@ -1780,9 +1814,32 @@ export function ProductsPage() {
                   onNavigate={go}
                 />
               ))}
-
             </div>
+          </section>
+        )}
 
+        {/* =====================================
+            LENTO ONLINE UPS SECTION
+        ===================================== */}
+
+        {showLento && (
+          <section className="mb-20">
+            <SectionHeading
+              eyebrow="Lento Power Solutions"
+              title="Lento Online UPS Systems"
+              description="Explore Lento Zector and Rector series online UPS systems for reliable power backup and protection across different capacity requirements."
+              icon={<Zap className="h-4 w-4" />}
+            />
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {lentoProducts.map((product) => (
+                <ProductTile
+                  key={product.href}
+                  product={product}
+                  onNavigate={go}
+                />
+              ))}
+            </div>
           </section>
         )}
 
@@ -1792,7 +1849,6 @@ export function ProductsPage() {
 
         {showSolar && (
           <section className="mb-20">
-
             <SectionHeading
               eyebrow="Renewable Energy"
               title="UTL Online Solar PCU"
@@ -1801,7 +1857,6 @@ export function ProductsPage() {
             />
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
               {solarProducts.map((product) => (
                 <ProductTile
                   key={product.name}
@@ -1809,9 +1864,7 @@ export function ProductsPage() {
                   onNavigate={go}
                 />
               ))}
-
             </div>
-
           </section>
         )}
 
@@ -1821,7 +1874,6 @@ export function ProductsPage() {
 
         {showBatteries && (
           <section className="mb-20">
-
             <SectionHeading
               eyebrow="Energy Storage"
               title="Industrial VRLA Batteries"
@@ -1830,7 +1882,6 @@ export function ProductsPage() {
             />
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
               {batteryProducts.map((product) => (
                 <ProductTile
                   key={product.name}
@@ -1838,12 +1889,9 @@ export function ProductsPage() {
                   onNavigate={go}
                 />
               ))}
-
             </div>
-
           </section>
         )}
-
       </section>
 
       {/* =====================================
@@ -1852,19 +1900,16 @@ export function ProductsPage() {
 
       {activeCategory === "All" && (
         <section className="mx-auto max-w-7xl px-5 py-12 sm:px-6">
-
           <div className="overflow-hidden rounded-[28px] bg-[#101D32] p-8 sm:p-12">
-
             <div className="grid items-center gap-10 lg:grid-cols-2">
-
               <div>
-
                 <span className="text-[10px] font-black uppercase tracking-[0.22em] text-[#B88A3B]">
                   Why Choose Us
                 </span>
 
                 <h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl">
                   Your Trusted Partner for
+
                   <span className="block text-[#E8D5A3]">
                     Power Solutions
                   </span>
@@ -1885,11 +1930,9 @@ export function ProductsPage() {
                   About Our Company
                   <ArrowRight className="h-4 w-4" />
                 </button>
-
               </div>
 
               <div className="grid grid-cols-2 gap-4">
-
                 <div className="rounded-2xl border border-white/10 bg-white/[0.05] p-6">
                   <Zap className="h-8 w-8 text-[#E8D5A3]" />
                   <h3 className="mt-5 text-sm font-extrabold text-white">
@@ -1929,13 +1972,9 @@ export function ProductsPage() {
                     Assistance in choosing suitable solutions.
                   </p>
                 </div>
-
               </div>
-
             </div>
-
           </div>
-
         </section>
       )}
 
@@ -1944,9 +1983,7 @@ export function ProductsPage() {
       ===================================== */}
 
       <section className="mx-auto max-w-7xl px-5 pt-4 sm:px-6">
-
         <div className="rounded-[28px] border border-[#B88A3B]/20 bg-white px-6 py-12 text-center shadow-sm sm:px-12">
-
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#101D32] text-[#E8D5A3]">
             <ShieldCheck className="h-7 w-7" />
           </div>
@@ -1968,9 +2005,7 @@ export function ProductsPage() {
             Send An Enquiry
             <ArrowRight className="h-4 w-4" />
           </button>
-
         </div>
-
       </section>
 
       {/* =====================================
@@ -1978,7 +2013,6 @@ export function ProductsPage() {
       ===================================== */}
 
       <style>{`
-
         .product-energy-ring {
           animation: productRingRotate 18s linear infinite;
           transform-origin: center;
@@ -2160,9 +2194,7 @@ export function ProductsPage() {
             animation: none !important;
           }
         }
-
       `}</style>
-
     </main>
   );
 }

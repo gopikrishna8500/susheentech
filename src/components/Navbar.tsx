@@ -115,6 +115,21 @@ const batteries = [
     url: "/products/amaron-quanta",
   },
 ];
+// LENTO PRODUCTS
+const lentoProducts = [
+  {
+    label: "Lento Zector Series (1 kVA - 3 kVA)",
+    url: "/products/lento-zector-1-3kva",
+  },
+  {
+    label: "Rector Series (10 kVA - 120 kVA)",
+    url: "/products/lento-rector-10-120kva",
+  },
+  {
+    label: "Lento Zector Series (6 kVA - 10 kVA)",
+    url: "/products/lento-zector-6-10kva",
+  },
+];
 
 // ============================================
 // NAVBAR COMPONENT
@@ -129,7 +144,7 @@ export function Navbar() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileSolarOpen, setMobileSolarOpen] = useState<string | null>(null);
   const [activeProductCategory, setActiveProductCategory] = useState<
-    "onlineUPS" | "solarPCU" | "batteries"
+    "onlineUPS" | "solarPCU" | "batteries" | "lento" | "solar"   | "stabilizer"
   >("onlineUPS");
   const [desktopProductsOpen, setDesktopProductsOpen] = useState(false);
 
@@ -276,42 +291,62 @@ export function Navbar() {
 
                         {/* LEFT SIDEBAR */}
 
+
+                       
+
                         <div className="w-[245px] shrink-0 bg-[#101D32] p-5">
                           <h3 className="text-[#E8D5A3] text-xs font-extrabold tracking-[0.18em] uppercase mb-5 px-3">
                             Product Categories
                           </h3>
 
                           <div className="space-y-2">
-                            <button
-                              onClick={() => setActiveProductCategory("onlineUPS")}
-                              className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "onlineUPS"
-                                ? "bg-[#B88A3B] text-white shadow-lg"
-                                : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
-                                }`}
-                            >
-                              <span className="flex items-center gap-3">
+
+                            {/* 1. UPS */}
+                            <div>
+                              <div className="flex items-center gap-3 px-4 py-3 text-[#E8D5A3]">
                                 <Zap className="w-5 h-5 shrink-0" />
-                                <span className="text-sm font-bold">Online UPS</span>
-                              </span>
-                              <ChevronRight className="w-4 h-4 shrink-0" />
-                            </button>
+                                <span className="text-sm font-extrabold">1. UPS</span>
+                              </div>
 
-                            <button
-                              onClick={() => setActiveProductCategory("solarPCU")}
-                              className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "solarPCU"
-                                ? "bg-[#B88A3B] text-white shadow-lg"
-                                : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
-                                }`}
-                            >
-                              <span className="flex items-center gap-3">
-                                <Sun className="w-5 h-5 shrink-0" />
-                                <span className="text-sm font-bold">
-                                  UTL Online Solar PCU
-                                </span>
-                              </span>
-                              <ChevronRight className="w-4 h-4 shrink-0" />
-                            </button>
+                              <div className="ml-5 pl-3 border-l border-white/20 space-y-1">
 
+                                <button
+                                  onClick={() => setActiveProductCategory("onlineUPS")}
+                                  className={`w-full flex items-center justify-between px-3 py-3 rounded-lg text-left transition-all ${activeProductCategory === "onlineUPS"
+                                    ? "bg-[#B88A3B] text-white"
+                                    : "text-white/75 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                    }`}
+                                >
+                                  <span className="text-xs font-bold">1.1 Numax Online UPS</span>
+                                  <ChevronRight className="w-4 h-4" />
+                                </button>
+
+                                <button
+                                  onClick={() => setActiveProductCategory("lento")}
+                                  className={`w-full flex items-center justify-between px-3 py-3 rounded-lg text-left transition-all ${activeProductCategory === "lento"
+                                    ? "bg-[#B88A3B] text-white"
+                                    : "text-white/75 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                    }`}
+                                >
+                                  <span className="text-xs font-bold">1.2 Lento UPS</span>
+                                  <ChevronRight className="w-4 h-4" />
+                                </button>
+
+                                <button
+                                  onClick={() => setActiveProductCategory("solarPCU")}
+                                  className={`w-full flex items-center justify-between px-3 py-3 rounded-lg text-left transition-all ${activeProductCategory === "solarPCU"
+                                    ? "bg-[#B88A3B] text-white"
+                                    : "text-white/75 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                    }`}
+                                >
+                                  <span className="text-xs font-bold">1.3 UTL Online Solar PCU</span>
+                                  <ChevronRight className="w-4 h-4 shrink-0" />
+                                </button>
+
+                              </div>
+                            </div>
+
+                            {/* 2. BATTERIES */}
                             <button
                               onClick={() => setActiveProductCategory("batteries")}
                               className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "batteries"
@@ -321,10 +356,42 @@ export function Navbar() {
                             >
                               <span className="flex items-center gap-3">
                                 <BatteryCharging className="w-5 h-5 shrink-0" />
-                                <span className="text-sm font-bold">Batteries</span>
+                                <span className="text-sm font-bold">2. Batteries</span>
                               </span>
-                              <ChevronRight className="w-4 h-4 shrink-0" />
+                              <ChevronRight className="w-4 h-4" />
                             </button>
+
+                            
+                            {/* 3. SOLAR */}
+                            <button
+                              onClick={() => setActiveProductCategory("solar")}
+                              className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "solar"
+                                ? "bg-[#B88A3B] text-white shadow-lg"
+                                : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                }`}
+                            >
+                              <span className="flex items-center gap-3">
+                                <Sun className="w-5 h-5 shrink-0" />
+                                <span className="text-sm font-bold">3. Solar</span>
+                              </span>
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
+                            {/* 4. STABILIZER */}
+                            <button
+                              onClick={() => setActiveProductCategory("stabilizer")}
+                              className={`w-full flex items-center justify-between gap-3 px-4 py-4 rounded-xl text-left transition-all ${activeProductCategory === "stabilizer"
+                                ? "bg-[#B88A3B] text-white shadow-lg"
+                                : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
+                                }`}
+                            >
+                              <span className="flex items-center gap-3">
+                                <Zap className="w-5 h-5 shrink-0" />
+                                <span className="text-sm font-bold">4. Stabilizer</span>
+                              </span>
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
+
+
                           </div>
 
                           <div className="mt-10 px-3">
@@ -336,6 +403,7 @@ export function Navbar() {
                             </p>
                           </div>
                         </div>
+
 
                         {/* RIGHT CONTENT AREA */}
 
@@ -484,7 +552,88 @@ export function Navbar() {
                               </div>
                             </div>
                           )}
+                          {/* LENTO CONTENT */}
 
+                          {activeProductCategory === "lento" && (
+                            <div>
+                              <div className="flex items-center justify-between border-b border-[#B88A3B]/30 pb-4 mb-5">
+                                <div>
+                                  <h3 className="text-[#101D32] text-lg font-extrabold">
+                                    Lento Online UPS
+                                  </h3>
+
+                                  <p className="text-xs text-gray-500 mt-1">
+                                    Lento Power Backup Solutions
+                                  </p>
+                                </div>
+
+                                <Zap className="w-8 h-8 text-[#B88A3B]" />
+                              </div>
+
+                              <div className="grid grid-cols-1 gap-4">
+                                {lentoProducts.map((product) => (
+                                  <button
+                                    key={product.url}
+                                    onClick={() => go(product.url)}
+                                    className="group/lento w-full text-left flex items-center gap-3 p-5 rounded-xl border border-[#101D32]/10 hover:border-[#B88A3B]/60 hover:bg-[#101D32]/[0.04] transition-all"
+                                  >
+                                    <span className="w-11 h-11 shrink-0 rounded-xl bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
+                                      <Zap className="w-5 h-5" />
+                                    </span>
+
+                                    <span className="flex-1 min-w-0">
+                                      <span className="block text-sm font-extrabold text-[#192B46] group-hover/lento:text-[#B88A3B]">
+                                        {product.label}
+                                      </span>
+
+                                      <span className="block text-[11px] text-gray-500 mt-1">
+                                        View Product Details
+                                      </span>
+                                    </span>
+
+                                    <ChevronRight className="w-4 h-4 shrink-0 text-[#B88A3B]" />
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                          {/* LENTO CONTENT */}
+
+                          {activeProductCategory === "lento" && (
+                            <div>
+                              {/* Keep your existing Lento content here */}
+                            </div>
+                          )}
+
+                          {/* STABILIZER CONTENT */}
+
+                          {activeProductCategory === "stabilizer" && (
+                            <div className="py-10 text-center">
+                              <Zap className="w-12 h-12 text-[#B88A3B] mx-auto mb-4" />
+                              <h3 className="text-[#101D32] text-xl font-extrabold">
+                                Stabilizer
+                              </h3>
+                              <p className="text-sm text-gray-500 mt-2">
+                                Voltage Stabilizer Solutions
+                              </p>
+                            </div>
+                          )}
+
+                          {/* SOLAR CONTENT */}
+
+                          {activeProductCategory === "solar" && (
+                            <div className="py-10 text-center">
+                              <Sun className="w-12 h-12 text-[#B88A3B] mx-auto mb-4" />
+                              <h3 className="text-[#101D32] text-xl font-extrabold">
+                                Solar Solutions
+                              </h3>
+                              <p className="text-sm text-gray-500 mt-2">
+                                Solar Power Solutions
+                              </p>
+                            </div>
+                          )}
+
+                        
                           {/* BOTTOM FOOTER */}
                           {/* VIEW ALL PRODUCTS */}
 
