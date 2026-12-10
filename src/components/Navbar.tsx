@@ -144,7 +144,7 @@ export function Navbar() {
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const [mobileSolarOpen, setMobileSolarOpen] = useState<string | null>(null);
   const [activeProductCategory, setActiveProductCategory] = useState<
-    "onlineUPS" | "solarPCU" | "batteries" | "lento" | "solar"   | "stabilizer"
+    "onlineUPS" | "solarPCU" | "batteries" | "lento" | "solar" | "stabilizer"
   >("onlineUPS");
   const [desktopProductsOpen, setDesktopProductsOpen] = useState(false);
 
@@ -198,13 +198,23 @@ export function Navbar() {
             </span>
           </div>
 
-          <div className="flex items-center gap-5 text-white/75">
-            <a
-              href={`mailto:${site.emails[0]}`}
-              className="hover:text-[#E8D5A3] transition-colors"
-            >
-              {site.emails[0]}
-            </a>
+
+
+          <div className="flex items-center gap-4 text-white/75">
+            {site.emails.map((email, index) => (
+              <span key={email} className="flex items-center gap-4">
+                {index > 0 && (
+                  <span className="text-white/25">|</span>
+                )}
+
+                <a
+                  href={`mailto:${email}`}
+                  className="hover:text-[#E8D5A3] transition-colors"
+                >
+                  {email}
+                </a>
+              </span>
+            ))}
 
             <span className="text-white/25">|</span>
 
@@ -212,6 +222,8 @@ export function Navbar() {
               {site.website}
             </span>
           </div>
+
+
         </div>
       </div>
 
@@ -292,7 +304,7 @@ export function Navbar() {
                         {/* LEFT SIDEBAR */}
 
 
-                       
+
 
                         <div className="w-[245px] shrink-0 bg-[#101D32] p-5">
                           <h3 className="text-[#E8D5A3] text-xs font-extrabold tracking-[0.18em] uppercase mb-5 px-3">
@@ -361,7 +373,7 @@ export function Navbar() {
                               <ChevronRight className="w-4 h-4" />
                             </button>
 
-                            
+
                             {/* 3. SOLAR */}
                             <button
                               onClick={() => setActiveProductCategory("solar")}
@@ -633,7 +645,7 @@ export function Navbar() {
                             </div>
                           )}
 
-                        
+
                           {/* BOTTOM FOOTER */}
                           {/* VIEW ALL PRODUCTS */}
 
@@ -893,15 +905,20 @@ export function Navbar() {
               {site.Mobile1}
             </a>
 
-            <a
-              href={`mailto:${site.emails[0]}`}
-              className="flex items-center gap-3 hover:text-[#B88A3B] transition-colors"
-            >
-              <span className="w-8 h-8 rounded-lg bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
-                <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-              {site.emails[0]}
-            </a>
+
+            {site.emails.map((email) => (
+              <a
+                key={email}
+                href={`mailto:${email}`}
+                className="flex items-center gap-3 hover:text-[#B88A3B] transition-colors"
+              >
+                <span className="w-8 h-8 rounded-lg bg-[#101D32] flex items-center justify-center text-[#E8D5A3]">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+                {email}
+              </a>
+            ))}
+
 
           </div>
         </div>
