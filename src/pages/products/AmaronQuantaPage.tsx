@@ -1,4 +1,3 @@
-
 import {
   MessageCircle,
   Download,
@@ -35,121 +34,119 @@ export default function AmaronQuantaPage() {
   );
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen overflow-hidden bg-white">
 
-      {/* ================================= */}
-      {/* PRODUCT BANNER SECTION */}
-      {/* ================================= */}
+      {/* =========================================
+          PRODUCT BANNER
+      ========================================= */}
 
       <section className="relative overflow-hidden bg-gradient-to-r from-[#101D32] via-[#192B46] to-[#263B58] pt-[125px]">
 
-        {/* DECORATIVE BACKGROUND */}
+        <div className="absolute -right-24 -top-20 h-96 w-96 rounded-full border-[45px] border-[#B88A3B]/10" />
 
-        <div className="absolute -right-24 -top-20 w-96 h-96 rounded-full border-[45px] border-[#B88A3B]/10" />
+        <div className="absolute -right-10 bottom-[-150px] h-80 w-80 rounded-full bg-[#B88A3B]/10 blur-3xl" />
 
-        <div className="absolute right-[20%] bottom-[-150px] w-80 h-80 rounded-full bg-[#B88A3B]/10 blur-3xl" />
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-[#B88A3B] to-transparent" />
 
-        <div className="absolute left-0 bottom-0 w-full h-1 bg-gradient-to-r from-transparent via-[#B88A3B] to-transparent" />
+        <div className="relative mx-auto max-w-[1400px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
 
-        <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-20 lg:py-24">
+          {/* Breadcrumb */}
 
-          {/* BREADCRUMB */}
+          <div className="mb-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-white/60 sm:text-sm">
 
-          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-semibold text-white/60 mb-8">
+            <a href="/" className="transition hover:text-[#E8D5A3]">
+              Home
+            </a>
 
-            <span>Home</span>
+            <ChevronRight className="h-4 w-4" />
 
-            <ChevronRight className="w-4 h-4" />
+            <a href="/products" className="transition hover:text-[#E8D5A3]">
+              Products
+            </a>
 
-            <span>Products</span>
-
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="h-4 w-4" />
 
             <span>Batteries</span>
 
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="h-4 w-4" />
 
-            <span className="text-[#E8D5A3]">
+            <span className="font-bold text-[#E8D5A3]">
               AMARON QUANTA
             </span>
 
           </div>
 
-          {/* BANNER CONTENT */}
-
           <div className="max-w-4xl">
 
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[#B88A3B]/40 bg-[#B88A3B]/10 mb-6">
+            <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-[#B88A3B]/40 bg-[#B88A3B]/10 px-4 py-2">
 
-              <BatteryCharging className="w-4 h-4 text-[#E8D5A3]" />
+              <BatteryCharging className="h-4 w-4 text-[#E8D5A3]" />
 
-              <span className="text-[#E8D5A3] text-xs sm:text-sm font-extrabold tracking-[0.18em] uppercase">
+              <span className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#E8D5A3] sm:text-sm">
                 Industrial Battery Solutions
               </span>
 
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-black text-white leading-tight tracking-tight">
+            <h1 className="text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
               AMARON
               <span className="block text-[#E8D5A3]">
                 QUANTA
               </span>
             </h1>
 
-            <div className="flex items-center gap-3 mt-5">
+            <div className="mt-5 flex items-center gap-3">
 
-              <span className="w-14 h-[3px] bg-[#B88A3B] rounded-full" />
+              <span className="h-[3px] w-14 rounded-full bg-[#B88A3B]" />
 
-              <p className="text-white/75 text-sm sm:text-base font-bold tracking-[0.2em] uppercase">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/75 sm:text-base">
                 VRLA 12V Battery
               </p>
 
             </div>
 
-            <p className="mt-7 max-w-2xl text-white/70 text-base sm:text-lg leading-8">
+            <p className="mt-7 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">
               High-performance industrial SMF battery solutions designed
               for dependable UPS applications, reliable power backup and
               consistent performance.
             </p>
 
-            {/* BANNER TAGS */}
+            <div className="mt-8 flex flex-wrap gap-3">
 
-            <div className="flex flex-wrap gap-3 mt-8">
-
-              <span className="px-5 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white text-sm font-bold">
-                12V Battery
-              </span>
-
-              <span className="px-5 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white text-sm font-bold">
-                VRLA Technology
-              </span>
-
-              <span className="px-5 py-2.5 rounded-lg bg-white/10 border border-white/15 text-white text-sm font-bold">
-                UPS Applications
-              </span>
+              {["12V Battery", "VRLA Technology", "UPS Applications"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="rounded-lg border border-white/15 bg-white/10 px-5 py-2.5 text-sm font-bold text-white"
+                  >
+                    {item}
+                  </span>
+                )
+              )}
 
             </div>
 
           </div>
-
         </div>
-
       </section>
 
-      {/* ================================= */}
-      {/* PRODUCT HERO SECTION */}
-      {/* ================================= */}
+      {/* =========================================
+          PRODUCT INTRODUCTION
+      ========================================= */}
 
-      <section className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-20">
+      <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
 
-        <div className="flex items-center gap-2 mb-8">
-          <span className="w-10 h-1 bg-[#B88A3B] rounded-full" />
-          <span className="text-xs sm:text-sm font-extrabold tracking-[0.22em] uppercase text-[#B88A3B]">
+        <div className="mb-8 flex items-center gap-2">
+
+          <span className="h-1 w-10 rounded-full bg-[#B88A3B]" />
+
+          <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-[#B88A3B] sm:text-sm">
             Battery Solutions
           </span>
+
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
 
           {/* LEFT CONTENT */}
 
@@ -157,23 +154,26 @@ export default function AmaronQuantaPage() {
 
             <div className="mb-7">
 
-              <h2 className="text-4xl sm:text-5xl lg:text-[58px] font-black tracking-tight text-[#101D32] leading-tight">
+              <h2 className="text-4xl font-black leading-tight tracking-tight text-[#101D32] sm:text-5xl lg:text-[58px]">
                 AMARON
                 <span className="block text-[#B88A3B]">
                   QUANTA
                 </span>
               </h2>
 
-              <div className="flex items-center gap-3 mt-3">
+              <div className="mt-3 flex items-center gap-3">
+
                 <span className="h-[2px] w-12 bg-[#B88A3B]" />
-                <p className="text-sm font-bold tracking-[0.18em] text-[#192B46]/65 uppercase">
+
+                <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#192B46]/65">
                   Life Uninterrupted
                 </p>
+
               </div>
 
             </div>
 
-            <p className="text-[#334155] text-base sm:text-[17px] leading-8 font-medium text-justify">
+            <p className="text-justify text-base font-medium leading-8 text-[#334155] sm:text-[17px]">
               AMARON QUANTA is the industrial segment SMF battery for UPS
               applications. This battery is built to perform. In short, the
               lifeline to your UPS applications. AMARON QUANTA is a product
@@ -187,20 +187,20 @@ export default function AmaronQuantaPage() {
 
             {/* PRODUCT DETAILS */}
 
-            <div className="flex flex-wrap gap-3 mt-7">
+            <div className="mt-7 flex flex-wrap gap-3">
 
-              <span className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#101D32]/[0.05] text-[#192B46] text-sm font-bold">
-                <BatteryCharging className="w-4 h-4 text-[#B88A3B]" />
+              <span className="flex items-center gap-2 rounded-lg bg-[#101D32]/[0.05] px-4 py-2.5 text-sm font-bold text-[#192B46]">
+                <BatteryCharging className="h-4 w-4 text-[#B88A3B]" />
                 VRLA Battery
               </span>
 
-              <span className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#101D32]/[0.05] text-[#192B46] text-sm font-bold">
-                <Zap className="w-4 h-4 text-[#B88A3B]" />
+              <span className="flex items-center gap-2 rounded-lg bg-[#101D32]/[0.05] px-4 py-2.5 text-sm font-bold text-[#192B46]">
+                <Zap className="h-4 w-4 text-[#B88A3B]" />
                 12V
               </span>
 
-              <span className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#101D32]/[0.05] text-[#192B46] text-sm font-bold">
-                <ShieldCheck className="w-4 h-4 text-[#B88A3B]" />
+              <span className="flex items-center gap-2 rounded-lg bg-[#101D32]/[0.05] px-4 py-2.5 text-sm font-bold text-[#192B46]">
+                <ShieldCheck className="h-4 w-4 text-[#B88A3B]" />
                 UPS Applications
               </span>
 
@@ -212,86 +212,88 @@ export default function AmaronQuantaPage() {
 
           <div className="relative">
 
-            <div className="absolute inset-5 bg-[#B88A3B]/10 rounded-[35px] blur-2xl" />
+            <div className="absolute inset-5 rounded-[35px] bg-[#B88A3B]/10 blur-2xl" />
 
-            <div className="relative bg-white border border-[#B88A3B]/15 rounded-3xl p-5 sm:p-8 shadow-[0_15px_55px_rgba(16,29,50,0.10)]">
+            <div className="relative rounded-3xl border border-[#B88A3B]/15 bg-white p-5 shadow-[0_15px_55px_rgba(16,29,50,0.10)] sm:p-8">
 
-              <img
-                src="/images/amaron-quanta-battery.webp"
-                alt="Amaron Quanta VRLA Battery"
-                className="w-full h-auto max-h-[470px] object-contain"
-              />
+              <div className="flex min-h-[300px] items-center justify-center sm:min-h-[400px]">
 
-              <div className="mt-5 pt-5 border-t border-[#101D32]/10 flex items-center justify-between gap-3">
+                <img
+                  src="/images/amaron-quanta-battery.webp"
+                  alt="Amaron Quanta VRLA Battery"
+                  className="h-auto max-h-[470px] w-full object-contain"
+                />
+
+              </div>
+
+              <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#101D32]/10 pt-5">
 
                 <div>
                   <p className="text-lg font-extrabold text-[#101D32]">
                     AMARON QUANTA
                   </p>
 
-                  <p className="text-sm text-gray-500 font-medium mt-1">
+                  <p className="mt-1 text-sm font-medium text-gray-500">
                     Industrial SMF Battery
                   </p>
                 </div>
 
-                <span className="px-4 py-2 rounded-lg bg-[#101D32] text-[#E8D5A3] text-sm font-extrabold">
+                <span className="rounded-lg bg-[#101D32] px-4 py-2 text-sm font-extrabold text-[#E8D5A3]">
                   12V
                 </span>
 
               </div>
 
             </div>
-
           </div>
 
         </div>
-
       </section>
 
-      {/* ================================= */}
-      {/* PERFORMANCE EDGE SECTION */}
-      {/* ================================= */}
+      {/* =========================================
+          PERFORMANCE EDGE
+      ========================================= */}
 
-      <section className="bg-[#F7F8FA] border-y border-[#101D32]/5">
+      <section className="border-y border-[#101D32]/5 bg-[#F7F8FA]">
 
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
+        <div className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
 
           <div className="mb-10">
 
-            <span className="inline-flex items-center gap-2 bg-[#101D32] text-white px-6 py-3 rounded-r-lg border-l-4 border-[#B88A3B]">
+            <span className="inline-flex items-center gap-2 rounded-r-lg border-l-4 border-[#B88A3B] bg-[#101D32] px-6 py-3 text-white">
 
-              <Zap className="w-5 h-5 text-[#E8D5A3]" />
+              <Zap className="h-5 w-5 text-[#E8D5A3]" />
 
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-wide">
+              <h2 className="text-xl font-extrabold tracking-wide sm:text-2xl">
                 Performance Edge
               </h2>
 
             </span>
 
-            <p className="mt-6 text-[#334155] text-base sm:text-lg leading-8 font-semibold max-w-4xl">
+            <p className="mt-6 max-w-4xl text-base font-semibold leading-8 text-[#334155] sm:text-lg">
               A clutch of design features ensures that AMARON QUANTA
               batteries perform predictably and reliably everytime.
             </p>
 
           </div>
 
-          {/* FEATURES GRID */}
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
             {features.slice(1).map((feature, index) => (
               <div
                 key={index}
-                className="group bg-white rounded-xl p-6 border border-[#101D32]/10 hover:border-[#B88A3B]/60 hover:shadow-[0_12px_35px_rgba(16,29,50,0.08)] transition-all duration-300"
+                className="group rounded-xl border border-[#101D32]/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#B88A3B]/60 hover:shadow-[0_12px_35px_rgba(16,29,50,0.08)]"
               >
 
                 <div className="flex items-start gap-4">
 
-                  <span className="w-9 h-9 shrink-0 rounded-lg bg-[#B88A3B]/10 flex items-center justify-center group-hover:bg-[#101D32] transition-colors">
-                    <CheckCircle2 className="w-5 h-5 text-[#B88A3B] group-hover:text-[#E8D5A3]" />
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#B88A3B]/10 transition-colors group-hover:bg-[#101D32]">
+
+                    <CheckCircle2 className="h-5 w-5 text-[#B88A3B] group-hover:text-[#E8D5A3]" />
+
                   </span>
 
-                  <p className="text-[#192B46] text-sm sm:text-[15px] leading-7 font-semibold">
+                  <p className="text-sm font-semibold leading-7 text-[#192B46] sm:text-[15px]">
                     {feature}
                   </p>
 
@@ -303,47 +305,44 @@ export default function AmaronQuantaPage() {
           </div>
 
         </div>
-
       </section>
 
-      {/* ================================= */}
-      {/* ENQUIRY AND CATALOGUE SECTION */}
-      {/* ================================= */}
+      {/* =========================================
+          ENQUIRY AND CATALOGUE
+      ========================================= */}
 
-      <section className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-16">
+      <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
 
-        <div className="relative overflow-hidden bg-[#101D32] rounded-2xl p-8 sm:p-12 lg:p-14">
+        <div className="relative overflow-hidden rounded-2xl bg-[#101D32] p-7 sm:p-10 lg:p-14">
 
-          <div className="absolute -right-20 -top-24 w-72 h-72 rounded-full border-[35px] border-[#B88A3B]/10" />
+          <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full border-[35px] border-[#B88A3B]/10" />
 
-          <div className="relative flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="relative flex flex-col items-center justify-between gap-8 lg:flex-row">
 
             <div className="text-center lg:text-left">
 
-              <span className="text-[#E8D5A3] text-xs font-extrabold tracking-[0.25em] uppercase">
+              <span className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#E8D5A3]">
                 Need More Information?
               </span>
 
-              <h2 className="text-white text-2xl sm:text-3xl lg:text-4xl font-black mt-3">
+              <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl lg:text-4xl">
                 Interested in AMARON QUANTA?
               </h2>
 
-              <p className="text-white/65 text-sm sm:text-base mt-3 leading-7">
+              <p className="mt-3 text-sm leading-7 text-white/65 sm:text-base">
                 Contact our team for product information, pricing and
                 battery requirements.
               </p>
 
             </div>
 
-            {/* ACTION BUTTONS */}
-
-            <div className="relative flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
+            <div className="relative flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
 
               <a
                 href={`mailto:${enquiryEmail}?subject=${enquirySubject}&body=${enquiryBody}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-lg bg-[#0876A5] text-white font-extrabold text-sm sm:text-base shadow-lg hover:bg-[#09658D] hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#0876A5] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#09658D] sm:w-auto sm:text-base"
               >
-                <MessageCircle className="w-5 h-5" />
+                <MessageCircle className="h-5 w-5" />
                 Enquiry
               </a>
 
@@ -351,9 +350,9 @@ export default function AmaronQuantaPage() {
                 href={catalogueUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-lg bg-[#B88A3B] text-white font-extrabold text-sm sm:text-base shadow-lg hover:bg-[#A4782E] hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#B88A3B] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#A4782E] sm:w-auto sm:text-base"
               >
-                <Download className="w-5 h-5" />
+                <Download className="h-5 w-5" />
                 Download Catalogue
               </a>
 

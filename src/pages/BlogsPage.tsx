@@ -13,6 +13,8 @@ import {
   Factory,
   X,
   ChevronRight,
+  Sparkles,
+  Newspaper,
 } from "lucide-react";
 
 import { useRouter } from "@/lib/router";
@@ -187,348 +189,765 @@ export function BlogsPage() {
   }, [activeCategory, search]);
 
   const visibleFeatured =
-    activeCategory === "All" &&
-    !search.trim();
+    activeCategory === "All" && !search.trim();
 
-  if (selectedBlog) {
-    return (
-      <main className="min-h-screen bg-white pt-28 pb-20">
-        <article className="mx-auto max-w-4xl px-5 sm:px-8">
-          <button
-            onClick={() => setSelectedBlog(null)}
-            className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-[#A77B35] transition hover:gap-3"
-          >
-            <ArrowLeft size={17} />
-            Back to Blogs
-          </button>
-
-          <div className="mb-7 flex flex-wrap items-center gap-3">
-            <span className="rounded-full bg-[#E8D5A3]/40 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#8C6429]">
-              {selectedBlog.category}
-            </span>
-            <span className="flex items-center gap-1.5 text-sm text-gray-500">
-              <CalendarDays size={15} />
-              {selectedBlog.date}
-            </span>
-            <span className="flex items-center gap-1.5 text-sm text-gray-500">
-              <Clock3 size={15} />
-              {selectedBlog.readTime}
-            </span>
-          </div>
-
-          <h1 className="text-3xl font-bold leading-tight text-[#101D32] sm:text-5xl">
-            {selectedBlog.title}
-          </h1>
-
-          <p className="mt-6 text-lg leading-8 text-gray-600">
-            {selectedBlog.excerpt}
-          </p>
-
-          <div className="mt-9 overflow-hidden rounded-3xl">
-            <img
-              src={selectedBlog.image}
-              alt={selectedBlog.title}
-              className="h-[260px] w-full object-cover sm:h-[430px]"
-            />
-          </div>
-
-          <div className="mx-auto mt-10 max-w-3xl space-y-6">
-            {selectedBlog.content.map((paragraph, index) => (
-              <p
-                key={index}
-                className="text-base leading-8 text-gray-700 sm:text-lg"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
-
-          <div className="mt-14 rounded-3xl bg-[#101D32] p-8 text-white sm:p-10">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#E8D5A3]">
-              Need an electrical solution?
-            </span>
-            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">
-              Let's discuss your project.
-            </h2>
-            <p className="mt-3 max-w-xl leading-7 text-white/70">
-              Connect with Susheen Techno Power Systems to discuss your
-              industrial electrical and automation requirements.
-            </p>
-            <button
-              onClick={() => navigate("/contact")}
-              className="mt-7 inline-flex items-center gap-3 rounded-xl bg-[#E8D5A3] px-6 py-3.5 font-bold text-[#101D32] transition hover:bg-white"
-            >
-              Contact Our Team
-              <ArrowRight size={18} />
-            </button>
-          </div>
-        </article>
-      </main>
-    );
-  }
+  const scrollToBlogs = () => {
+    document.getElementById("blog-list")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   return (
-    <main className="min-h-screen bg-white pt-24">
-      {/* HERO */}
-      <section className="relative overflow-hidden bg-[#101D32] py-20 sm:py-28">
-        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full border border-[#E8D5A3]/15" />
-        <div className="absolute -right-10 -top-14 h-52 w-52 rounded-full border border-[#E8D5A3]/15" />
-        <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#B88A3B]/10 blur-3xl" />
+    <main className="blogs-page min-h-screen overflow-x-hidden bg-[#F7F5F0] pt-24 sm:pt-28">
 
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="max-w-3xl">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E8D5A3]/30 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-[#E8D5A3]">
-              <BookOpen size={15} />
-              STPS Knowledge Centre
-            </div>
+      <style>{`
+        .blogs-page {
+          scroll-behavior: smooth;
+        }
 
-            <h1 className="text-4xl font-bold leading-tight text-white sm:text-6xl">
-              Insights That
-              <span className="block text-[#E8D5A3]">
-                Power Industries.
-              </span>
-            </h1>
+        .blog-card {
+          transition:
+            transform .35s ease,
+            box-shadow .35s ease,
+            border-color .35s ease;
+        }
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-white/70 sm:text-lg">
-              Explore electrical engineering insights, industrial
-              solutions, automation technologies and practical knowledge
-              from the world of power systems.
-            </p>
+        .blog-card:hover {
+          transform: translateY(-7px);
+          border-color: rgba(184,138,59,.4);
+          box-shadow: 0 22px 48px rgba(16,29,50,.11);
+        }
 
-            <div className="mt-9 flex flex-wrap gap-4">
+        .blog-image {
+          transition: transform .7s cubic-bezier(.2,.8,.2,1);
+        }
+
+        .blog-card:hover .blog-image {
+          transform: scale(1.07);
+        }
+
+        .blog-category {
+          transition: all .25s ease;
+        }
+
+        .blog-category.active {
+          background: #101D32;
+          color: white;
+          border-color: #101D32;
+          box-shadow: 0 6px 18px rgba(16,29,50,.16);
+        }
+
+        .blog-category:not(.active):hover {
+          border-color: #B88A3B;
+          color: #101D32;
+          background: #FBF9F4;
+        }
+
+        .blog-search:focus-within {
+          border-color: #B88A3B;
+          box-shadow: 0 0 0 4px rgba(184,138,59,.10);
+        }
+
+        .blog-hero-glow {
+          animation: blogGlow 7s ease-in-out infinite;
+        }
+
+        .blog-hero-ring {
+          animation: blogRing 18s linear infinite;
+        }
+
+        @keyframes blogGlow {
+          0%, 100% { opacity: .35; transform: scale(.96); }
+          50% { opacity: .7; transform: scale(1.05); }
+        }
+
+        @keyframes blogRing {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+
+        .blog-scrollbar {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+
+        .blog-scrollbar::-webkit-scrollbar {
+          display: none;
+        }
+
+        @media (max-width: 640px) {
+          .blog-hero-ring {
+            opacity: .65;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .blog-hero-glow,
+          .blog-hero-ring {
+            animation: none !important;
+          }
+
+          .blog-card,
+          .blog-image,
+          .blog-category {
+            transition: none !important;
+          }
+
+          .blogs-page {
+            scroll-behavior: auto;
+          }
+        }
+      `}</style>
+
+      {/* ARTICLE READING PAGE */}
+
+      {selectedBlog ? (
+        <article className="min-h-screen bg-[#F7F5F0] pb-16 sm:pb-24">
+
+          {/* ARTICLE HERO */}
+
+          <section className="relative overflow-hidden bg-[#101D32] px-4 pb-12 pt-8 sm:px-6 sm:pb-16 lg:px-8">
+
+            <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#E8D5A3]/15 sm:h-96 sm:w-96" />
+            <div className="absolute -right-10 -top-10 h-52 w-52 rounded-full border border-[#E8D5A3]/15 sm:h-64 sm:w-64" />
+
+            <div className="relative mx-auto max-w-5xl">
+
               <button
-                onClick={() =>
-                  document.getElementById("blog-list")?.scrollIntoView({
-                    behavior: "smooth",
-                  })
-                }
-                className="inline-flex items-center gap-3 rounded-xl bg-[#E8D5A3] px-6 py-3.5 font-bold text-[#101D32] transition hover:bg-white"
+                onClick={() => setSelectedBlog(null)}
+                className="mb-9 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-[#E8D5A3] transition hover:bg-white/10"
               >
-                Explore Articles
-                <ArrowRight size={18} />
+                <ArrowLeft size={17} />
+                Back to Articles
               </button>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* FEATURED ARTICLE */}
-      {visibleFeatured && (
-        <section className="mx-auto max-w-7xl px-5 pt-16 sm:px-8 sm:pt-20">
-          <div className="mb-7 flex items-center gap-3">
-            <span className="h-8 w-1 rounded-full bg-[#B88A3B]" />
-            <h2 className="text-2xl font-bold text-[#101D32]">
-              Featured Article
-            </h2>
-          </div>
+              <div className="mb-6 flex flex-wrap items-center gap-3">
 
-          <div className="grid overflow-hidden rounded-3xl bg-white shadow-[0_15px_50px_rgba(16,29,50,0.07)] lg:grid-cols-2">
-            <div className="relative min-h-[280px] overflow-hidden lg:min-h-[440px]">
-              <img
-                src={featuredBlog.image}
-                alt={featuredBlog.title}
-                className="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"
-              />
-              <div className="absolute left-6 top-6 rounded-full bg-[#E8D5A3] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#101D32]">
-                Editor's Pick
+                <span className="rounded-full border border-[#E8D5A3]/30 bg-[#E8D5A3]/10 px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#E8D5A3] sm:text-xs">
+                  {selectedBlog.category}
+                </span>
+
+                <span className="flex items-center gap-1.5 text-xs text-white/65 sm:text-sm">
+                  <CalendarDays size={15} />
+                  {selectedBlog.date}
+                </span>
+
+                <span className="flex items-center gap-1.5 text-xs text-white/65 sm:text-sm">
+                  <Clock3 size={15} />
+                  {selectedBlog.readTime}
+                </span>
+
               </div>
-            </div>
 
-            <div className="flex flex-col justify-center p-7 sm:p-11">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#A77B35]">
-                {featuredBlog.category}
-              </span>
+              <h1 className="max-w-4xl text-3xl font-bold leading-tight tracking-tight text-white min-[375px]:text-4xl sm:text-5xl lg:text-6xl">
+                {selectedBlog.title}
+              </h1>
 
-              <h3 className="mt-4 text-2xl font-bold leading-snug text-[#101D32] sm:text-4xl">
-                {featuredBlog.title}
-              </h3>
-
-              <p className="mt-5 leading-8 text-gray-600">
-                {featuredBlog.excerpt}
+              <p className="mt-6 max-w-3xl text-sm leading-7 text-white/70 sm:text-lg sm:leading-8">
+                {selectedBlog.excerpt}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-5 text-sm text-gray-500">
-                <span className="flex items-center gap-2">
-                  <CalendarDays size={16} />
-                  {featuredBlog.date}
+            </div>
+          </section>
+
+          {/* ARTICLE CONTENT */}
+
+          <div className="mx-auto -mt-2 max-w-5xl px-4 sm:px-6 lg:px-8">
+
+            <div className="overflow-hidden rounded-2xl border border-[#E8E3D9] bg-white shadow-xl sm:rounded-3xl">
+
+              <img
+                src={selectedBlog.image}
+                alt={selectedBlog.title}
+                className="h-[230px] w-full object-cover sm:h-[360px] lg:h-[470px]"
+              />
+
+              <div className="mx-auto max-w-3xl px-5 py-8 sm:px-10 sm:py-12 lg:px-14">
+
+                <div className="mb-8 flex items-center gap-3 border-b border-[#E8E3D9] pb-6">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#101D32]">
+                    <BookOpen className="h-5 w-5 text-[#E8D5A3]" />
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-bold text-[#101D32]">
+                      STPS Knowledge Centre
+                    </p>
+                    <p className="mt-1 text-xs text-gray-500">
+                      Insights from Susheen Techno Power Systems
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-6 sm:space-y-7">
+                  {selectedBlog.content.map((paragraph, index) => (
+                    <p
+                      key={index}
+                      className="text-[15px] leading-8 text-[#566174] sm:text-lg sm:leading-9"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+              </div>
+            </div>
+
+            {/* ARTICLE CTA */}
+
+            <div className="relative mt-10 overflow-hidden rounded-2xl bg-[#101D32] p-6 text-white shadow-xl sm:mt-14 sm:rounded-3xl sm:p-10 lg:p-12">
+
+              <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full border border-[#E8D5A3]/15" />
+
+              <div className="relative">
+
+                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#E8D5A3] sm:text-xs">
+                  <ShieldCheck size={16} />
+                  Need an electrical solution?
                 </span>
-                <span className="flex items-center gap-2">
-                  <Clock3 size={16} />
-                  {featuredBlog.readTime}
-                </span>
+
+                <h2 className="mt-4 text-2xl font-bold sm:text-3xl">
+                  Let's discuss your project.
+                </h2>
+
+                <p className="mt-3 max-w-xl text-sm leading-7 text-white/65 sm:text-base">
+                  Connect with Susheen Techno Power Systems to discuss your
+                  industrial electrical and automation requirements.
+                </p>
+
+                <button
+                  onClick={() => navigate("/contact")}
+                  className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#E8D5A3] px-6 py-4 text-sm font-bold text-[#101D32] transition hover:bg-white sm:w-auto"
+                >
+                  Contact Our Team
+                  <ArrowRight size={18} />
+                </button>
+
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                setSelectedBlog(null);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#A77B35] transition hover:gap-3"
+            >
+              <ArrowLeft size={17} />
+              Return to All Articles
+            </button>
+
+          </div>
+        </article>
+      ) : (
+
+        <>
+          {/* MAIN HERO */}
+
+          <section className="relative overflow-hidden bg-[#101D32]">
+
+            <div className="absolute inset-0 bg-gradient-to-br from-[#101D32] via-[#142640] to-[#192B46]" />
+
+            <div className="blog-hero-glow absolute -right-24 -top-28 h-72 w-72 rounded-full bg-[#B88A3B]/15 blur-3xl sm:h-96 sm:w-96" />
+
+            <div className="absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#B88A3B]/10 blur-3xl" />
+
+            <div className="blog-hero-ring absolute -right-20 top-8 hidden h-[480px] w-[480px] rounded-full border border-[#E8D5A3]/10 lg:block" />
+
+            <div className="absolute right-10 top-20 hidden h-72 w-72 rounded-full border border-[#E8D5A3]/10 lg:block" />
+
+            <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:gap-16 lg:px-8 lg:py-24">
+
+              <div className="max-w-3xl">
+
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#E8D5A3]/30 bg-white/5 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.17em] text-[#E8D5A3] sm:px-4 sm:text-xs sm:tracking-[.22em]">
+                  <BookOpen size={15} />
+                  STPS Knowledge Centre
+                </div>
+
+                <h1 className="text-4xl font-bold leading-[1.13] tracking-tight text-white min-[375px]:text-5xl sm:text-6xl lg:text-[68px]">
+                  Insights That
+                  <span className="mt-1 block text-transparent bg-clip-text bg-gradient-to-r from-[#E8D5A3] via-[#D5B875] to-[#B88A3B]">
+                    Power Industries.
+                  </span>
+                </h1>
+
+                <p className="mt-6 max-w-2xl text-sm leading-7 text-white/70 sm:mt-7 sm:text-lg sm:leading-8">
+                  Explore electrical engineering insights, industrial
+                  solutions, automation technologies and practical knowledge
+                  from the world of power systems.
+                </p>
+
+                <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row sm:mt-9">
+
+                  <button
+                    onClick={scrollToBlogs}
+                    className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#E8D5A3] px-6 py-4 text-sm font-bold text-[#101D32] shadow-lg transition hover:-translate-y-1 hover:bg-white hover:shadow-xl min-[420px]:w-auto"
+                  >
+                    Explore Articles
+                    <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                  </button>
+
+                  <button
+                    onClick={() => navigate("/contact")}
+                    className="inline-flex w-full items-center justify-center gap-3 rounded-xl border border-white/20 bg-white/5 px-6 py-4 text-sm font-semibold text-white transition hover:border-[#E8D5A3]/50 hover:bg-white/10 min-[420px]:w-auto"
+                  >
+                    Contact Our Team
+                  </button>
+
+                </div>
+
+                <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6">
+
+                  <div className="flex items-center gap-2 text-xs text-white/65 sm:text-sm">
+                    <Zap size={16} className="text-[#E8D5A3]" />
+                    Electrical Insights
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs text-white/65 sm:text-sm">
+                    <Factory size={16} className="text-[#E8D5A3]" />
+                    Industrial Knowledge
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs text-white/65 sm:text-sm">
+                    <ShieldCheck size={16} className="text-[#E8D5A3]" />
+                    Practical Guidance
+                  </div>
+
+                </div>
+
               </div>
 
-              <button
-                onClick={() => setSelectedBlog(featuredBlog)}
-                className="mt-8 inline-flex w-fit items-center gap-3 rounded-xl bg-[#101D32] px-6 py-3.5 font-semibold text-white transition hover:bg-[#B88A3B]"
-              >
-                Read Article
-                <ArrowRight size={18} />
-              </button>
+              {/* HERO VISUAL */}
+
+              <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+
+                <div className="absolute -inset-4 rounded-[2rem] border border-[#E8D5A3]/15 sm:-inset-5" />
+
+                <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-2xl backdrop-blur-sm sm:rounded-3xl sm:p-8">
+
+                  <div className="flex items-center justify-between border-b border-white/10 pb-5">
+
+                    <div>
+                      <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#E8D5A3]">
+                        Power Knowledge
+                      </p>
+                      <h2 className="mt-2 text-lg font-bold text-white sm:text-xl">
+                        Learn. Understand. Improve.
+                      </h2>
+                    </div>
+
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E8D5A3]/30 bg-[#E8D5A3]/10">
+                      <Newspaper className="h-5 w-5 text-[#E8D5A3]" />
+                    </div>
+
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 py-6 sm:gap-4">
+
+                    {[
+                      { icon: Zap, title: "Electrical", desc: "Power systems" },
+                      { icon: Factory, title: "Industrial", desc: "Plant solutions" },
+                      { icon: Settings, title: "Automation", desc: "Smart control" },
+                      { icon: ShieldCheck, title: "Maintenance", desc: "System reliability" },
+                    ].map((item) => (
+                      <div
+                        key={item.title}
+                        className="rounded-xl border border-white/10 bg-white/[0.05] p-4 transition hover:border-[#E8D5A3]/40 hover:bg-white/[0.09] sm:p-5"
+                      >
+                        <item.icon className="h-6 w-6 text-[#E8D5A3]" />
+                        <h3 className="mt-4 text-sm font-bold text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-white/50">
+                          {item.desc}
+                        </p>
+                      </div>
+                    ))}
+
+                  </div>
+
+                  <div className="flex items-center gap-3 rounded-xl border border-[#E8D5A3]/20 bg-[#E8D5A3]/10 p-4">
+
+                    <Sparkles className="h-5 w-5 shrink-0 text-[#E8D5A3]" />
+
+                    <p className="text-xs leading-6 text-white/75">
+                      Explore practical knowledge for better power and
+                      electrical system decisions.
+                    </p>
+
+                  </div>
+
+                </div>
+              </div>
+
             </div>
-          </div>
-        </section>
-      )}
+          </section>
 
-      {/* BLOG LIST */}
-      <section
-        id="blog-list"
-        className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20"
-      >
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#A77B35]">
-              Explore & Learn
-            </span>
-            <h2 className="mt-3 text-3xl font-bold text-[#101D32] sm:text-4xl">
-              Latest Articles
-            </h2>
-            <p className="mt-3 text-gray-600">
-              Knowledge and insights for a smarter industrial future.
-            </p>
-          </div>
+          {/* FEATURED ARTICLE */}
 
-          <div className="relative w-full md:max-w-xs">
-            <Search
-              size={18}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-            />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search articles..."
-              className="w-full rounded-xl border border-gray-200 bg-white py-3.5 pl-11 pr-4 text-sm outline-none transition focus:border-[#B88A3B] focus:ring-2 focus:ring-[#B88A3B]/10"
-            />
-          </div>
-        </div>
+          {visibleFeatured && (
+            <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 sm:pt-20 lg:px-8">
 
-        {/* CATEGORY FILTERS */}
-        <div className="mt-9 flex gap-2 overflow-x-auto pb-3">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold transition ${
-                activeCategory === category
-                  ? "bg-[#101D32] text-white shadow-lg"
-                  : "border border-gray-200 bg-white text-gray-600 hover:border-[#B88A3B] hover:text-[#101D32]"
-              }`}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
+              <div className="mb-7 flex items-center justify-between gap-4">
 
-        {/* ARTICLE CARDS */}
-        {filteredBlogs.length > 0 ? (
-          <div className="mt-9 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredBlogs.map((blog) => {
-              const CategoryIcon =
-                categoryIcons[blog.category] || BookOpen;
+                <div className="flex items-center gap-3">
+                  <span className="h-9 w-1 rounded-full bg-[#B88A3B]" />
 
-              return (
-                <article
-                  key={blog.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_8px_30px_rgba(16,29,50,0.04)] transition duration-300 hover:-translate-y-2 hover:shadow-[0_18px_45px_rgba(16,29,50,0.11)]"
-                >
-                  <div className="relative h-56 overflow-hidden">
-                    <img
-                      src={blog.image}
-                      alt={blog.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
-                    />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-2 text-xs font-bold text-[#101D32] shadow">
-                      {blog.category}
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A77B35]">
+                      Editor's Selection
+                    </p>
+                    <h2 className="mt-1 text-xl font-bold text-[#101D32] sm:text-2xl">
+                      Featured Article
+                    </h2>
+                  </div>
+                </div>
+
+                <span className="hidden items-center gap-2 rounded-full border border-[#E8D5A3] bg-white px-4 py-2 text-xs font-semibold text-[#A77B35] sm:inline-flex">
+                  <Sparkles size={14} />
+                  Recommended Read
+                </span>
+
+              </div>
+
+              <div className="grid overflow-hidden rounded-2xl border border-[#E8E3D9] bg-white shadow-[0_15px_50px_rgba(16,29,50,0.07)] lg:grid-cols-2 lg:rounded-3xl">
+
+                <div className="group relative min-h-[240px] overflow-hidden sm:min-h-[340px] lg:min-h-[460px]">
+
+                  <img
+                    src={featuredBlog.image}
+                    alt={featuredBlog.title}
+                    loading="lazy"
+                    className="blog-image absolute inset-0 h-full w-full object-cover"
+                  />
+
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101D32]/55 via-transparent to-transparent" />
+
+                  <div className="absolute left-5 top-5 rounded-full bg-[#E8D5A3] px-4 py-2 text-[10px] font-bold uppercase tracking-wider text-[#101D32] sm:left-7 sm:top-7 sm:text-xs">
+                    Editor's Pick
+                  </div>
+
+                  <div className="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7">
+                    <span className="rounded-full border border-white/20 bg-[#101D32]/65 px-3 py-2 text-xs font-semibold text-white backdrop-blur">
+                      {featuredBlog.category}
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
-                      <span className="flex items-center gap-1.5">
-                        <CalendarDays size={14} />
-                        {blog.date}
-                      </span>
-                      <span className="flex items-center gap-1.5">
-                        <Clock3 size={14} />
-                        {blog.readTime}
-                      </span>
-                    </div>
+                </div>
 
-                    <h3 className="mt-5 text-xl font-bold leading-snug text-[#101D32] transition group-hover:text-[#A77B35]">
-                      {blog.title}
-                    </h3>
+                <div className="flex flex-col justify-center p-5 sm:p-9 lg:p-12">
 
-                    <p className="mt-3 flex-1 text-sm leading-7 text-gray-600">
-                      {blog.excerpt}
-                    </p>
+                  <span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#A77B35] sm:text-xs">
+                    Featured Knowledge
+                  </span>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-gray-100 pt-5">
-                      <span className="flex items-center gap-2 text-xs font-semibold text-gray-500">
-                        <CategoryIcon size={15} />
-                        STPS Insights
-                      </span>
+                  <h3 className="mt-4 text-2xl font-bold leading-snug text-[#101D32] sm:text-3xl lg:text-4xl">
+                    {featuredBlog.title}
+                  </h3>
 
-                      <button
-                        onClick={() => setSelectedBlog(blog)}
-                        className="inline-flex items-center gap-2 text-sm font-bold text-[#A77B35] transition hover:gap-3"
-                      >
-                        Read Article
-                        <ChevronRight size={17} />
-                      </button>
-                    </div>
+                  <p className="mt-5 text-sm leading-7 text-gray-600 sm:text-base sm:leading-8">
+                    {featuredBlog.excerpt}
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-gray-500 sm:text-sm">
+
+                    <span className="flex items-center gap-2">
+                      <CalendarDays size={16} className="text-[#B88A3B]" />
+                      {featuredBlog.date}
+                    </span>
+
+                    <span className="flex items-center gap-2">
+                      <Clock3 size={16} className="text-[#B88A3B]" />
+                      {featuredBlog.readTime}
+                    </span>
+
                   </div>
-                </article>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="mt-10 rounded-2xl border border-dashed border-gray-300 bg-white p-12 text-center">
-            <Search size={32} className="mx-auto text-gray-400" />
-            <h3 className="mt-4 text-lg font-bold text-[#101D32]">
-              No articles found
-            </h3>
-            <p className="mt-2 text-sm text-gray-500">
-              Try another search term or choose a different category.
-            </p>
-            <button
-              onClick={() => {
-                setSearch("");
-                setActiveCategory("All");
-              }}
-              className="mt-5 font-semibold text-[#A77B35]"
-            >
-              Clear Filters
-            </button>
-          </div>
-        )}
-      </section>
 
-      {/* BOTTOM CTA */}
-      <section className="bg-[#101D32] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-center">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#E8D5A3]">
-              Susheen Techno Power Systems
-            </span>
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl">
-              Looking for the right electrical solution?
-            </h2>
-            <p className="mt-4 leading-7 text-white/65">
-              Talk to our team about your industrial electrical,
-              power distribution and automation requirements.
-            </p>
-          </div>
+                  <button
+                    onClick={() => {
+                      setSelectedBlog(featuredBlog);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#101D32] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#B88A3B] sm:w-fit"
+                  >
+                    Read Full Article
+                    <ArrowRight size={18} />
+                  </button>
 
-          <button
-            onClick={() => navigate("/contact")}
-            className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-[#E8D5A3] px-7 py-4 font-bold text-[#101D32] transition hover:bg-white"
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* BLOG LIST */}
+
+          <section
+            id="blog-list"
+            className="mx-auto max-w-7xl scroll-mt-28 px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
           >
-            Get in Touch
-            <ArrowRight size={19} />
-          </button>
-        </div>
-      </section>
+
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+
+              <div>
+                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#A77B35] sm:text-xs">
+                  <span className="h-px w-7 bg-[#B88A3B]" />
+                  Explore & Learn
+                </span>
+
+                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#101D32] sm:text-4xl">
+                  Latest Articles
+                </h2>
+
+                <p className="mt-3 max-w-xl text-sm leading-7 text-gray-600 sm:text-base">
+                  Knowledge and insights for a smarter industrial future.
+                </p>
+              </div>
+
+              {/* SEARCH */}
+
+              <div className="blog-search relative w-full rounded-xl border border-[#E5DED0] bg-white transition-all duration-300 lg:max-w-sm">
+
+                <Search
+                  size={19}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                />
+
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search articles..."
+                  aria-label="Search articles"
+                  className="w-full rounded-xl bg-transparent py-4 pl-12 pr-12 text-sm text-[#101D32] outline-none placeholder:text-gray-400"
+                />
+
+                {search && (
+                  <button
+                    onClick={() => setSearch("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-gray-400 transition hover:bg-gray-100 hover:text-[#101D32]"
+                  >
+                    <X size={16} />
+                  </button>
+                )}
+
+              </div>
+
+            </div>
+
+            {/* CATEGORY FILTERS */}
+
+            <div className="blog-scrollbar mt-8 flex gap-2.5 overflow-x-auto pb-3 sm:mt-10">
+
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setActiveCategory(category)}
+                  className={`blog-category shrink-0 rounded-full border px-4 py-3 text-xs font-semibold sm:px-5 sm:text-sm ${
+                    activeCategory === category
+                      ? "active"
+                      : "border-[#E5DED0] bg-white text-gray-600"
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+
+            </div>
+
+            {/* RESULT INFORMATION */}
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+
+              <p className="text-xs text-gray-500 sm:text-sm">
+                Showing{" "}
+                <span className="font-bold text-[#101D32]">
+                  {filteredBlogs.length + (visibleFeatured ? 1 : 0)}
+                </span>{" "}
+                {filteredBlogs.length + (visibleFeatured ? 1 : 0) === 1
+                  ? "article"
+                  : "articles"}
+              </p>
+
+              {(search || activeCategory !== "All") && (
+                <button
+                  onClick={() => {
+                    setSearch("");
+                    setActiveCategory("All");
+                  }}
+                  className="text-xs font-bold text-[#A77B35] transition hover:text-[#101D32]"
+                >
+                  Clear all filters
+                </button>
+              )}
+
+            </div>
+
+            {/* ARTICLE CARDS */}
+
+            {filteredBlogs.length > 0 ? (
+
+              <div className="mt-7 grid grid-cols-1 gap-5 min-[560px]:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+
+                {filteredBlogs.map((blog) => {
+                  const CategoryIcon =
+                    categoryIcons[blog.category] || BookOpen;
+
+                  return (
+                    <article
+                      key={blog.id}
+                      className="blog-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E8E3D9] bg-white shadow-[0_8px_30px_rgba(16,29,50,0.04)]"
+                    >
+
+                      {/* CARD IMAGE */}
+
+                      <div className="relative h-52 overflow-hidden sm:h-56">
+
+                        <img
+                          src={blog.image}
+                          alt={blog.title}
+                          loading="lazy"
+                          className="blog-image h-full w-full object-cover"
+                        />
+
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#101D32]/40 to-transparent opacity-70" />
+
+                        <span className="absolute left-4 top-4 rounded-full border border-white/60 bg-white/95 px-3 py-2 text-[10px] font-bold text-[#101D32] shadow-sm sm:text-xs">
+                          {blog.category}
+                        </span>
+
+                      </div>
+
+                      {/* CARD CONTENT */}
+
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-gray-500 sm:text-xs">
+
+                          <span className="flex items-center gap-1.5">
+                            <CalendarDays size={14} className="text-[#B88A3B]" />
+                            {blog.date}
+                          </span>
+
+                          <span className="flex items-center gap-1.5">
+                            <Clock3 size={14} className="text-[#B88A3B]" />
+                            {blog.readTime}
+                          </span>
+
+                        </div>
+
+                        <h3 className="mt-5 text-lg font-bold leading-snug text-[#101D32] transition-colors group-hover:text-[#A77B35] sm:text-xl">
+                          {blog.title}
+                        </h3>
+
+                        <p className="mt-3 flex-1 text-sm leading-7 text-gray-600">
+                          {blog.excerpt}
+                        </p>
+
+                        <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#EEEAE2] pt-5">
+
+                          <span className="flex min-w-0 items-center gap-2 text-[10px] font-semibold text-gray-500 sm:text-xs">
+                            <CategoryIcon size={15} className="shrink-0 text-[#B88A3B]" />
+                            <span className="truncate">STPS Insights</span>
+                          </span>
+
+                          <button
+                            onClick={() => {
+                              setSelectedBlog(blog);
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#A77B35] transition hover:gap-2.5 sm:text-sm"
+                          >
+                            Read Article
+                            <ChevronRight size={17} />
+                          </button>
+
+                        </div>
+
+                      </div>
+                    </article>
+                  );
+                })}
+
+              </div>
+
+            ) : (
+
+              <div className="mt-9 rounded-2xl border border-dashed border-[#D9C49A] bg-white px-5 py-12 text-center sm:py-16">
+
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F7F5F0]">
+                  <Search size={29} className="text-[#B88A3B]" />
+                </div>
+
+                <h3 className="mt-5 text-xl font-bold text-[#101D32]">
+                  No articles found
+                </h3>
+
+                <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-gray-500">
+                  We couldn't find articles matching your search.
+                  Try another search term or choose a different category.
+                </p>
+
+                <button
+                  onClick={() => {
+                    setSearch("");
+                    setActiveCategory("All");
+                  }}
+                  className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#101D32] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#B88A3B]"
+                >
+                  Clear Filters
+                  <X size={16} />
+                </button>
+
+              </div>
+
+            )}
+
+          </section>
+
+          {/* BOTTOM CTA */}
+
+          <section className="relative overflow-hidden bg-[#101D32] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+
+            <div className="absolute -right-20 -top-28 h-72 w-72 rounded-full border border-[#E8D5A3]/10 sm:h-96 sm:w-96" />
+
+            <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-[#B88A3B]/10 blur-3xl" />
+
+            <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+
+              <div className="max-w-2xl">
+
+                <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#E8D5A3] sm:text-xs">
+                  <span className="h-px w-7 bg-[#E8D5A3]" />
+                  Susheen Techno Power Systems
+                </span>
+
+                <h2 className="mt-4 text-2xl font-bold leading-tight text-white min-[375px]:text-3xl sm:text-4xl">
+                  Looking for the right electrical solution?
+                </h2>
+
+                <p className="mt-4 text-sm leading-7 text-white/65 sm:text-base">
+                  Talk to our team about your industrial electrical,
+                  power distribution and automation requirements.
+                </p>
+
+              </div>
+
+              <button
+                onClick={() => navigate("/contact")}
+                className="group inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-[#E8D5A3] px-7 py-4 text-sm font-bold text-[#101D32] shadow-lg transition hover:-translate-y-1 hover:bg-white hover:shadow-xl sm:w-auto"
+              >
+                Get in Touch
+                <ArrowRight size={19} className="transition-transform group-hover:translate-x-1" />
+              </button>
+
+            </div>
+
+          </section>
+        </>
+      )}
+
     </main>
   );
 }

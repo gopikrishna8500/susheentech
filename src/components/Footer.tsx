@@ -219,6 +219,7 @@ export function Footer() {
         </div>
       </div>
 
+
       {/* Bottom Footer */}
       <div className="border-t border-white/10 bg-[#0C1729]">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
@@ -238,6 +239,18 @@ export function Footer() {
             </span>
           </p>
 
+          <p className="text-xs text-slate-500 text-center">
+            Designed & Developed by{" "}
+            <a
+              href="https://idealpathsoftwaresolutions.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#E8D5A3] font-semibold hover:text-white transition-colors"
+            >
+              Ideal Path Software Solutions
+            </a>
+          </p>
+
           <button
             onClick={() => navigate("/")}
             className="text-xs text-slate-500 hover:text-[#E8D5A3] transition-colors"
@@ -248,5 +261,7 @@ export function Footer() {
         </div>
       </div>
     </footer>
+
+
   );
 }

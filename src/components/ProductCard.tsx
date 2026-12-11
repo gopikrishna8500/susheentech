@@ -17,12 +17,18 @@ import { site } from "@/lib/site";
 import { useCart } from "@/lib/cart";
 import { useRouter } from "@/lib/router";
 
-export function ProductCard({ product }: { product: Product }) {
+type ProductCardProps = {
+  product: Product;
+  onViewProduct?: () => void;
+};
+
+export function ProductCard({
+  product,
+  onViewProduct,
+}: ProductCardProps) {
   const { addToCart } = useCart();
   const { navigate } = useRouter();
 
-  // Get valid capacity options.
-  // "Contact for capacity" is displayed as text, not as a dropdown option.
   const options = Array.isArray(product.capacity_options)
     ? product.capacity_options.filter(
         (option): option is string =>
@@ -36,37 +42,22 @@ export function ProductCard({ product }: { product: Product }) {
     options[0] || product.capacity || "Contact for capacity"
   );
 
-  // Keep selected capacity synchronized with product data.
   useEffect(() => {
-    const currentOptions = Array.isArray(product.capacity_options)
-      ? product.capacity_options.filter(
-          (option): option is string =>
-            typeof option === "string" &&
-            option.trim().length > 0 &&
-            option.trim().toLowerCase() !== "contact for capacity"
-        )
-      : [];
-
     setSelected((current) => {
-      if (currentOptions.length > 0) {
-        return currentOptions.includes(current)
-          ? current
-          : currentOptions[0];
+      if (options.length > 0) {
+        return options.includes(current) ? current : options[0];
       }
-
       return product.capacity || "Contact for capacity";
     });
   }, [product.id, product.capacity, product.capacity_options]);
 
   const [showEnquiry, setShowEnquiry] = useState(false);
-
   const [customerName, setCustomerName] = useState("");
   const [companyName, setCompanyName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [message, setMessage] = useState("");
-
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -79,9 +70,7 @@ export function ProductCard({ product }: { product: Product }) {
     document.body.style.overflow = "hidden";
 
     const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setShowEnquiry(false);
-      }
+      if (event.key === "Escape") setShowEnquiry(false);
     };
 
     window.addEventListener("keydown", handleEscape);
@@ -92,8 +81,12 @@ export function ProductCard({ product }: { product: Product }) {
     };
   }, [showEnquiry]);
 
-  const selectCapacity = (capacity: string) => {
-    setSelected(capacity);
+  const openProduct = () => {
+    if (onViewProduct) {
+      onViewProduct();
+    } else {
+      navigate(`/products/${product.slug}`);
+    }
   };
 
   const handleAdd = () => {
@@ -101,10 +94,6 @@ export function ProductCard({ product }: { product: Product }) {
       product,
       selected || product.capacity || "Contact for capacity"
     );
-  };
-
-  const openProduct = () => {
-    navigate(`/products/${product.slug}`);
   };
 
   const openEnquiry = () => {
@@ -138,7 +127,7 @@ export function ProductCard({ product }: { product: Product }) {
       "--------------------------",
       `Name: ${customerName.trim()}`,
       `Company: ${companyName.trim() || "Not provided"}`,
-      `Mobile1: ${phone.trim()}`,
+      `Mobile: ${phone.trim()}`,
       `Email: ${email.trim()}`,
       "",
       "REQUIREMENTS",
@@ -156,7 +145,6 @@ export function ProductCard({ product }: { product: Product }) {
     event: React.FormEvent<HTMLFormElement>
   ) => {
     event.preventDefault();
-
     if (submitting) return;
 
     setSubmitting(true);
@@ -167,7 +155,6 @@ export function ProductCard({ product }: { product: Product }) {
     try {
       const enquiryQuantity = Math.max(1, Number(quantity) || 1);
 
-      // Save enquiry in Supabase.
       const { error: insertError } = await supabase
         .from("product_enquiries")
         .insert({
@@ -182,60 +169,43 @@ export function ProductCard({ product }: { product: Product }) {
           message: message.trim() || null,
         });
 
-      if (insertError) {
-        throw insertError;
-      }
+      if (insertError) throw insertError;
 
-      // Send notification through Resend.
       try {
         const { data: emailResult, error: emailError } =
-          await supabase.functions.invoke(
-            "send-stps-notification",
-            {
-              body: {
-                event_type: "enquiry",
-                customer_name: customerName.trim(),
-                customer_email: email.trim(),
-                customer_phone: phone.trim(),
-                company: companyName.trim() || "Not provided",
-                address: "",
-                items: [
-                  {
-                    name: product.name,
-                    category: product.category,
-                    capacity: selected,
-                    quantity: enquiryQuantity,
-                  },
-                ],
-                total_amount: 0,
-                notes:
-                  message.trim() ||
-                  "No additional requirements provided.",
-              },
-            }
-          );
+          await supabase.functions.invoke("send-stps-notification", {
+            body: {
+              event_type: "enquiry",
+              customer_name: customerName.trim(),
+              customer_email: email.trim(),
+              customer_phone: phone.trim(),
+              company: companyName.trim() || "Not provided",
+              address: "",
+              items: [
+                {
+                  name: product.name,
+                  category: product.category,
+                  capacity: selected,
+                  quantity: enquiryQuantity,
+                },
+              ],
+              total_amount: 0,
+              notes:
+                message.trim() ||
+                "No additional requirements provided.",
+            },
+          });
 
         if (emailError) {
-          console.error(
-            "Enquiry email notification failed:",
-            emailError
-          );
+          console.error("Enquiry email notification failed:", emailError);
         } else if (!emailResult?.success) {
-          console.error(
-            "Email notification unsuccessful:",
-            emailResult
-          );
+          console.error("Email notification unsuccessful:", emailResult);
         }
       } catch (emailErr) {
-        console.error(
-          "Enquiry email notification error:",
-          emailErr
-        );
+        console.error("Enquiry email notification error:", emailErr);
       }
 
-      // Prepare WhatsApp.
       const url = createWhatsAppUrl();
-
       setWhatsappUrl(url);
       setSuccess(true);
 
@@ -247,7 +217,6 @@ export function ProductCard({ product }: { product: Product }) {
         }
       }
 
-      // Reset customer form.
       setCustomerName("");
       setCompanyName("");
       setPhone("");
@@ -257,9 +226,7 @@ export function ProductCard({ product }: { product: Product }) {
     } catch (err: unknown) {
       console.error("Product enquiry submission failed:", err);
 
-      if (whatsappTab && !whatsappTab.closed) {
-        whatsappTab.close();
-      }
+      if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
 
       const errorMessage =
         err && typeof err === "object" && "message" in err
@@ -275,10 +242,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <>
       <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#101D32]/10 bg-white shadow-[0_4px_18px_rgba(16,29,50,0.04)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#B88A3B]/40 hover:shadow-[0_18px_40px_rgba(16,29,50,0.10)]">
-
         <div className="absolute left-0 right-0 top-0 z-10 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#B88A3B] via-[#E8D5A3] to-[#B88A3B] transition-transform duration-500 group-hover:scale-x-100" />
-
-        {/* PRODUCT IMAGE */}
 
         <button
           type="button"
@@ -304,10 +268,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
         </button>
 
-        {/* PRODUCT INFORMATION */}
-
         <div className="flex flex-1 flex-col p-5">
-
           <div className="mb-4 flex items-center justify-between gap-2">
             <span className="inline-flex max-w-[75%] items-center gap-1.5 rounded-full bg-[#B88A3B]/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#9A702D]">
               <Zap className="h-3 w-3 shrink-0" />
@@ -322,11 +283,7 @@ export function ProductCard({ product }: { product: Product }) {
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={openProduct}
-            className="mb-2 block text-left"
-          >
+          <button type="button" onClick={openProduct} className="mb-2 block text-left">
             <h3 className="text-[17px] font-extrabold leading-snug text-[#101D32] transition-colors duration-300 group-hover:text-[#B88A3B]">
               {product.name}
             </h3>
@@ -335,8 +292,6 @@ export function ProductCard({ product }: { product: Product }) {
           <p className="mb-5 line-clamp-2 min-h-[2.75rem] text-[13px] font-medium leading-relaxed text-[#192B46]/65">
             {product.short_description}
           </p>
-
-          {/* CAPACITY DROPDOWN */}
 
           <div className="mb-5 mt-auto">
             {options.length > 0 ? (
@@ -351,7 +306,7 @@ export function ProductCard({ product }: { product: Product }) {
                 <select
                   id={`capacity-${product.id}`}
                   value={selected}
-                  onChange={(e) => selectCapacity(e.target.value)}
+                  onChange={(e) => setSelected(e.target.value)}
                   className="w-full rounded-lg border border-[#101D32]/15 bg-white px-3 py-3 text-sm font-semibold text-[#101D32] outline-none transition-colors focus:border-[#B88A3B] focus:ring-2 focus:ring-[#B88A3B]/15"
                 >
                   {options.map((option) => (
@@ -368,7 +323,6 @@ export function ProductCard({ product }: { product: Product }) {
             ) : (
               <div className="flex items-start gap-2">
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B88A3B]" />
-
                 <p className="text-xs font-bold leading-relaxed text-[#192B46]/80">
                   {product.capacity || "Contact for capacity"}
                 </p>
@@ -376,48 +330,41 @@ export function ProductCard({ product }: { product: Product }) {
             )}
           </div>
 
-          {/* PRODUCT ACTIONS */}
-
+          {/* BUTTONS: VIEW PRODUCT, ENQUIRY, ADD TO ORDER */}
           <div className="space-y-2 border-t border-[#101D32]/10 pt-4">
+            <button
+              type="button"
+              onClick={openProduct}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#101D32] px-3 py-3 text-sm font-extrabold text-[#E8D5A3] transition-all hover:bg-[#192B46]"
+            >
+              View Product
+              <ArrowRight className="h-4 w-4" />
+            </button>
 
             <button
               type="button"
               onClick={openEnquiry}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#B88A3B] bg-white px-3 py-3 text-sm font-extrabold text-[#101D32] transition-all duration-300 hover:bg-[#B88A3B] hover:text-white"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#B88A3B] bg-white px-3 py-3 text-sm font-extrabold text-[#101D32] transition-all hover:bg-[#B88A3B] hover:text-white"
             >
               <MessageCircle className="h-4 w-4" />
               Product Enquiry
             </button>
 
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleAdd}
-                className="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-lg bg-[#101D32] px-3 py-3 text-sm font-bold text-[#E8D5A3] transition-all duration-300 hover:bg-[#192B46] hover:shadow-lg"
-              >
-                <Plus className="h-4 w-4 shrink-0" />
-                <span>Add to Order</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={openProduct}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#101D32]/15 bg-white text-[#101D32] transition-all duration-300 hover:border-[#B88A3B] hover:bg-[#B88A3B] hover:text-white"
-                aria-label={`View ${product.name} details`}
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={handleAdd}
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#101D32] px-3 py-3 text-sm font-bold text-[#E8D5A3] transition-all hover:bg-[#192B46] hover:shadow-lg"
+            >
+              <Plus className="h-4 w-4" />
+              Add to Order
+            </button>
           </div>
         </div>
       </article>
 
-      {/* PRODUCT ENQUIRY MODAL */}
-
       {showEnquiry &&
         createPortal(
           <div className="fixed inset-0 z-[10000] flex items-center justify-center overflow-y-auto bg-[#101D32]/70 p-4 backdrop-blur-sm">
-
             <button
               type="button"
               aria-label="Close product enquiry"
@@ -438,14 +385,9 @@ export function ProductCard({ product }: { product: Product }) {
                   <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#B88A3B]">
                     SUSHEEN TECHNO POWER SYSTEMS
                   </p>
-
-                  <h3
-                    id="enquiry-modal-title"
-                    className="text-xl font-extrabold text-[#101D32]"
-                  >
+                  <h3 id="enquiry-modal-title" className="text-xl font-extrabold text-[#101D32]">
                     Product Enquiry
                   </h3>
-
                   <p className="mt-1 text-xs text-[#192B46]/65">
                     Tell us what you need. Our team will contact you.
                   </p>
@@ -473,9 +415,8 @@ export function ProductCard({ product }: { product: Product }) {
 
                   <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[#192B46]/70">
                     Your enquiry has been saved. A confirmation email has
-                    been requested, and WhatsApp is ready with your product
-                    details. Please press Send in WhatsApp to share your
-                    enquiry with STPS.
+                    been requested. Please press Send in WhatsApp to share
+                    your enquiry with STPS.
                   </p>
 
                   {whatsappUrl ? (
@@ -491,41 +432,27 @@ export function ProductCard({ product }: { product: Product }) {
                     </a>
                   ) : (
                     <p className="mt-5 text-sm text-red-700">
-                      WhatsApp number is not configured. Please contact STPS
-                      directly.
+                      WhatsApp number is not configured. Please contact STPS directly.
                     </p>
                   )}
 
                   <button
                     type="button"
                     onClick={() => setShowEnquiry(false)}
-                    className="mx-auto mt-4 block rounded-lg px-7 py-3 text-sm font-bold text-[#101D32] transition-colors hover:bg-[#101D32]/5"
+                    className="mx-auto mt-4 block rounded-lg px-7 py-3 text-sm font-bold text-[#101D32] hover:bg-[#101D32]/5"
                   >
                     Close
                   </button>
                 </div>
               ) : (
-                <form
-                  onSubmit={handleEnquirySubmit}
-                  className="space-y-5 p-5 sm:p-7"
-                >
-                  {/* SELECTED PRODUCT */}
-
+                <form onSubmit={handleEnquirySubmit} className="space-y-5 p-5 sm:p-7">
                   <div className="rounded-xl border border-[#B88A3B]/30 bg-white p-4">
                     <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#B88A3B]">
                       Selected Product
                     </p>
-
-                    <p className="font-extrabold text-[#101D32]">
-                      {product.name}
-                    </p>
-
-                    <p className="mt-1 text-xs text-[#192B46]/65">
-                      {product.category}
-                    </p>
+                    <p className="font-extrabold text-[#101D32]">{product.name}</p>
+                    <p className="mt-1 text-xs text-[#192B46]/65">{product.category}</p>
                   </div>
-
-                  {/* SELECTED CAPACITY */}
 
                   <div>
                     <label
@@ -534,7 +461,6 @@ export function ProductCard({ product }: { product: Product }) {
                     >
                       Required Capacity
                     </label>
-
                     <select
                       id={`enquiry-capacity-${product.id}`}
                       value={selected}
@@ -543,9 +469,7 @@ export function ProductCard({ product }: { product: Product }) {
                     >
                       {options.length > 0 ? (
                         options.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
+                          <option key={option} value={option}>{option}</option>
                         ))
                       ) : (
                         <option value={selected}>{selected}</option>
@@ -553,19 +477,13 @@ export function ProductCard({ product }: { product: Product }) {
                     </select>
                   </div>
 
-                  {/* CUSTOMER DETAILS */}
-
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label
-                        htmlFor="enquiry-name"
-                        className="mb-2 block text-xs font-bold text-[#101D32]"
-                      >
+                      <label htmlFor={`enquiry-name-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
                         Your Name *
                       </label>
-
                       <input
-                        id="enquiry-name"
+                        id={`enquiry-name-${product.id}`}
                         type="text"
                         required
                         maxLength={100}
@@ -577,15 +495,11 @@ export function ProductCard({ product }: { product: Product }) {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="enquiry-company"
-                        className="mb-2 block text-xs font-bold text-[#101D32]"
-                      >
+                      <label htmlFor={`enquiry-company-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
                         Company Name
                       </label>
-
                       <input
-                        id="enquiry-company"
+                        id={`enquiry-company-${product.id}`}
                         type="text"
                         maxLength={150}
                         value={companyName}
@@ -596,35 +510,27 @@ export function ProductCard({ product }: { product: Product }) {
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="enquiry-phone"
-                        className="mb-2 block text-xs font-bold text-[#101D32]"
-                      >
-                        Mobile1 Number *
+                      <label htmlFor={`enquiry-phone-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
+                        Mobile Number *
                       </label>
-
                       <input
-                        id="enquiry-phone"
+                        id={`enquiry-phone-${product.id}`}
                         type="tel"
                         required
                         maxLength={20}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="Enter Mobile1 number"
+                        placeholder="Enter mobile number"
                         className="w-full rounded-lg border border-[#101D32]/15 bg-white px-4 py-3 text-sm outline-none focus:border-[#B88A3B]"
                       />
                     </div>
 
                     <div>
-                      <label
-                        htmlFor="enquiry-email"
-                        className="mb-2 block text-xs font-bold text-[#101D32]"
-                      >
+                      <label htmlFor={`enquiry-email-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
                         Email Address *
                       </label>
-
                       <input
-                        id="enquiry-email"
+                        id={`enquiry-email-${product.id}`}
                         type="email"
                         required
                         maxLength={150}
@@ -636,18 +542,12 @@ export function ProductCard({ product }: { product: Product }) {
                     </div>
                   </div>
 
-                  {/* QUANTITY */}
-
                   <div>
-                    <label
-                      htmlFor="enquiry-quantity"
-                      className="mb-2 block text-xs font-bold text-[#101D32]"
-                    >
+                    <label htmlFor={`enquiry-quantity-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
                       Required Quantity
                     </label>
-
                     <input
-                      id="enquiry-quantity"
+                      id={`enquiry-quantity-${product.id}`}
                       type="number"
                       min="1"
                       max="100000"
@@ -658,18 +558,12 @@ export function ProductCard({ product }: { product: Product }) {
                     />
                   </div>
 
-                  {/* REQUIREMENTS */}
-
                   <div>
-                    <label
-                      htmlFor="enquiry-message"
-                      className="mb-2 block text-xs font-bold text-[#101D32]"
-                    >
+                    <label htmlFor={`enquiry-message-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
                       Your Requirements
                     </label>
-
                     <textarea
-                      id="enquiry-message"
+                      id={`enquiry-message-${product.id}`}
                       rows={3}
                       maxLength={1000}
                       value={message}
@@ -680,20 +574,15 @@ export function ProductCard({ product }: { product: Product }) {
                   </div>
 
                   {error && (
-                    <p
-                      role="alert"
-                      className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
-                    >
+                    <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
                       {error}
                     </p>
                   )}
 
-                  {/* SUBMIT */}
-
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#101D32] py-4 text-sm font-extrabold text-[#E8D5A3] transition-all duration-300 hover:bg-[#192B46] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#101D32] py-4 text-sm font-extrabold text-[#E8D5A3] transition-all hover:bg-[#192B46] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {submitting ? (
                       <>
@@ -709,8 +598,7 @@ export function ProductCard({ product }: { product: Product }) {
                   </button>
 
                   <p className="text-center text-[11px] leading-relaxed text-[#192B46]/55">
-                    Your details will be saved securely for STPS to respond
-                    to your enquiry. A confirmation email will also be sent.
+                    Your details will be saved for STPS to respond to your enquiry.
                     WhatsApp will open after submission.
                   </p>
                 </form>

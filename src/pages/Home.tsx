@@ -31,14 +31,16 @@ import { ProductCard } from "@/components/ProductCard";
 import { site } from "@/lib/site";
 import { Reveal, AnimatedCounter } from "@/lib/useReveal";
 
-
 const popularPowerProducts = [
   {
     name: "DOU Series Online UPS",
     category: "Online UPS",
     capacity: "1kVA – 3kVA",
-    description: "Reliable online power protection for critical equipment and business applications.",
+    description:
+      "Reliable online power protection for critical equipment and business applications.",
     icon: Power,
+    image:
+      "https://5.imimg.com/data5/SELLER/Default/2023/11/361560621/LP/HT/LI/2528267/whatsapp-image-2023-11-18-at-2-26-27-pm-500x500.jpeg",
     href: "https://www.numaxups.co.in/products/DOU%20Series%20(RT)LI%20(1kVA-3kVA)/69aa7e3645a6df5f838829ba",
     external: true,
   },
@@ -46,8 +48,11 @@ const popularPowerProducts = [
     name: "NX890 A Online UPS",
     category: "Online UPS",
     capacity: "10kVA – 120kVA",
-    description: "High-capacity online UPS solutions for demanding commercial and industrial applications.",
+    description:
+      "High-capacity online UPS solutions for demanding commercial and industrial applications.",
     icon: Server,
+    image:
+      "https://5.imimg.com/data5/SELLER/PDFImage/2024/1/374640765/CC/JW/SC/2528267/igbt-online-ups-1000x1000.png",
     href: "https://www.numaxups.co.in/products/Online%20UPS%20Nx890%20A(10kVA-120kVA)(3%3A3)/67d7e94be01be48a01cedc94",
     external: true,
   },
@@ -55,8 +60,11 @@ const popularPowerProducts = [
     name: "Alfa Online Solar PCU",
     category: "Solar PCU",
     capacity: "Solar Power Solution",
-    description: "Solar power conversion solutions designed for dependable backup and energy management.",
+    description:
+      "Solar power conversion solutions designed for dependable backup and energy management.",
     icon: Zap,
+    image:
+      "https://d3nut88kxhmnud.cloudfront.net/2023/12/Alfa-3.75VA-TO-5VA-800x800.jpeg",
     href: "/products/alfa-online-solar-pcu",
     external: false,
   },
@@ -64,8 +72,11 @@ const popularPowerProducts = [
     name: "Mars Online Solar PCU",
     category: "Solar PCU",
     capacity: "5kVA – 20kVA",
-    description: "Solar PCU range for residential and commercial power requirements.",
+    description:
+      "Solar PCU range for residential and commercial power requirements.",
     icon: Sun,
+    image:
+      "https://5.imimg.com/data5/SELLER/Default/2024/7/437401275/ZZ/ZS/VO/75301453/mars-online-solar-pcu-3ph-in-1ph-out-15-240-500x500.jpg",
     href: "/products/mars-online-solar-pcu",
     external: false,
   },
@@ -73,8 +84,11 @@ const popularPowerProducts = [
     name: "HBL VRLA 12V",
     category: "Battery",
     capacity: "12V VRLA Battery",
-    description: "Sealed maintenance-free battery solutions for UPS and backup applications.",
+    description:
+      "Sealed maintenance-free battery solutions for UPS and backup applications.",
     icon: Battery,
+    image:
+      "https://static1.industrybuying.com/products/electrical/stabilizers-inverters-ups-and-batteries/inverter-battery/ELE.INV.520869563_1692253134366.webp",
     href: "/products/hbl-vrla-12v",
     external: false,
   },
@@ -82,8 +96,11 @@ const popularPowerProducts = [
     name: "Exide Powersafe Plus",
     category: "Battery",
     capacity: "12V VRLA Battery",
-    description: "Maintenance-free VRLA battery solutions for institutional UPS applications.",
+    description:
+      "Maintenance-free VRLA battery solutions for institutional UPS applications.",
     icon: Battery,
+    image:
+      "https://nice-power.com/catalog-media/products/product-exide-powersafe-plus-vrla-ups-battery.jpg",
     href: "/products/exide-powersafe-plus",
     external: false,
   },
@@ -91,8 +108,11 @@ const popularPowerProducts = [
     name: "Amaron Quanta",
     category: "Battery",
     capacity: "12V VRLA Battery",
-    description: "Industrial SMF battery solutions designed for UPS and high-performance applications.",
+    description:
+      "Industrial SMF battery solutions designed for UPS and high-performance applications.",
     icon: Battery,
+    image:
+      "https://prasa-pl.com/wp-content/uploads/2022/06/HWS_product.png",
     href: "/products/amaron-quanta",
     external: false,
   },
@@ -103,45 +123,41 @@ export function HomePage() {
   const [topSelling, setTopSelling] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
 
-  
-useEffect(() => {
-  let active = true;
+  useEffect(() => {
+    let active = true;
 
-  const loadTopSellingProducts = async () => {
-    try {
-      const { data, error } = await supabase
-        .from("products")
-        .select("*")
-        .in("slug", [
-          "tall-tubular-batteries",
-          "dhu-series-1kva-1-5kva",
-          "nxhi-solar-off-grid-inverter",
-        ])
-        .order("display_order", { ascending: true });
+    const loadTopSellingProducts = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .in("slug", [
+            "tall-tubular-batteries",
+            "dhu-series-1kva-1-5kva",
+            "nxhi-solar-off-grid-inverter",
+          ])
+          .order("display_order", { ascending: true });
 
-      if (!active) return;
+        if (!active) return;
 
-      if (error) {
-        console.error("Unable to load top selling products:", error);
-      } else {
-        setTopSelling((data as Product[]) ?? []);
+        if (error) {
+          console.error("Unable to load top selling products:", error);
+        } else {
+          setTopSelling((data as Product[]) ?? []);
+        }
+      } catch (error) {
+        console.error("Home page products error:", error);
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch (error) {
-      console.error("Home page products error:", error);
-    } finally {
-      if (active) {
-        setLoading(false);
-      }
-    }
-  };
+    };
 
-  loadTopSellingProducts();
+    loadTopSellingProducts();
 
-  return () => {
-    active = false;
-  };
-}, []);
-
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const categories = [
     {
@@ -183,133 +199,115 @@ useEffect(() => {
   ];
 
   return (
-    <main className="overflow-hidden bg-white text-[#101D32]">
-
-
-
+    <main className="w-full overflow-x-hidden bg-white text-[#101D32]">
 
       {/* =====================================================
-    PREMIUM STPS SHOWROOM HERO SECTION
-===================================================== */}
-      <section className="relative w-full min-h-[620px] md:min-h-[680px] lg:min-h-[740px] flex items-center justify-center overflow-hidden bg-[#101D32]">
+          HERO SECTION 1 - SHOWROOM
+      ===================================================== */}
+      <section className="relative flex min-h-[620px] sm:min-h-[680px] lg:min-h-[740px] w-full items-center justify-center overflow-hidden bg-[#101D32]">
 
-        {/* BACKGROUND SHOWROOM IMAGE */}
         <img
-          src="/stps-showroom.jpg "
+          src="/stps-showroom.jpg"
           alt="Susheen Techno Power Systems showroom"
           loading="eager"
           fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
 
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,29,50,0.90)_0%,rgba(16,29,50,0.68)_50%,rgba(16,29,50,0.25)_100%)]" />
 
-        {/* CENTER TEXT READABILITY */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(16,29,50,0.90)_0%,rgba(16,29,50,0.68)_50%,rgba(16,29,50,0.12)_100%)]" />
-
-        {/* STPS LOGO */}
-        <div className="absolute top-6 left-6 sm:top-8 sm:left-10 z-20">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1.5 border-2 border-[#E8D5A3] shadow-xl">
+        {/* LOGO */}
+        <div className="absolute left-4 top-5 z-20 sm:left-8 sm:top-8 lg:left-10">
+          <div className="h-14 w-14 rounded-full border-2 border-[#E8D5A3] bg-white p-1.5 shadow-xl sm:h-20 sm:w-20">
             <img
               src="/stps-logo.png"
               alt="STPS Logo"
-              className="w-full h-full object-contain rounded-full"
+              className="h-full w-full rounded-full object-contain"
             />
           </div>
         </div>
 
-        {/* DECORATIVE TOP LIGHT */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-28 bg-gradient-to-b from-[#E8D5A3] to-transparent" />
+        <div className="absolute left-1/2 top-0 h-20 w-px -translate-x-1/2 bg-gradient-to-b from-[#E8D5A3] to-transparent sm:h-28" />
 
         {/* HERO CONTENT */}
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 py-28 sm:py-32 text-center">
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-28 text-center sm:px-8 sm:py-32">
 
           <Reveal variant="up">
+            <div className="mb-6 flex items-center justify-center gap-2 sm:mb-7 sm:gap-4">
+              <span className="h-px w-6 bg-[#E8D5A3] sm:w-20" />
 
-            {/* BRAND TAGLINE */}
-            <div className="flex items-center justify-center gap-4 mb-7">
-              <span className="w-10 sm:w-20 h-px bg-[#E8D5A3]" />
-
-              <span className="text-[#E8D5A3] text-sm sm:text-base md:text-lg font-semibold tracking-[0.16em]">
+              <span className="text-xs font-semibold tracking-[0.12em] text-[#E8D5A3] sm:text-sm sm:tracking-[0.16em] md:text-lg">
                 House of Power Devices
               </span>
 
-              <span className="w-10 sm:w-20 h-px bg-[#E8D5A3]" />
+              <span className="h-px w-6 bg-[#E8D5A3] sm:w-20" />
             </div>
 
-            {/* MAIN HEADING */}
-            <h1 className="max-w-5xl mx-auto text-white text-4xl sm:text-5xl md:text-6xl lg:text-[76px] font-extrabold leading-[1.12] tracking-tight">
+            <h1 className="mx-auto max-w-5xl text-3xl font-extrabold leading-tight tracking-tight text-white min-[375px]:text-4xl sm:text-5xl md:text-6xl lg:text-[76px] lg:leading-[1.12]">
               Powering Your World
               <br />
               With <span className="text-[#E8D5A3]">Confidence.</span>
             </h1>
 
-            {/* DESCRIPTION */}
-            <p className="max-w-4xl mx-auto mt-7 text-white text-sm sm:text-base md:text-xl font-medium leading-7 sm:leading-9">
+            <p className="mx-auto mt-5 max-w-4xl text-sm font-medium leading-7 text-white sm:mt-7 sm:text-base sm:leading-9 md:text-xl">
               Dependable power protection for homes, businesses and industries.
               <br className="hidden sm:block" />
               Discover quality UPS systems, batteries, inverters and voltage
               stabilizers from Susheen Techno Power Systems.
             </p>
 
-            {/* ACTION BUTTONS */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10">
-
+            <div className="mx-auto mt-8 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:gap-4">
               <button
                 onClick={() => navigate("/services")}
-                className="w-full sm:w-auto min-w-[210px] inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#E8D5A3] text-[#101D32] rounded-full text-sm sm:text-base font-bold shadow-lg hover:bg-white hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full bg-[#E8D5A3] px-6 py-3.5 text-sm font-bold text-[#101D32] shadow-lg transition-all duration-300 hover:bg-white sm:w-auto sm:min-w-[210px] sm:px-8 sm:py-4 sm:text-base"
               >
-                <ShieldCheck className="w-5 h-5" />
+                <ShieldCheck className="h-5 w-5" />
                 Our Services
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="h-5 w-5" />
               </button>
 
               <button
                 onClick={() => navigate("/contact")}
-                className="w-full sm:w-auto min-w-[210px] inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#101D32]/60 border border-white/80 text-white rounded-full text-sm sm:text-base font-semibold hover:bg-white hover:text-[#101D32] hover:-translate-y-1 transition-all duration-300"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 rounded-full border border-white/80 bg-[#101D32]/60 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-[#101D32] sm:w-auto sm:min-w-[210px] sm:px-8 sm:py-4 sm:text-base"
               >
-                <Headset className="w-5 h-5" />
+                <Headset className="h-5 w-5" />
                 Contact Us
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="h-5 w-5" />
               </button>
-
             </div>
 
-            {/* PRODUCT CATEGORY SHORTCUTS */}
-            <div className="max-w-4xl mx-auto mt-12 pt-7 border-t border-white/30">
-              <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-5">
-
+            {/* PRODUCT SHORTCUTS */}
+            <div className="mx-auto mt-9 max-w-4xl border-t border-white/30 pt-6 sm:mt-12 sm:pt-7">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 sm:gap-x-7 sm:gap-y-5">
                 {[
                   "Solar Inverters",
                   "Online UPS",
                   "Battery Systems",
                   "Inverters",
                   "Voltage Stabilizers",
-
                 ].map((item) => (
                   <span
                     key={item}
-                    className="inline-flex items-center gap-3 text-white text-xs sm:text-sm md:text-base font-medium whitespace-nowrap"
+                    className="inline-flex items-center gap-2 whitespace-nowrap text-[11px] font-medium text-white sm:gap-3 sm:text-sm md:text-base"
                   >
-                    <span className="text-[#E8D5A3] text-base">◆</span>
+                    <span className="text-sm text-[#E8D5A3] sm:text-base">◆</span>
                     {item}
                   </span>
                 ))}
-
               </div>
             </div>
-
           </Reveal>
         </div>
 
-        {/* BOTTOM GOLD SEPARATOR */}
-        <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#E8D5A3] to-transparent" />
-
+        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-[#E8D5A3] to-transparent" />
       </section>
 
-
-      <section className="bg-white border-y border-[#EAE5DA]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 py-9">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* =====================================================
+          SERVICE HIGHLIGHTS
+      ===================================================== */}
+      <section className="border-y border-[#EAE5DA] bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-9">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
             {[
               {
                 icon: ShieldCheck,
@@ -333,16 +331,16 @@ useEffect(() => {
               },
             ].map((item, index) => (
               <Reveal key={item.title} delay={`delay-${index + 1}`}>
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 flex-shrink-0 flex items-center justify-center bg-[#101D32] border border-[#B88A3B]/50 rounded-sm group-hover:bg-[#F5F0E5] transition-all duration-300">
-                    <item.icon className="w-5 h-5 text-[#E8D5A3] group-hover:text-[#101D32] transition-colors duration-300" />
+                <div className="group flex items-start gap-4">
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-sm border border-[#B88A3B]/50 bg-[#101D32] transition-all duration-300 group-hover:bg-[#F5F0E5] sm:h-12 sm:w-12">
+                    <item.icon className="h-5 w-5 text-[#E8D5A3] transition-colors duration-300 group-hover:text-[#101D32]" />
                   </div>
 
-                  <div>
-                    <h3 className="text-[#101D32] text-sm font-bold">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#101D32]">
                       {item.title}
                     </h3>
-                    <p className="text-slate-500 text-xs leading-6 mt-1">
+                    <p className="mt-1 text-xs leading-6 text-slate-500 sm:text-sm">
                       {item.desc}
                     </p>
                   </div>
@@ -352,33 +350,33 @@ useEffect(() => {
           </div>
         </div>
       </section>
+
       {/* =====================================================
-    PREMIUM SPLIT-SCREEN HERO SECTION
-===================================================== */}
-      <section className="bg-[#101D32] overflow-hidden">
-        <div className="grid lg:grid-cols-2 min-h-[540px] lg:min-h-[620px]">
+          HERO SECTION 2 - SPLIT SCREEN
+      ===================================================== */}
+      <section className="overflow-hidden bg-[#101D32]">
+        <div className="grid min-h-0 lg:min-h-[620px] lg:grid-cols-2">
 
           {/* LEFT CONTENT */}
-          <div className="flex items-center px-6 sm:px-10 lg:px-14 xl:px-20 py-16 lg:py-20">
-            <div className="max-w-xl mx-auto lg:mx-0">
-
+          <div className="flex items-center px-5 py-14 sm:px-10 sm:py-16 lg:px-14 lg:py-20 xl:px-20">
+            <div className="mx-auto w-full max-w-xl lg:mx-0">
               <Reveal variant="up">
-                <div className="flex items-center gap-3 mb-7">
-                  <span className="w-10 h-px bg-[#E8D5A3]" />
-                  <span className="text-[#E8D5A3] text-xs sm:text-sm font-bold uppercase tracking-[0.22em]">
+                <div className="mb-6 flex items-center gap-3 sm:mb-7">
+                  <span className="h-px w-8 bg-[#E8D5A3] sm:w-10" />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E8D5A3] sm:text-xs sm:tracking-[0.22em]">
                     SUSHEEN TECHNO POWER SYSTEMS
                   </span>
                 </div>
 
-                <h1 className="text-white text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.12] tracking-tight">
+                <h2 className="text-3xl font-bold leading-tight tracking-tight text-white min-[375px]:text-4xl sm:text-5xl xl:text-6xl">
                   Power That
                   <br />
                   Keeps You
                   <br />
                   <span className="text-[#E8D5A3]">Moving Forward.</span>
-                </h1>
+                </h2>
 
-                <p className="max-w-lg mt-7 text-white/75 text-sm sm:text-base leading-8">
+                <p className="mt-5 max-w-lg text-sm leading-7 text-white/75 sm:mt-7 sm:text-base sm:leading-8">
                   Protect what matters with dependable power backup and
                   voltage protection solutions. Explore UPS systems,
                   batteries, inverters and stabilizers for homes,
@@ -386,29 +384,26 @@ useEffect(() => {
                 </p>
 
                 {/* ACTION BUTTONS */}
-                <div className="flex flex-wrap gap-3 mt-9">
-
+                <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
                   <button
                     onClick={() => navigate("/products")}
-                    className="inline-flex items-center gap-3 px-7 py-4 bg-[#E8D5A3] text-[#101D32] rounded-sm text-sm font-bold hover:bg-white transition-all duration-300"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-[#E8D5A3] px-6 py-3.5 text-sm font-bold text-[#101D32] transition-all duration-300 hover:bg-white sm:w-auto sm:px-7 sm:py-4"
                   >
                     Explore Our Products
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="h-4 w-4" />
                   </button>
 
                   <button
                     onClick={() => navigate("/contact")}
-                    className="inline-flex items-center gap-3 px-7 py-4 border border-white/40 text-white rounded-sm text-sm font-semibold hover:bg-white hover:text-[#101D32] transition-all duration-300"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-white/40 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-white hover:text-[#101D32] sm:w-auto sm:px-7 sm:py-4"
                   >
                     Talk to Our Team
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="h-4 w-4" />
                   </button>
-
                 </div>
 
                 {/* PRODUCT SPECIALITIES */}
-
-                <div className="flex flex-wrap justify-center gap-3 mt-9">
+                <div className="mt-7 flex flex-wrap justify-center gap-2.5 sm:mt-9 sm:justify-start sm:gap-3">
                   {[
                     "On-Line UPS",
                     "Batteries",
@@ -422,71 +417,51 @@ useEffect(() => {
                           `/products?category=${encodeURIComponent(category)}`
                         )
                       }
-                      className="px-4 py-2 text-xs sm:text-sm font-medium text-white border border-white/30 bg-[#101D32]/40 rounded-md hover:border-[#E8D5A3] hover:text-[#E8D5A3] transition-all duration-300"
+                      className="rounded-md border border-white/30 bg-[#101D32]/40 px-3 py-2 text-[11px] font-medium text-white transition-all duration-300 hover:border-[#E8D5A3] hover:text-[#E8D5A3] sm:px-4 sm:text-sm"
                     >
                       {category}
                     </button>
                   ))}
                 </div>
               </Reveal>
-
             </div>
           </div>
 
           {/* RIGHT IMAGE */}
-          <div className="relative min-h-[340px] sm:min-h-[440px] lg:min-h-full overflow-hidden bg-[#192B46]">
-
+          <div className="relative min-h-[280px] overflow-hidden bg-[#192B46] sm:min-h-[400px] lg:min-h-full">
             <img
               src="/ups-server-room.png"
               alt="Online UPS power protection system in a server room"
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="absolute inset-0 h-full w-full object-cover object-center"
               loading="eager"
             />
 
-            {/* Subtle image edge treatment */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#101D32]/15 via-transparent to-transparent pointer-events-none" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#101D32]/20 via-transparent to-transparent" />
 
-            {/* Gold frame */}
-            <div className="absolute inset-5 sm:inset-7 border border-[#E8D5A3]/40 pointer-events-none" />
+            <div className="pointer-events-none absolute inset-3 border border-[#E8D5A3]/40 sm:inset-7" />
 
-            {/* Image caption */}
-            <div className="absolute bottom-10 left-10 right-10">
-              <p className="text-white text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase">
+            <div className="absolute bottom-7 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white sm:text-sm sm:tracking-[0.18em]">
                 Reliable Power Protection
               </p>
-              <div className="w-12 h-0.5 bg-[#E8D5A3] mt-3" />
+              <div className="mt-3 h-0.5 w-12 bg-[#E8D5A3]" />
             </div>
-
           </div>
-
         </div>
 
-        {/* BOTTOM GOLD ACCENT */}
         <div className="h-1 bg-gradient-to-r from-transparent via-[#E8D5A3] to-transparent" />
       </section>
-
-
-      {/* =====================================================
-          TRUST / SERVICE HIGHLIGHTS
-      ===================================================== */}
-
 
       {/* =====================================================
           STATS BAND
       ===================================================== */}
       <StatsBand />
-      {/* =====================================================
-    FEATURED PRODUCTS
-===================================================== */}
-
 
       {/* =====================================================
-    TOP SELLING PRODUCTS
-===================================================== */}
-
-      <section className="relative overflow-hidden bg-white py-20 md:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-
+          TOP SELLING PRODUCTS
+      ===================================================== */}
+      <section className="relative overflow-hidden bg-white py-14 sm:py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="Customer Favourites"
@@ -494,17 +469,18 @@ useEffect(() => {
               subtitle="Explore popular power backup and energy solutions selected for residential and commercial requirements."
             />
           </Reveal>
+
           {loading ? (
-            <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
               {[1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="h-80 bg-white border border-[#E9E3D8] animate-pulse"
+                  className="h-80 animate-pulse border border-[#E9E3D8] bg-white"
                 />
               ))}
             </div>
           ) : topSelling.length > 0 ? (
-            <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
               {topSelling.map((product, index) => (
                 <Reveal
                   key={product.id}
@@ -516,21 +492,18 @@ useEffect(() => {
               ))}
             </div>
           ) : (
-            <div className="mt-12 border border-[#E9E3D8] bg-white px-6 py-12 text-center">
+            <div className="mt-9 border border-[#E9E3D8] bg-white px-5 py-10 text-center sm:mt-12 sm:px-6 sm:py-12">
               <Battery className="mx-auto mb-4 h-10 w-10 text-[#B88A3B]" />
-
               <h3 className="text-lg font-bold text-[#101D32]">
                 Products Coming Soon
               </h3>
-
               <p className="mt-2 text-sm text-slate-500">
                 Please visit our product catalogue or contact our team.
               </p>
-
               <button
                 type="button"
                 onClick={() => navigate("/products")}
-                className="mt-5 inline-flex items-center gap-2 bg-[#101D32] px-6 py-3 text-sm font-bold text-[#E8D5A3] hover:bg-[#192B46]"
+                className="mt-5 inline-flex min-h-[46px] items-center justify-center gap-2 bg-[#101D32] px-6 py-3 text-sm font-bold text-[#E8D5A3] hover:bg-[#192B46]"
               >
                 Explore Products
                 <ArrowRight className="h-4 w-4" />
@@ -539,26 +512,25 @@ useEffect(() => {
           )}
 
           <Reveal variant="up">
-            <div className="mt-12 text-center">
+            <div className="mt-9 text-center sm:mt-12">
               <button
                 type="button"
                 onClick={() => navigate("/products")}
-                className="inline-flex items-center gap-3 border border-[#101D32] px-8 py-4 text-sm font-bold text-[#101D32] transition-all duration-300 hover:bg-[#101D32] hover:text-[#E8D5A3]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-[#101D32] px-5 py-3.5 text-xs font-bold text-[#101D32] transition-all duration-300 hover:bg-[#101D32] hover:text-[#E8D5A3] sm:w-auto sm:px-8 sm:py-4 sm:text-sm"
               >
                 View Complete Product Catalogue
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </Reveal>
-
         </div>
       </section>
 
       {/* =====================================================
           CATEGORIES
       ===================================================== */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <section className="bg-white py-14 sm:py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="Our Product Range"
@@ -567,7 +539,7 @@ useEffect(() => {
             />
           </Reveal>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-14">
+          <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
             {categories.map((cat, index) => (
               <Reveal
                 key={cat.name}
@@ -582,37 +554,37 @@ useEffect(() => {
                         : `/products?category=${encodeURIComponent(cat.name)}`
                     )
                   }
-                  className="group w-full text-left bg-white border border-[#E9E3D8] rounded-sm overflow-hidden hover:border-[#B88A3B]/60 hover:shadow-xl hover:shadow-[#101D32]/8 transition-all duration-500"
+                  className="group w-full overflow-hidden rounded-sm border border-[#E9E3D8] bg-white text-left transition-all duration-500 hover:border-[#B88A3B]/60 hover:shadow-xl hover:shadow-[#101D32]/8"
                 >
-                  <div className="relative h-60 overflow-hidden bg-[#EEEAE1]">
+                  <div className="relative h-48 overflow-hidden bg-[#EEEAE1] sm:h-60">
                     <img
                       src={cat.img}
                       alt={cat.name}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
 
-                    <div className="absolute top-4 left-4 w-11 h-11 bg-[#101D32] border border-[#B88A3B]/50 flex items-center justify-center shadow-md group-hover:bg-[#F5F0E5] transition-all duration-300">
-                      <cat.icon className="w-5 h-5 text-[#E8D5A3] group-hover:text-[#101D32] transition-colors duration-300" />
+                    <div className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center border border-[#B88A3B]/50 bg-[#101D32] shadow-md transition-all duration-300 group-hover:bg-[#F5F0E5] sm:h-11 sm:w-11">
+                      <cat.icon className="h-5 w-5 text-[#E8D5A3] transition-colors duration-300 group-hover:text-[#101D32]" />
                     </div>
                   </div>
 
-                  <div className="p-6">
-                    <h3 className="text-xl font-semibold text-[#101D32]">
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-lg font-semibold text-[#101D32] sm:text-xl">
                       {cat.name}
                     </h3>
 
-                    <p className="text-sm text-slate-500 leading-7 mt-3 min-h-[56px]">
+                    <p className="mt-2 text-sm leading-6 text-slate-500 sm:mt-3 sm:leading-7">
                       {cat.desc}
                     </p>
 
-                    <div className="flex items-center justify-between mt-5 pt-4 border-t border-[#EEEAE1]">
-                      <span className="text-xs font-bold tracking-wide uppercase text-[#A47B36]">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#EEEAE1] pt-4 sm:mt-5">
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-[#A47B36] sm:text-xs">
                         Explore Range
                       </span>
 
-                      <span className="w-8 h-8 flex items-center justify-center border border-[#E8D5A3] group-hover:bg-[#101D32] group-hover:border-[#101D32] transition-colors">
-                        <ArrowRight className="w-4 h-4 text-[#B88A3B] group-hover:text-white transition-colors" />
+                      <span className="flex h-8 w-8 items-center justify-center border border-[#E8D5A3] transition-colors group-hover:border-[#101D32] group-hover:bg-[#101D32]">
+                        <ArrowRight className="h-4 w-4 text-[#B88A3B] transition-colors group-hover:text-white" />
                       </span>
                     </div>
                   </div>
@@ -624,126 +596,97 @@ useEffect(() => {
       </section>
 
       {/* =====================================================
-          FEATURED PRODUCTS
+          POPULAR POWER PRODUCTS
       ===================================================== */}
-      
-{/* =====================================================
-    POPULAR POWER PRODUCTS
-===================================================== */}
-
-<section className="relative overflow-hidden bg-[#F7F5F0] py-20 md:py-28">
-  <div className="max-w-7xl mx-auto px-5 sm:px-8">
-
-    <Reveal>
-      <SectionHeading
-        eyebrow="Our Product Collection"
-        title="Popular Power Products"
-        subtitle="Explore our range of trusted UPS systems, solar power solutions and industrial batteries for residential, commercial and industrial applications."
-      />
-    </Reveal>
-
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7 mt-14">
-
-      {popularPowerProducts.map((product, index) => {
-  const ProductIcon = product.icon;
-
-  return (
-    <Reveal
-      key={product.name}
-      delay={`delay-${(index % 3) + 1}`}
-      variant="up"
-    >
-          <button
-            type="button"
-            onClick={() => {
-              if (product.external) {
-                window.open(
-                  product.href,
-                  "_blank",
-                  "noopener,noreferrer"
-                );
-              } else {
-                navigate(product.href);
-              }
-            }}
-            className="group w-full h-full text-left bg-white border border-[#E8E1D5] hover:border-[#B88A3B] shadow-sm hover:shadow-xl hover:shadow-[#101D32]/10 transition-all duration-500 overflow-hidden"
-          >
-
-            {/* PRODUCT VISUAL */}
-            <div className="relative h-56 overflow-hidden bg-gradient-to-br from-[#101D32] to-[#263D5C] flex items-center justify-center">
-
-              <div className="absolute w-48 h-48 rounded-full border border-[#E8D5A3]/20 group-hover:scale-125 transition-transform duration-700" />
-
-              <div className="absolute w-36 h-36 rounded-full border border-[#E8D5A3]/20 group-hover:scale-110 transition-transform duration-700" />
-
-              <div className="relative z-10 w-24 h-24 rounded-2xl border border-[#E8D5A3]/40 bg-white/10 backdrop-blur-sm flex items-center justify-center shadow-2xl group-hover:-translate-y-2 transition-transform duration-500">
-
-<ProductIcon className="w-12 h-12 text-[#E8D5A3]" />
-              </div>
-
-              <span className="absolute top-5 left-5 bg-[#E8D5A3] text-[#101D32] text-[10px] font-extrabold uppercase tracking-wider px-3 py-2">
-                {product.category}
-              </span>
-
-              <span className="absolute bottom-5 right-5 text-white/60 text-xs font-semibold tracking-wider">
-                {product.capacity}
-              </span>
-
-              <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#E8D5A3] to-transparent" />
-
-            </div>
-
-            {/* PRODUCT DETAILS */}
-            <div className="p-6">
-
-              <h3 className="text-lg font-bold text-[#101D32] group-hover:text-[#A47B36] transition-colors">
-                {product.name}
-              </h3>
-
-              <p className="text-sm text-slate-500 leading-7 mt-3 min-h-[84px]">
-                {product.description}
-              </p>
-
-              <div className="flex items-center justify-between mt-5 pt-5 border-t border-[#EEEAE1]">
-
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#A47B36]">
-                  View Product
-                </span>
-
-                <span className="w-9 h-9 flex items-center justify-center bg-[#101D32] text-[#E8D5A3] group-hover:bg-[#B88A3B] group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-
-              </div>
-
-            </div>
-
-          </button>
+      <section className="relative overflow-hidden bg-[#F7F5F0] py-14 sm:py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Our Product Collection"
+              title="Popular Power Products"
+              subtitle="Explore our range of trusted UPS systems, solar power solutions and industrial batteries for residential, commercial and industrial applications."
+            />
           </Reveal>
-  );
-})}
 
-    </div>
+          <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
+            {popularPowerProducts.map((product, index) => (
+              <Reveal
+                key={product.name}
+                delay={`delay-${(index % 3) + 1}`}
+                variant="up"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (product.external) {
+                      window.open(
+                        product.href,
+                        "_blank",
+                        "noopener,noreferrer"
+                      );
+                    } else {
+                      navigate(product.href);
+                    }
+                  }}
+                  className="group h-full w-full overflow-hidden border border-[#E8E1D5] bg-white text-left shadow-sm transition-all duration-500 hover:border-[#B88A3B] hover:shadow-xl hover:shadow-[#101D32]/10"
+                >
+                  {/* PRODUCT IMAGE */}
+                  <div className="relative flex h-52 items-center justify-center overflow-hidden bg-white sm:h-56">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-full w-full object-contain p-4 transition-transform duration-500 group-hover:scale-105 sm:p-5"
+                    />
 
-    {/* VIEW ALL PRODUCTS */}
-    <Reveal variant="up">
-      <div className="mt-14 text-center">
+                    <span className="absolute left-3 top-3 max-w-[65%] bg-[#E8D5A3] px-2.5 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-[#101D32] sm:left-5 sm:top-5 sm:px-3 sm:py-2 sm:text-[10px]">
+                      {product.category}
+                    </span>
 
-        <button
-          type="button"
-          onClick={() => navigate("/products")}
-          className="inline-flex items-center gap-3 px-9 py-4 bg-[#101D32] text-[#E8D5A3] text-sm font-bold hover:bg-[#B88A3B] hover:text-white transition-all duration-300 shadow-lg"
-        >
-          Explore Complete Product Catalogue
-          <ArrowRight className="w-5 h-5" />
-        </button>
+                    <span className="absolute bottom-3 right-3 max-w-[75%] bg-[#101D32] px-2.5 py-1.5 text-[10px] font-semibold text-[#E8D5A3] sm:bottom-4 sm:right-4 sm:px-3 sm:py-2 sm:text-xs">
+                      {product.capacity}
+                    </span>
+                  </div>
 
-      </div>
-    </Reveal>
+                  {/* PRODUCT DETAILS */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-base font-bold text-[#101D32] transition-colors group-hover:text-[#A47B36] sm:text-lg">
+                      {product.name}
+                    </h3>
 
-  </div>
-</section>
+                    <p className="mt-2 text-sm leading-6 text-slate-500 sm:mt-3 sm:min-h-[84px] sm:leading-7">
+                      {product.description}
+                    </p>
 
+                    <div className="mt-4 flex items-center justify-between border-t border-[#EEEAE1] pt-4 sm:mt-5 sm:pt-5">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#A47B36] sm:text-xs">
+                        View Product
+                      </span>
+
+                      <span className="flex h-9 w-9 items-center justify-center bg-[#101D32] text-[#E8D5A3] transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#B88A3B] group-hover:text-white">
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal variant="up">
+            <div className="mt-9 text-center sm:mt-14">
+              <button
+                type="button"
+                onClick={() => navigate("/products")}
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-[#101D32] px-5 py-3.5 text-xs font-bold text-[#E8D5A3] shadow-lg transition-all duration-300 hover:bg-[#B88A3B] hover:text-white sm:w-auto sm:px-9 sm:py-4 sm:text-sm"
+              >
+                Explore Complete Product Catalogue
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* =====================================================
           INDUSTRIES
@@ -753,43 +696,43 @@ useEffect(() => {
       {/* =====================================================
           WHY CHOOSE US
       ===================================================== */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
+      <section className="bg-white py-14 sm:py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-14">
 
             <Reveal variant="left">
-              <div className="relative">
+              <div className="relative mx-auto w-full max-w-xl pb-16 sm:pb-10">
                 <img
                   src="https://images.pexels.com/photos/257700/pexels-photo-257700.jpeg?auto=compress&cs=tinysrgb&h=1000&w=1100"
                   alt="Electrical engineering and power infrastructure"
                   loading="lazy"
-                  className="w-full h-[360px] sm:h-[470px] object-cover rounded-sm"
+                  className="h-[280px] w-full rounded-sm object-cover sm:h-[420px] lg:h-[470px]"
                 />
 
-                <div className="absolute -bottom-6 -right-4 sm:-right-7 bg-[#101D32] text-white p-6 sm:p-8 max-w-[230px] shadow-xl">
-                  <Award className="w-8 h-8 text-[#E8D5A3] mb-4" />
-                  <p className="text-lg font-semibold">
+                <div className="absolute -bottom-1 right-2 max-w-[210px] bg-[#101D32] p-4 text-white shadow-xl sm:-bottom-5 sm:-right-5 sm:max-w-[230px] sm:p-7">
+                  <Award className="mb-2 h-7 w-7 text-[#E8D5A3] sm:mb-4 sm:h-8 sm:w-8" />
+                  <p className="text-base font-semibold sm:text-lg">
                     Your Power Partner
                   </p>
-                  <p className="text-xs text-slate-300 leading-6 mt-2">
+                  <p className="mt-2 text-[11px] leading-5 text-slate-300 sm:text-xs sm:leading-6">
                     Solutions for homes, offices and industrial requirements.
                   </p>
                 </div>
 
-                <div className="absolute -top-4 -left-4 w-24 h-24 border border-[#B88A3B]/50 -z-0" />
+                <div className="absolute -left-2 -top-3 -z-0 h-20 w-20 border border-[#B88A3B]/50 sm:-left-4 sm:-top-4 sm:h-24 sm:w-24" />
               </div>
             </Reveal>
 
             <Reveal variant="right">
               <div className="lg:pl-8">
-                <div className="flex items-center gap-3 mb-5">
-                  <span className="w-10 h-px bg-[#B88A3B]" />
-                  <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A47B36]">
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="h-px w-8 bg-[#B88A3B] sm:w-10" />
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A47B36] sm:text-xs sm:tracking-[0.2em]">
                     Why Susheen Techno Power Systems
                   </span>
                 </div>
 
-                <h2 className="text-3xl md:text-4xl font-semibold text-[#101D32] leading-tight">
+                <h2 className="text-3xl font-semibold leading-tight text-[#101D32] sm:text-4xl">
                   The Right Power
                   <br />
                   Solution Makes
@@ -797,14 +740,14 @@ useEffect(() => {
                   <span className="text-[#B88A3B]">All the Difference.</span>
                 </h2>
 
-                <p className="text-slate-600 leading-8 mt-6">
+                <p className="mt-5 text-sm leading-7 text-slate-600 sm:mt-6 sm:text-base sm:leading-8">
                   Choosing the right power equipment is important for
                   protecting your systems and maintaining business
                   continuity. We help you identify suitable products
                   based on your equipment, capacity and backup requirements.
                 </p>
 
-                <div className="space-y-5 mt-8">
+                <div className="mt-7 space-y-5 sm:mt-8">
                   {[
                     {
                       title: "Solutions for Different Requirements",
@@ -819,15 +762,15 @@ useEffect(() => {
                       desc: "Help with product enquiries and ongoing requirements.",
                     },
                   ].map((item) => (
-                    <div key={item.title} className="flex gap-4">
-                      <div className="w-9 h-9 flex-shrink-0 bg-white border border-[#E8D5A3] flex items-center justify-center">
-                        <CheckCircle2 className="w-4 h-4 text-[#B88A3B]" />
+                    <div key={item.title} className="flex gap-3 sm:gap-4">
+                      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center border border-[#E8D5A3] bg-white">
+                        <CheckCircle2 className="h-4 w-4 text-[#B88A3B]" />
                       </div>
                       <div>
                         <h3 className="text-sm font-bold text-[#101D32]">
                           {item.title}
                         </h3>
-                        <p className="text-xs text-slate-500 leading-6 mt-1">
+                        <p className="mt-1 text-xs leading-6 text-slate-500 sm:text-sm">
                           {item.desc}
                         </p>
                       </div>
@@ -837,14 +780,13 @@ useEffect(() => {
 
                 <button
                   onClick={() => navigate("/about")}
-                  className="inline-flex items-center gap-3 mt-9 px-6 py-3.5 bg-[#101D32] text-white text-sm font-semibold hover:bg-[#192B46] transition-colors"
+                  className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-[#101D32] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#192B46] sm:mt-9 sm:w-auto"
                 >
                   Know More About Us
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </Reveal>
-
           </div>
         </div>
       </section>
@@ -862,59 +804,55 @@ useEffect(() => {
       {/* =====================================================
           FINAL CTA
       ===================================================== */}
-      <section className="bg-[#101D32] py-20 md:py-24 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[450px] h-[450px] rounded-full border border-white/[0.06] translate-x-1/3 -translate-y-1/3" />
-        <div className="absolute bottom-0 left-0 w-[350px] h-[350px] rounded-full border border-white/[0.06] -translate-x-1/3 translate-y-1/3" />
-
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-[#E8D5A3]/20 to-transparent" />
+      <section className="relative overflow-hidden bg-[#101D32] py-14 sm:py-20 md:py-24">
+        <div className="absolute right-0 top-0 h-[300px] w-[300px] translate-x-1/3 -translate-y-1/3 rounded-full border border-white/[0.06] sm:h-[450px] sm:w-[450px]" />
+        <div className="absolute bottom-0 left-0 h-[250px] w-[250px] -translate-x-1/3 translate-y-1/3 rounded-full border border-white/[0.06] sm:h-[350px] sm:w-[350px]" />
+        <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-[#E8D5A3]/20 to-transparent" />
 
         <Reveal variant="scale">
-          <div className="relative max-w-4xl mx-auto px-5 sm:px-8 text-center">
-            <div className="inline-flex items-center gap-3 mb-6">
-              <span className="w-8 h-px bg-[#E8D5A3]" />
-              <span className="text-[#E8D5A3] text-xs font-bold tracking-[0.22em] uppercase">
+          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-8">
+            <div className="mb-6 inline-flex items-center gap-2 sm:gap-3">
+              <span className="h-px w-5 bg-[#E8D5A3] sm:w-8" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#E8D5A3] sm:text-xs sm:tracking-[0.22em]">
                 Let's Discuss Your Requirements
               </span>
-              <span className="w-8 h-px bg-[#E8D5A3]" />
+              <span className="h-px w-5 bg-[#E8D5A3] sm:w-8" />
             </div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white leading-tight">
+            <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl md:text-5xl">
               Looking for the Right
               <br />
-              <span className="text-[#E8D5A3]">
-                Power Solution?
-              </span>
+              <span className="text-[#E8D5A3]">Power Solution?</span>
             </h2>
 
-            <p className="max-w-2xl mx-auto mt-6 text-slate-300 leading-8">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-slate-300 sm:mt-6 sm:text-base sm:leading-8">
               Tell us about your power requirements. Our team can help
               you explore suitable UPS systems, batteries, inverters
               and voltage stabilizers.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-4 mt-9">
+            <div className="mx-auto mt-7 flex max-w-md flex-col justify-center gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:gap-4">
               <button
                 onClick={() => navigate("/contact")}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-[#E8D5A3] text-[#101D32] font-bold text-sm hover:bg-[#DCC28A] transition-colors"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 bg-[#E8D5A3] px-6 py-3.5 text-sm font-bold text-[#101D32] transition-colors hover:bg-[#DCC28A] sm:w-auto sm:px-8 sm:py-4"
               >
                 Request a Consultation
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-4 w-4" />
               </button>
 
               <a
                 href={`https://wa.me/${site.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 border border-white/30 text-white font-semibold text-sm hover:bg-white/10 transition-colors"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto sm:px-8 sm:py-4"
               >
                 WhatsApp Us
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-4 w-4" />
               </a>
             </div>
           </div>
         </Reveal>
       </section>
-
     </main>
   );
 }
@@ -952,24 +890,24 @@ function StatsBand() {
   ];
 
   return (
-    <section className="bg-[#101D32] py-14 md:py-16">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10">
+    <section className="bg-[#101D32] py-10 sm:py-14 md:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-8 sm:gap-y-10 lg:grid-cols-4">
           {stats.map((stat, index) => (
             <Reveal key={stat.label} delay={`delay-${index + 1}`}>
-              <div className="text-center px-3 lg:border-r lg:border-white/10 last:border-0">
-                <p className="text-3xl sm:text-4xl md:text-5xl font-semibold text-[#E8D5A3]">
+              <div className="border-white/10 px-2 text-center lg:border-r lg:last:border-0">
+                <p className="text-2xl font-semibold text-[#E8D5A3] min-[375px]:text-3xl sm:text-4xl md:text-5xl">
                   <AnimatedCounter
                     value={stat.value}
                     suffix={stat.suffix}
                   />
                 </p>
 
-                <p className="text-white font-semibold text-sm mt-3">
+                <p className="mt-2 text-xs font-semibold text-white sm:mt-3 sm:text-sm">
                   {stat.label}
                 </p>
 
-                <p className="text-slate-400 text-xs mt-2">
+                <p className="mt-1 text-[10px] text-slate-400 sm:mt-2 sm:text-xs">
                   {stat.desc}
                 </p>
               </div>
@@ -996,8 +934,8 @@ function IndustriesStrip() {
   ];
 
   return (
-    <section className="py-20 md:py-24 bg-white border-y border-[#EAE5DA]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <section className="border-y border-[#EAE5DA] bg-white py-14 sm:py-20 md:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Industries We Serve"
@@ -1006,19 +944,19 @@ function IndustriesStrip() {
           />
         </Reveal>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mt-12">
+        <div className="mt-9 grid grid-cols-2 gap-3 sm:mt-12 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {industries.map((industry, index) => (
             <Reveal
               key={industry.name}
               delay={`delay-${(index % 3) + 1}`}
               variant="up"
             >
-              <div className="group bg-white border border-[#EAE5DA] px-4 py-7 text-center hover:bg-[#101D32] hover:border-[#101D32] transition-all duration-300">
-                <div className="w-14 h-14 mx-auto flex items-center justify-center bg-[#101D32] border border-[#B88A3B]/50 group-hover:bg-[#F5F0E5] transition-all duration-300">
-                  <industry.icon className="w-6 h-6 text-[#E8D5A3] group-hover:text-[#101D32] transition-colors duration-300" />
+              <div className="group h-full border border-[#EAE5DA] bg-white px-2 py-5 text-center transition-all duration-300 hover:border-[#101D32] hover:bg-[#101D32] sm:px-4 sm:py-7">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center border border-[#B88A3B]/50 bg-[#101D32] transition-all duration-300 group-hover:bg-[#F5F0E5] sm:h-14 sm:w-14">
+                  <industry.icon className="h-5 w-5 text-[#E8D5A3] transition-colors group-hover:text-[#101D32] sm:h-6 sm:w-6" />
                 </div>
 
-                <h3 className="text-xs sm:text-sm font-semibold text-[#101D32] group-hover:text-white mt-4 transition-colors">
+                <h3 className="mt-3 text-[11px] font-semibold text-[#101D32] transition-colors group-hover:text-white sm:mt-4 sm:text-sm">
                   {industry.name}
                 </h3>
               </div>
@@ -1057,8 +995,8 @@ function TestimonialsSection() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+    <section className="bg-white py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Client Experiences"
@@ -1067,42 +1005,42 @@ function TestimonialsSection() {
           />
         </Reveal>
 
-        <div className="grid md:grid-cols-3 gap-6 mt-14">
+        <div className="mt-9 grid grid-cols-1 gap-5 sm:mt-14 sm:gap-6 md:grid-cols-3">
           {testimonials.map((testimonial, index) => (
             <Reveal
               key={testimonial.name}
               delay={`delay-${index + 1}`}
               variant="up"
             >
-              <div className="h-full bg-white border border-[#E9E3D8] p-7 hover:shadow-xl hover:shadow-[#101D32]/5 transition-all duration-300">
-                <div className="flex justify-between items-start">
-                  <Quote className="w-8 h-8 text-[#B88A3B]/50" />
+              <div className="h-full border border-[#E9E3D8] bg-white p-5 transition-all duration-300 hover:shadow-xl hover:shadow-[#101D32]/5 sm:p-7">
+                <div className="flex items-start justify-between">
+                  <Quote className="h-7 w-7 text-[#B88A3B]/50 sm:h-8 sm:w-8" />
 
                   <div className="flex gap-1">
                     {[...Array(testimonial.rating)].map((_, starIndex) => (
                       <Star
                         key={starIndex}
-                        className="w-3.5 h-3.5 text-[#B88A3B]"
+                        className="h-3.5 w-3.5 text-[#B88A3B]"
                         fill="currentColor"
                       />
                     ))}
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-600 leading-7 mt-6 min-h-[120px]">
+                <p className="mt-5 text-sm leading-7 text-slate-600 sm:mt-6">
                   "{testimonial.text}"
                 </p>
 
-                <div className="flex items-center gap-3 mt-7 pt-5 border-t border-[#EEEAE1]">
-                  <div className="w-11 h-11 flex items-center justify-center bg-[#101D32] text-[#E8D5A3] font-bold">
+                <div className="mt-6 flex items-center gap-3 border-t border-[#EEEAE1] pt-5 sm:mt-7">
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center bg-[#101D32] font-bold text-[#E8D5A3] sm:h-11 sm:w-11">
                     {testimonial.name.charAt(0)}
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <h3 className="text-sm font-bold text-[#101D32]">
                       {testimonial.name}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="mt-1 text-xs text-slate-500">
                       {testimonial.role}
                     </p>
                   </div>
@@ -1151,8 +1089,8 @@ function FAQSection() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className="py-20 md:py-28 bg-white">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8">
+    <section className="bg-white py-14 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-4xl px-4 sm:px-8">
         <Reveal>
           <SectionHeading
             eyebrow="Helpful Information"
@@ -1161,7 +1099,7 @@ function FAQSection() {
           />
         </Reveal>
 
-        <div className="mt-12 space-y-3">
+        <div className="mt-9 space-y-3 sm:mt-12">
           {faqs.map((faq, index) => (
             <Reveal
               key={faq.q}
@@ -1169,44 +1107,45 @@ function FAQSection() {
               variant="up"
             >
               <div
-                className={`border transition-colors duration-300 ${open === index
-                  ? "border-[#B88A3B]/50 bg-white"
-                  : "border-[#E9E3D8] bg-white"
-                  }`}
+                className={`border transition-colors duration-300 ${
+                  open === index
+                    ? "border-[#B88A3B]/50 bg-white"
+                    : "border-[#E9E3D8] bg-white"
+                }`}
               >
                 <button
-                  onClick={() =>
-                    setOpen(open === index ? null : index)
-                  }
+                  onClick={() => setOpen(open === index ? null : index)}
                   aria-expanded={open === index}
-                  className="w-full flex items-center justify-between gap-5 px-5 sm:px-6 py-5 text-left"
+                  className="flex min-h-[60px] w-full items-center justify-between gap-3 px-4 py-4 text-left sm:gap-5 sm:px-6 sm:py-5"
                 >
                   <span
-                    className={`text-sm font-semibold ${open === index
-                      ? "text-[#A47B36]"
-                      : "text-[#101D32]"
-                      }`}
+                    className={`text-xs font-semibold leading-6 sm:text-sm ${
+                      open === index
+                        ? "text-[#A47B36]"
+                        : "text-[#101D32]"
+                    }`}
                   >
                     {faq.q}
                   </span>
 
-                  <span className="flex-shrink-0 w-8 h-8 flex items-center justify-center border border-[#E8D5A3]">
+                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center border border-[#E8D5A3]">
                     {open === index ? (
-                      <Minus className="w-4 h-4 text-[#B88A3B]" />
+                      <Minus className="h-4 w-4 text-[#B88A3B]" />
                     ) : (
-                      <Plus className="w-4 h-4 text-[#B88A3B]" />
+                      <Plus className="h-4 w-4 text-[#B88A3B]" />
                     )}
                   </span>
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${open === index
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0"
-                    }`}
+                  className={`grid transition-all duration-300 ${
+                    open === index
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0"
+                  }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-5 sm:px-6 pb-5 text-sm text-slate-600 leading-7">
+                    <p className="px-4 pb-4 text-xs leading-7 text-slate-600 sm:px-6 sm:pb-5 sm:text-sm">
                       {faq.a}
                     </p>
                   </div>
@@ -1239,27 +1178,28 @@ export function SectionHeading({
     <div
       className={
         align === "center"
-          ? "text-center max-w-3xl mx-auto"
-          : "text-left max-w-2xl"
+          ? "mx-auto max-w-3xl text-center"
+          : "max-w-2xl text-left"
       }
     >
       <div
-        className={`flex items-center gap-3 mb-5 ${align === "center" ? "justify-center" : "justify-start"
-          }`}
+        className={`mb-4 flex items-center gap-2.5 sm:mb-5 sm:gap-3 ${
+          align === "center" ? "justify-center" : "justify-start"
+        }`}
       >
-        <span className="w-8 h-px bg-[#B88A3B]" />
-        <span className="text-[#A47B36] text-xs font-bold uppercase tracking-[0.22em]">
+        <span className="h-px w-6 bg-[#B88A3B] sm:w-8" />
+        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#A47B36] sm:text-xs sm:tracking-[0.22em]">
           {eyebrow}
         </span>
-        <span className="w-8 h-px bg-[#B88A3B]" />
+        <span className="h-px w-6 bg-[#B88A3B] sm:w-8" />
       </div>
 
-      <h2 className="text-3xl sm:text-4xl md:text-[42px] font-semibold text-[#101D32] leading-tight tracking-tight">
+      <h2 className="text-2xl font-semibold leading-tight tracking-tight text-[#101D32] min-[375px]:text-3xl sm:text-4xl md:text-[42px]">
         {title}
       </h2>
 
       {subtitle && (
-        <p className="text-slate-500 mt-5 text-sm sm:text-base leading-8 max-w-2xl mx-auto">
+        <p className="mx-auto mt-3 max-w-2xl text-xs leading-7 text-slate-500 sm:mt-5 sm:text-sm md:text-base sm:leading-8">
           {subtitle}
         </p>
       )}
