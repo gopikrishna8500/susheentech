@@ -13,9 +13,10 @@ import {
 } from "lucide-react";
 
 import { supabase, type Product } from "@/lib/supabase";
-import { site } from "@/lib/site";
 import { useCart } from "@/lib/cart";
 import { useRouter } from "@/lib/router";
+
+const WHATSAPP_NUMBER = "919701803035";
 
 type ProductCardProps = {
   product: Product;
@@ -104,24 +105,19 @@ export function ProductCard({
   };
 
   const createWhatsAppUrl = () => {
-    const rawNumber = String(site.whatsapp || site.Mobile1 || "");
-    let whatsappNumber = rawNumber.replace(/\D/g, "");
-
-    if (whatsappNumber.length === 10) {
-      whatsappNumber = `91${whatsappNumber}`;
-    }
-
-    if (!whatsappNumber) return "";
+    const enquiryQuantity = Math.max(1, Number(quantity) || 1);
 
     const enquiryMessage = [
-      "Hello STPS, I would like to enquire about a product.",
+      "Hello Susheen Techno Power Systems,",
+      "",
+      "I would like to enquire about a product.",
       "",
       "PRODUCT ENQUIRY",
       "--------------------------",
       `Product: ${product.name}`,
       `Category: ${product.category}`,
       `Required Capacity: ${selected}`,
-      `Quantity: ${Math.max(1, Number(quantity) || 1)}`,
+      `Quantity: ${enquiryQuantity}`,
       "",
       "CUSTOMER DETAILS",
       "--------------------------",
@@ -136,7 +132,7 @@ export function ProductCard({
       "Please contact me regarding this enquiry.",
     ].join("\n");
 
-    return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       enquiryMessage
     )}`;
   };
@@ -150,6 +146,7 @@ export function ProductCard({
     setSubmitting(true);
     setError("");
 
+    // Open a blank tab immediately to reduce popup-blocking risk.
     const whatsappTab = window.open("about:blank", "_blank");
 
     try {
@@ -171,6 +168,7 @@ export function ProductCard({
 
       if (insertError) throw insertError;
 
+      // Send email notification through the existing Supabase Edge Function.
       try {
         const { data: emailResult, error: emailError } =
           await supabase.functions.invoke("send-stps-notification", {
@@ -197,15 +195,25 @@ export function ProductCard({
           });
 
         if (emailError) {
-          console.error("Enquiry email notification failed:", emailError);
+          console.error(
+            "Enquiry email notification failed:",
+            emailError
+          );
         } else if (!emailResult?.success) {
-          console.error("Email notification unsuccessful:", emailResult);
+          console.error(
+            "Email notification unsuccessful:",
+            emailResult
+          );
         }
       } catch (emailErr) {
-        console.error("Enquiry email notification error:", emailErr);
+        console.error(
+          "Enquiry email notification error:",
+          emailErr
+        );
       }
 
       const url = createWhatsAppUrl();
+
       setWhatsappUrl(url);
       setSuccess(true);
 
@@ -226,7 +234,9 @@ export function ProductCard({
     } catch (err: unknown) {
       console.error("Product enquiry submission failed:", err);
 
-      if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
+      if (whatsappTab && !whatsappTab.closed) {
+        whatsappTab.close();
+      }
 
       const errorMessage =
         err && typeof err === "object" && "message" in err
@@ -283,7 +293,11 @@ export function ProductCard({
             )}
           </div>
 
-          <button type="button" onClick={openProduct} className="mb-2 block text-left">
+          <button
+            type="button"
+            onClick={openProduct}
+            className="mb-2 block text-left"
+          >
             <h3 className="text-[17px] font-extrabold leading-snug text-[#101D32] transition-colors duration-300 group-hover:text-[#B88A3B]">
               {product.name}
             </h3>
@@ -330,7 +344,6 @@ export function ProductCard({
             )}
           </div>
 
-          {/* BUTTONS: VIEW PRODUCT, ENQUIRY, ADD TO ORDER */}
           <div className="space-y-2 border-t border-[#101D32]/10 pt-4">
             <button
               type="button"
@@ -385,7 +398,10 @@ export function ProductCard({
                   <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#B88A3B]">
                     SUSHEEN TECHNO POWER SYSTEMS
                   </p>
-                  <h3 id="enquiry-modal-title" className="text-xl font-extrabold text-[#101D32]">
+                  <h3
+                    id="enquiry-modal-title"
+                    className="text-xl font-extrabold text-[#101D32]"
+                  >
                     Product Enquiry
                   </h3>
                   <p className="mt-1 text-xs text-[#192B46]/65">
@@ -432,7 +448,8 @@ export function ProductCard({
                     </a>
                   ) : (
                     <p className="mt-5 text-sm text-red-700">
-                      WhatsApp number is not configured. Please contact STPS directly.
+                      WhatsApp number is not configured. Please contact
+                      STPS directly.
                     </p>
                   )}
 
@@ -445,13 +462,20 @@ export function ProductCard({
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleEnquirySubmit} className="space-y-5 p-5 sm:p-7">
+                <form
+                  onSubmit={handleEnquirySubmit}
+                  className="space-y-5 p-5 sm:p-7"
+                >
                   <div className="rounded-xl border border-[#B88A3B]/30 bg-white p-4">
                     <p className="mb-1 text-[10px] font-bold uppercase tracking-wider text-[#B88A3B]">
                       Selected Product
                     </p>
-                    <p className="font-extrabold text-[#101D32]">{product.name}</p>
-                    <p className="mt-1 text-xs text-[#192B46]/65">{product.category}</p>
+                    <p className="font-extrabold text-[#101D32]">
+                      {product.name}
+                    </p>
+                    <p className="mt-1 text-xs text-[#192B46]/65">
+                      {product.category}
+                    </p>
                   </div>
 
                   <div>
@@ -469,7 +493,9 @@ export function ProductCard({
                     >
                       {options.length > 0 ? (
                         options.map((option) => (
-                          <option key={option} value={option}>{option}</option>
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
                         ))
                       ) : (
                         <option value={selected}>{selected}</option>
@@ -479,7 +505,10 @@ export function ProductCard({
 
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
-                      <label htmlFor={`enquiry-name-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
+                      <label
+                        htmlFor={`enquiry-name-${product.id}`}
+                        className="mb-2 block text-xs font-bold text-[#101D32]"
+                      >
                         Your Name *
                       </label>
                       <input
@@ -495,7 +524,10 @@ export function ProductCard({
                     </div>
 
                     <div>
-                      <label htmlFor={`enquiry-company-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
+                      <label
+                        htmlFor={`enquiry-company-${product.id}`}
+                        className="mb-2 block text-xs font-bold text-[#101D32]"
+                      >
                         Company Name
                       </label>
                       <input
@@ -510,7 +542,10 @@ export function ProductCard({
                     </div>
 
                     <div>
-                      <label htmlFor={`enquiry-phone-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
+                      <label
+                        htmlFor={`enquiry-phone-${product.id}`}
+                        className="mb-2 block text-xs font-bold text-[#101D32]"
+                      >
                         Mobile Number *
                       </label>
                       <input
@@ -526,7 +561,10 @@ export function ProductCard({
                     </div>
 
                     <div>
-                      <label htmlFor={`enquiry-email-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
+                      <label
+                        htmlFor={`enquiry-email-${product.id}`}
+                        className="mb-2 block text-xs font-bold text-[#101D32]"
+                      >
                         Email Address *
                       </label>
                       <input
@@ -543,7 +581,10 @@ export function ProductCard({
                   </div>
 
                   <div>
-                    <label htmlFor={`enquiry-quantity-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
+                    <label
+                      htmlFor={`enquiry-quantity-${product.id}`}
+                      className="mb-2 block text-xs font-bold text-[#101D32]"
+                    >
                       Required Quantity
                     </label>
                     <input
@@ -559,7 +600,10 @@ export function ProductCard({
                   </div>
 
                   <div>
-                    <label htmlFor={`enquiry-message-${product.id}`} className="mb-2 block text-xs font-bold text-[#101D32]">
+                    <label
+                      htmlFor={`enquiry-message-${product.id}`}
+                      className="mb-2 block text-xs font-bold text-[#101D32]"
+                    >
                       Your Requirements
                     </label>
                     <textarea
@@ -574,7 +618,10 @@ export function ProductCard({
                   </div>
 
                   {error && (
-                    <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+                    <p
+                      role="alert"
+                      className="rounded-lg bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+                    >
                       {error}
                     </p>
                   )}
@@ -598,8 +645,8 @@ export function ProductCard({
                   </button>
 
                   <p className="text-center text-[11px] leading-relaxed text-[#192B46]/55">
-                    Your details will be saved for STPS to respond to your enquiry.
-                    WhatsApp will open after submission.
+                    Your details will be saved for STPS to respond to your
+                    enquiry. WhatsApp will open after submission.
                   </p>
                 </form>
               )}

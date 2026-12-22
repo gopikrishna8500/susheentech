@@ -1,3 +1,4 @@
+
 import {
   MessageCircle,
   Download,
@@ -8,10 +9,10 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-import { site } from "@/lib/site";
-
 const catalogueUrl =
   "https://www.amararajaeandm.com/Files/Products/QUANTA_SILVER(DIGITAL_VIEW)1.pdf";
+
+const phoneNumber = "919701803035";
 
 const features = [
   "A clutch of design features ensures that AMARON QUANTA batteries perform predictably and reliably everytime",
@@ -23,22 +24,30 @@ const features = [
 ];
 
 export default function AmaronQuantaPage() {
-  const enquiryEmail = site.emails[0];
+  const enquiryMessage = `Hello Susheen Techno Power Systems,
 
-  const enquirySubject = encodeURIComponent(
-    "Enquiry for AMARON QUANTA VRLA 12V Battery"
-  );
+I am interested in AMARON QUANTA VRLA 12V Battery.
 
-  const enquiryBody = encodeURIComponent(
-    "Hello,\n\nI am interested in AMARON QUANTA VRLA 12V batteries. Please share product details, specifications and pricing.\n\nThank you."
-  );
+Please share the following details:
+
+- Available models and capacities
+- Latest pricing and discounts
+- Technical specifications
+- Battery warranty details
+- Availability and delivery information
+
+Please share a detailed quotation.
+
+Thank you.`;
+
+  const enquiryLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+    enquiryMessage
+  )}`;
 
   return (
     <main className="min-h-screen overflow-hidden bg-white">
 
-      {/* =========================================
-          PRODUCT BANNER
-      ========================================= */}
+      {/* PRODUCT BANNER */}
 
       <section className="relative overflow-hidden bg-gradient-to-r from-[#101D32] via-[#192B46] to-[#263B58] pt-[125px]">
 
@@ -130,9 +139,7 @@ export default function AmaronQuantaPage() {
         </div>
       </section>
 
-      {/* =========================================
-          PRODUCT INTRODUCTION
-      ========================================= */}
+      {/* PRODUCT INTRODUCTION */}
 
       <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
 
@@ -250,9 +257,7 @@ export default function AmaronQuantaPage() {
         </div>
       </section>
 
-      {/* =========================================
-          PERFORMANCE EDGE
-      ========================================= */}
+      {/* PERFORMANCE EDGE */}
 
       <section className="border-y border-[#101D32]/5 bg-[#F7F8FA]">
 
@@ -307,9 +312,7 @@ export default function AmaronQuantaPage() {
         </div>
       </section>
 
-      {/* =========================================
-          ENQUIRY AND CATALOGUE
-      ========================================= */}
+      {/* ENQUIRY AND CATALOGUE */}
 
       <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
 
@@ -338,19 +341,25 @@ export default function AmaronQuantaPage() {
 
             <div className="relative flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
 
+              {/* WHATSAPP ENQUIRY */}
+
               <a
-                href={`mailto:${enquiryEmail}?subject=${enquirySubject}&body=${enquiryBody}`}
-                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#0876A5] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#09658D] sm:w-auto sm:text-base"
+                href={enquiryLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#B88A3B] px-7 py-4 text-sm font-extrabold text-[#101D32] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#E8D5A3] sm:w-auto sm:text-base"
               >
                 <MessageCircle className="h-5 w-5" />
-                Enquiry
+                Enquire on WhatsApp
               </a>
+
+              {/* DOWNLOAD CATALOGUE */}
 
               <a
                 href={catalogueUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#B88A3B] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#A4782E] sm:w-auto sm:text-base"
+                className="inline-flex w-full items-center justify-center gap-3 rounded-lg border border-[#E8D5A3]/40 bg-white/10 px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 sm:w-auto sm:text-base"
               >
                 <Download className="h-5 w-5" />
                 Download Catalogue

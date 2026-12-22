@@ -125,9 +125,8 @@ function SpecTable({ rows }: { rows: string[][] }) {
       {rows.map(([label, value], index) => (
         <div
           key={`${label}-${index}`}
-          className={`grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[38%_1fr] sm:gap-5 sm:px-5 ${
-            index % 2 === 0 ? "bg-slate-50" : "bg-white"
-          }`}
+          className={`grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-[38%_1fr] sm:gap-5 sm:px-5 ${index % 2 === 0 ? "bg-slate-50" : "bg-white"
+            }`}
         >
           <div className="text-sm font-bold text-[#192B46]">{label}</div>
           <div className="break-words text-sm leading-6 text-slate-600">
@@ -165,11 +164,10 @@ function PriceTable() {
               {row.map((cell, cellIndex) => (
                 <td
                   key={cellIndex}
-                  className={`px-5 py-4 ${
-                    cellIndex === 0
+                  className={`px-5 py-4 ${cellIndex === 0
                       ? "font-bold text-[#192B46]"
                       : "text-slate-600"
-                  }`}
+                    }`}
                 >
                   {cell}
                 </td>
@@ -186,10 +184,22 @@ export function StarOnlineSolarPCUPage() {
   const email = site.emails[0];
   const [imageFailed, setImageFailed] = useState(false);
 
-  const enquiryLink = `mailto:${email}?subject=${encodeURIComponent(
-    "Star Online Solar PCU Enquiry"
-  )}&body=${encodeURIComponent(
-    "Hello,\n\nI am interested in Star Online Solar PCU. Please share product details and pricing.\n\nThank you."
+  const phoneNumber = "919701803035";
+
+  const enquiryMessage = `Hello Susheen Techno Power Systems,
+
+I am interested in your STAR Online Solar PCU.
+
+Please share the following details:
+- Available models and capacities
+- Latest pricing and discounts
+- Technical specifications
+- Installation and warranty details
+
+Thank you.`;
+
+  const enquiryLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+    enquiryMessage
   )}`;
 
   return (
@@ -435,10 +445,12 @@ export function StarOnlineSolarPCUPage() {
           </div>
           <a
             href={enquiryLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-[#E8D5A3] px-7 py-4 text-sm font-extrabold text-[#101D32] transition hover:bg-[#B88A3B] sm:w-auto"
           >
             <MessageCircle size={19} />
-            Enquire Now
+            Enquire on WhatsApp
             <ChevronRight size={18} />
           </a>
         </div>

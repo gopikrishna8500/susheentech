@@ -13,11 +13,21 @@ import {
   Sun,
   Settings,
   ShieldCheck,
+  MessageCircle,
 } from "lucide-react";
 
 import { navLinks, site } from "@/lib/site";
 import { useRouter } from "@/lib/router";
 import { useCart } from "@/lib/cart";
+
+// ============================================
+// CONTACT CONFIGURATION
+// ============================================
+
+const WHATSAPP_NUMBER = "919701803035";
+
+const WHATSAPP_MESSAGE =
+  "Hello Susheen Techno Power Systems, I would like to know more about your products and services.";
 
 // ============================================
 // TYPES
@@ -158,13 +168,13 @@ const categoryItems: {
   label: string;
   icon: typeof Zap;
 }[] = [
-    { id: "onlineUPS", label: "1.1 Numax Online UPS", icon: Zap },
-    { id: "lento", label: "1.2 Lento UPS", icon: Zap },
-    { id: "solarPCU", label: "1.3 UTL Online Solar PCU", icon: Sun },
-    { id: "batteries", label: "2. Batteries", icon: BatteryCharging },
-    { id: "solar", label: "3. Solar", icon: Sun },
-    { id: "stabilizer", label: "4. Stabilizer", icon: ShieldCheck },
-  ];
+  { id: "onlineUPS", label: "1.1 Numax Online UPS", icon: Zap },
+  { id: "lento", label: "1.2 Lento UPS", icon: Zap },
+  { id: "solarPCU", label: "1.3 UTL Online Solar PCU", icon: Sun },
+  { id: "batteries", label: "2. Batteries", icon: BatteryCharging },
+  { id: "solar", label: "3. Solar", icon: Sun },
+  { id: "stabilizer", label: "4. Stabilizer", icon: ShieldCheck },
+];
 
 // ============================================
 // NAVBAR COMPONENT
@@ -246,10 +256,11 @@ export function Navbar() {
       <button
         type="button"
         onClick={() => selectCategory(category)}
-        className={`group flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 ${active
-          ? "bg-[#B88A3B] text-white shadow-lg"
-          : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
-          }`}
+        className={`group flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 ${
+          active
+            ? "bg-[#B88A3B] text-white shadow-lg"
+            : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
+        }`}
       >
         <span className="flex min-w-0 items-center gap-3">
           <Icon className="h-5 w-5 shrink-0" />
@@ -257,8 +268,9 @@ export function Navbar() {
         </span>
 
         <ChevronRight
-          className={`h-4 w-4 shrink-0 transition-transform ${active ? "translate-x-1" : "group-hover:translate-x-1"
-            }`}
+          className={`h-4 w-4 shrink-0 transition-transform ${
+            active ? "translate-x-1" : "group-hover:translate-x-1"
+          }`}
         />
       </button>
     );
@@ -270,14 +282,13 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 w-full transition-all duration-300 ${scrolled
-        ? "bg-white/95 shadow-[0_8px_30px_rgba(16,29,50,0.12)] backdrop-blur-xl"
-        : "bg-white shadow-[0_3px_15px_rgba(16,29,50,0.05)]"
-        }`}
+      className={`fixed left-0 right-0 top-0 z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? "bg-white/95 shadow-[0_8px_30px_rgba(16,29,50,0.12)] backdrop-blur-xl"
+          : "bg-white shadow-[0_3px_15px_rgba(16,29,50,0.05)]"
+      }`}
     >
-      {/* ========================================
-          TOP CONTACT BAR
-      ======================================== */}
+      {/* TOP CONTACT BAR */}
 
       <div className="hidden bg-[#101D32] text-[#F7F5F0] md:block">
         <div className="mx-auto flex h-10 max-w-[1440px] items-center justify-between gap-5 px-6 text-xs tracking-wide lg:px-10">
@@ -325,9 +336,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* ========================================
-          MAIN NAVIGATION
-      ======================================== */}
+      {/* MAIN NAVIGATION */}
 
       <nav className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-3 px-3 sm:h-[82px] sm:px-6 lg:h-[88px] lg:gap-5 lg:px-10">
 
@@ -347,7 +356,6 @@ export function Navbar() {
             />
           </span>
 
-
           <span className="flex min-w-0 flex-col items-start justify-center leading-none">
             <span className="whitespace-nowrap text-[15px] font-black tracking-tight text-[#D90000] drop-shadow-[0_1px_1px_rgba(217,0,0,0.12)] sm:text-[20px] lg:text-[25px]">
               Susheen Techno
@@ -361,12 +369,9 @@ export function Navbar() {
               House of Power Devices
             </span>
           </span>
-
         </button>
 
-        {/* ========================================
-            DESKTOP NAVIGATION
-        ======================================== */}
+        {/* DESKTOP NAVIGATION */}
 
         <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {navLinks.map((link) => {
@@ -382,30 +387,32 @@ export function Navbar() {
                     type="button"
                     onClick={() => go("/products")}
                     onFocus={() => setDesktopProductsOpen(true)}
-                    className={`flex items-center gap-1 px-3 py-4 text-sm font-bold tracking-wide transition-colors xl:px-4 ${isProductPage || isBatteryActive
-                      ? "text-[#B88A3B]"
-                      : "text-[#192B46] hover:text-[#B88A3B]"
-                      }`}
+                    className={`flex items-center gap-1 px-3 py-4 text-sm font-bold tracking-wide transition-colors xl:px-4 ${
+                      isProductPage || isBatteryActive
+                        ? "text-[#B88A3B]"
+                        : "text-[#192B46] hover:text-[#B88A3B]"
+                    }`}
                     aria-expanded={desktopProductsOpen}
                   >
                     {link.label}
 
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-300 ${desktopProductsOpen ? "rotate-180" : ""
-                        }`}
+                      className={`h-4 w-4 transition-transform duration-300 ${
+                        desktopProductsOpen ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
 
                   {/* DESKTOP MEGA MENU */}
 
                   <div
-                    className={`absolute left-1/2 top-full z-50 w-[min(1080px,calc(100vw-32px))] -translate-x-1/2 pt-3 transition-all duration-200 ${desktopProductsOpen
-                      ? "visible translate-y-0 opacity-100"
-                      : "invisible -translate-y-2 opacity-0"
-                      }`}
+                    className={`absolute left-1/2 top-full z-50 w-[min(1080px,calc(100vw-32px))] -translate-x-1/2 pt-3 transition-all duration-200 ${
+                      desktopProductsOpen
+                        ? "visible translate-y-0 opacity-100"
+                        : "invisible -translate-y-2 opacity-0"
+                    }`}
                   >
                     <div className="overflow-hidden rounded-2xl border border-[#B88A3B]/25 bg-white shadow-[0_20px_60px_rgba(16,29,50,0.18)]">
-
                       <div className="flex max-h-[min(680px,75vh)] min-h-[440px]">
 
                         {/* LEFT CATEGORY SIDEBAR */}
@@ -416,9 +423,6 @@ export function Navbar() {
                           </h3>
 
                           <div className="space-y-2">
-
-                            {/* UPS GROUP */}
-
                             <div className="mb-3">
                               <div className="mb-2 flex items-center gap-3 px-4 py-3 text-[#E8D5A3]">
                                 <Zap className="h-5 w-5 shrink-0" />
@@ -444,8 +448,6 @@ export function Navbar() {
                                   ))}
                               </div>
                             </div>
-
-                            {/* OTHER CATEGORIES */}
 
                             {categoryItems
                               .filter((item) =>
@@ -690,7 +692,6 @@ export function Navbar() {
                               </div>
 
                               <div className="grid grid-cols-1 gap-4">
-                                {/* SOLAR MODULES */}
                                 <button
                                   type="button"
                                   onClick={() => go("/products/solar-modules")}
@@ -712,7 +713,6 @@ export function Navbar() {
                                   <ChevronRight className="h-5 w-5 shrink-0 text-[#B88A3B] transition-transform group-hover:translate-x-1" />
                                 </button>
 
-                                {/* SOLAR INVERTERS */}
                                 <button
                                   type="button"
                                   onClick={() => go("/products/solar-inverters")}
@@ -734,7 +734,6 @@ export function Navbar() {
                                   <ChevronRight className="h-5 w-5 shrink-0 text-[#B88A3B] transition-transform group-hover:translate-x-1" />
                                 </button>
 
-                                {/* SOLAR CALCULATOR */}
                                 <button
                                   type="button"
                                   onClick={() => go("/solar-calculator")}
@@ -758,6 +757,9 @@ export function Navbar() {
                               </div>
                             </div>
                           )}
+
+                          {/* STABILIZERS */}
+
                           {activeProductCategory === "stabilizer" && (
                             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                               <button
@@ -833,25 +835,25 @@ export function Navbar() {
                 type="button"
                 key={link.path}
                 onClick={() => go(link.path)}
-                className={`relative px-3 py-4 text-[13px] font-bold tracking-wide transition-colors duration-200 xl:px-4 xl:text-sm ${isActive(link.path)
-                  ? "text-[#B88A3B]"
-                  : "text-[#192B46] hover:text-[#B88A3B]"
-                  }`}
+                className={`relative px-3 py-4 text-[13px] font-bold tracking-wide transition-colors duration-200 xl:px-4 xl:text-sm ${
+                  isActive(link.path)
+                    ? "text-[#B88A3B]"
+                    : "text-[#192B46] hover:text-[#B88A3B]"
+                }`}
               >
                 {link.label}
 
                 <span
-                  className={`absolute bottom-2 left-4 right-4 h-[2px] origin-left rounded-full bg-[#B88A3B] transition-transform duration-300 ${isActive(link.path) ? "scale-x-100" : "scale-x-0"
-                    }`}
+                  className={`absolute bottom-2 left-4 right-4 h-[2px] origin-left rounded-full bg-[#B88A3B] transition-transform duration-300 ${
+                    isActive(link.path) ? "scale-x-100" : "scale-x-0"
+                  }`}
                 />
               </button>
             );
           })}
         </div>
 
-        {/* ========================================
-            CART AND MOBILE MENU BUTTONS
-        ======================================== */}
+        {/* CART AND MOBILE MENU BUTTONS */}
 
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <button
@@ -885,15 +887,14 @@ export function Navbar() {
         </div>
       </nav>
 
-      {/* ========================================
-          MOBILE NAVIGATION
-      ======================================== */}
+      {/* MOBILE NAVIGATION */}
 
       <div
-        className={`overflow-y-auto border-t border-[#B88A3B]/20 bg-white transition-all duration-300 lg:hidden ${menuOpen
-          ? "visible max-h-[calc(100dvh-76px)] opacity-100 shadow-xl sm:max-h-[calc(100dvh-82px)]"
-          : "invisible max-h-0 opacity-0"
-          }`}
+        className={`overflow-y-auto border-t border-[#B88A3B]/20 bg-white transition-all duration-300 lg:hidden ${
+          menuOpen
+            ? "visible max-h-[calc(100dvh-76px)] opacity-100 shadow-xl sm:max-h-[calc(100dvh-82px)]"
+            : "invisible max-h-0 opacity-0"
+        }`}
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6 sm:py-5">
 
@@ -908,17 +909,19 @@ export function Navbar() {
                     onClick={() =>
                       setMobileProductsOpen((previous) => !previous)
                     }
-                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-extrabold transition-all ${mobileProductsOpen || isProductPage
-                      ? "bg-[#101D32]/[0.06] text-[#B88A3B]"
-                      : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
-                      }`}
+                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-extrabold transition-all ${
+                      mobileProductsOpen || isProductPage
+                        ? "bg-[#101D32]/[0.06] text-[#B88A3B]"
+                        : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
+                    }`}
                     aria-expanded={mobileProductsOpen}
                   >
                     Products
 
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${mobileProductsOpen ? "rotate-180" : ""
-                        }`}
+                      className={`h-4 w-4 transition-transform ${
+                        mobileProductsOpen ? "rotate-180" : ""
+                      }`}
                     />
                   </button>
 
@@ -948,7 +951,7 @@ export function Navbar() {
                           </h3>
                         </div>
 
-                        {/* 1.1 NUMAX ONLINE UPS */}
+                        {/* NUMAX ONLINE UPS */}
 
                         <div className="mb-4">
                           <h4 className="px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#B88A3B]">
@@ -970,7 +973,7 @@ export function Navbar() {
                           ))}
                         </div>
 
-                        {/* 1.2 LENTO UPS */}
+                        {/* LENTO UPS */}
 
                         <div className="mb-4">
                           <h4 className="px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#B88A3B]">
@@ -997,7 +1000,7 @@ export function Navbar() {
                           ))}
                         </div>
 
-                        {/* 1.3 UTL ONLINE SOLAR PCU */}
+                        {/* UTL ONLINE SOLAR PCU */}
 
                         <div>
                           <h4 className="px-3 py-2 text-[11px] font-extrabold uppercase tracking-wider text-[#B88A3B]">
@@ -1031,10 +1034,11 @@ export function Navbar() {
                                   }
                                 >
                                   <ChevronDown
-                                    className={`h-4 w-4 transition-transform ${mobileSolarOpen === product.label
-                                      ? "rotate-180"
-                                      : ""
-                                      }`}
+                                    className={`h-4 w-4 transition-transform ${
+                                      mobileSolarOpen === product.label
+                                        ? "rotate-180"
+                                        : ""
+                                    }`}
                                   />
                                 </button>
                               </div>
@@ -1125,7 +1129,6 @@ export function Navbar() {
                         </div>
 
                         <div className="space-y-2">
-                          {/* SOLAR MODULES */}
                           <button
                             type="button"
                             onClick={() => go("/products/solar-modules")}
@@ -1147,7 +1150,6 @@ export function Navbar() {
                             <ChevronRight className="h-4 w-4 text-[#B88A3B]" />
                           </button>
 
-                          {/* SOLAR INVERTERS */}
                           <button
                             type="button"
                             onClick={() => go("/products/solar-inverters")}
@@ -1169,7 +1171,6 @@ export function Navbar() {
                             <ChevronRight className="h-4 w-4 text-[#B88A3B]" />
                           </button>
 
-                          {/* SOLAR CALCULATION */}
                           <button
                             type="button"
                             onClick={() => go("/solar-calculator")}
@@ -1193,7 +1194,6 @@ export function Navbar() {
                         </div>
                       </div>
 
-
                       {/* 4. STABILIZER */}
 
                       <div>
@@ -1205,8 +1205,6 @@ export function Navbar() {
                         </div>
 
                         <div className="space-y-2">
-
-                          {/* SERVO STABILIZERS */}
                           <button
                             type="button"
                             onClick={() => go("/products/servo-stabilizers")}
@@ -1228,7 +1226,6 @@ export function Navbar() {
                             <ChevronRight className="h-4 w-4 shrink-0 text-[#B88A3B]" />
                           </button>
 
-                          {/* TRANSFORMERS */}
                           <button
                             type="button"
                             onClick={() => go("/products/transformers")}
@@ -1249,10 +1246,8 @@ export function Navbar() {
 
                             <ChevronRight className="h-4 w-4 shrink-0 text-[#B88A3B]" />
                           </button>
-
                         </div>
                       </div>
-
                     </div>
                   )}
                 </div>
@@ -1264,21 +1259,22 @@ export function Navbar() {
                 type="button"
                 key={link.path}
                 onClick={() => go(link.path)}
-                className={`rounded-xl px-4 py-3.5 text-left text-sm font-bold transition-all ${isActive(link.path)
-                  ? "border-l-[3px] border-[#B88A3B] bg-[#101D32]/[0.06] text-[#B88A3B]"
-                  : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
-                  }`}
+                className={`rounded-xl px-4 py-3.5 text-left text-sm font-bold transition-all ${
+                  isActive(link.path)
+                    ? "border-l-[3px] border-[#B88A3B] bg-[#101D32]/[0.06] text-[#B88A3B]"
+                    : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
+                }`}
               >
                 {link.label}
               </button>
             );
           })}
 
-          {/* ========================================
-              MOBILE CONTACT DETAILS
-          ======================================== */}
+          {/* MOBILE CONTACT DETAILS */}
 
           <div className="mt-3 flex flex-col gap-3 border-t border-[#101D32]/10 pt-4 text-xs text-[#192B46]/75">
+
+            {/* MOBILE 1 */}
 
             <a
               href={`tel:${site.Mobile1}`}
@@ -1290,6 +1286,8 @@ export function Navbar() {
               <span className="font-semibold">{site.Mobile1}</span>
             </a>
 
+            {/* MOBILE 2 */}
+
             <a
               href={`tel:${site.Mobile2}`}
               className="flex items-center gap-3 transition-colors hover:text-[#B88A3B]"
@@ -1299,6 +1297,30 @@ export function Navbar() {
               </span>
               <span className="font-semibold">{site.Mobile2}</span>
             </a>
+
+            {/* WHATSAPP CONTACT */}
+
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                WHATSAPP_MESSAGE
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 rounded-xl bg-[#168B55] px-4 py-3 text-white transition-all hover:bg-[#117344]"
+              aria-label="Chat with Susheen Techno Power Systems on WhatsApp"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15">
+                <MessageCircle className="h-5 w-5" />
+              </span>
+
+              <span className="font-bold">
+                Chat with us on WhatsApp
+              </span>
+
+              <ArrowRight className="ml-auto h-4 w-4" />
+            </a>
+
+            {/* EMAIL ADDRESSES */}
 
             {site.emails.map((email) => (
               <a
@@ -1313,6 +1335,8 @@ export function Navbar() {
               </a>
             ))}
 
+            {/* WEBSITE */}
+
             <p className="pb-2 pl-1 text-[10px] font-semibold text-[#B88A3B]">
               {site.website}
             </p>
@@ -1322,3 +1346,5 @@ export function Navbar() {
     </header>
   );
 }
+
+export default Navbar;

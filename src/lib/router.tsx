@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useCallback,
+  type ReactNode,
+} from "react";
 
 type RouterContextType = {
   path: string;
@@ -10,20 +18,65 @@ const RouterContext = createContext<RouterContextType>({
   navigate: () => {},
 });
 
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState(() => window.location.pathname || "/");
+export function RouterProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const [path, setPath] = useState(
+    () =>
+      `${window.location.pathname}${window.location.search}${window.location.hash}` ||
+      "/"
+  );
 
+  // Handle browser back and forward buttons.
   useEffect(() => {
-    const onPop = () => setPath(window.location.pathname || "/");
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    const handlePopState = () => {
+      setPath(
+        `${window.location.pathname}${window.location.search}${window.location.hash}` ||
+          "/"
+      );
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
   }, []);
 
-  const navigate = (to: string) => {
-    window.history.pushState({}, "", to);
-    setPath(to);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  // Custom navigation function.
+  const navigate = useCallback(
+    (to: string) => {
+      if (!to || typeof to !== "string") return;
+
+      // Allow external URLs to use normal browser navigation.
+      if (/^https?:\/\//i.test(to)) {
+        window.location.href = to;
+        return;
+      }
+
+      const destination = to.startsWith("/") ? to : `/${to}`;
+
+      const currentPath =
+        window.location.pathname +
+        window.location.search +
+        window.location.hash;
+
+      if (destination === currentPath) return;
+
+      window.history.pushState({}, "", destination);
+
+      setPath(destination);
+
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "smooth",
+      });
+    },
+    []
+  );
 
   return (
     <RouterContext.Provider value={{ path, navigate }}>

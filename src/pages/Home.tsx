@@ -119,6 +119,11 @@ const popularPowerProducts = [
 ];
 
 export function HomePage() {
+  const whatsappNumber = site.whatsapp.replace(/\D/g, "");
+
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Hello Susheen Techno Power Systems, I would like to know more about your products and services. Please share the details."
+)}`;
   const { navigate } = useRouter();
   const [topSelling, setTopSelling] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -841,7 +846,7 @@ export function HomePage() {
               </button>
 
               <a
-                href={`https://wa.me/${site.whatsapp}`}
+               href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-3 border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:w-auto sm:px-8 sm:py-4"

@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   Download,
@@ -9,12 +10,30 @@ import {
   BatteryCharging,
 } from "lucide-react";
 
-import { useRouter } from "@/lib/router";
-
 const catalogueUrl =
   "https://docs.exideindustries.com/pdf/industrial-batteries/exide-powersafe-plus-range.pdf";
 
-const enquiryUrl = "/contact";
+const phoneNumber = "919701803035";
+
+const enquiryMessage = `Hello Susheen Techno Power Systems,
+
+I am interested in EXIDE Powersafe Plus VRLA Battery Range.
+
+Please share the following details:
+
+- Available models and capacities
+- Latest pricing and discounts
+- Technical specifications
+- Battery warranty details
+- Availability and delivery information
+
+Please share a detailed quotation.
+
+Thank you.`;
+
+const enquiryLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+  enquiryMessage
+)}`;
 
 const features = [
   "New Improved Sealed Maintenance Free",
@@ -29,15 +48,11 @@ const features = [
   "Wide Range",
 ];
 
-export function ExidePowersafePlusPage() {
-  const { navigate } = useRouter();
-
+export default function ExidePowersafePlusPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white">
 
-      {/* =========================================
-          HERO SECTION
-      ========================================= */}
+      {/* HERO SECTION */}
 
       <section className="relative overflow-hidden bg-gradient-to-br from-[#101D32] via-[#192B46] to-[#263B58] pt-[125px]">
 
@@ -53,21 +68,15 @@ export function ExidePowersafePlusPage() {
 
           <div className="mb-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-white/60 sm:text-sm">
 
-            <button
-              onClick={() => navigate("/")}
-              className="transition hover:text-[#E8D5A3]"
-            >
+            <a href="/" className="transition hover:text-[#E8D5A3]">
               Home
-            </button>
+            </a>
 
             <ArrowRight className="h-4 w-4" />
 
-            <button
-              onClick={() => navigate("/products")}
-              className="transition hover:text-[#E8D5A3]"
-            >
+            <a href="/products" className="transition hover:text-[#E8D5A3]">
               Products
-            </button>
+            </a>
 
             <ArrowRight className="h-4 w-4" />
 
@@ -129,14 +138,16 @@ export function ExidePowersafePlusPage() {
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
 
-              <button
-                onClick={() => navigate(enquiryUrl)}
+              <a
+                href={enquiryLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#B88A3B] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#A4782E] sm:w-auto sm:text-base"
               >
                 <MessageCircle className="h-5 w-5" />
-                Enquire Now
+                Enquire on WhatsApp
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </a>
 
               <a
                 href={catalogueUrl}
@@ -154,29 +165,21 @@ export function ExidePowersafePlusPage() {
         </div>
       </section>
 
-      {/* =========================================
-          BREADCRUMB
-      ========================================= */}
+      {/* BREADCRUMB */}
 
       <div className="border-b border-[#101D32]/10 bg-[#F7F5F0]">
 
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-2 px-5 py-4 text-xs font-semibold text-gray-500 sm:px-8 sm:text-sm lg:px-12">
 
-          <button
-            onClick={() => navigate("/")}
-            className="transition hover:text-[#B88A3B]"
-          >
+          <a href="/" className="transition hover:text-[#B88A3B]">
             Home
-          </button>
+          </a>
 
           <span>/</span>
 
-          <button
-            onClick={() => navigate("/products")}
-            className="transition hover:text-[#B88A3B]"
-          >
+          <a href="/products" className="transition hover:text-[#B88A3B]">
             Products
-          </button>
+          </a>
 
           <span>/</span>
 
@@ -192,9 +195,7 @@ export function ExidePowersafePlusPage() {
 
       </div>
 
-      {/* =========================================
-          PRODUCT INTRODUCTION
-      ========================================= */}
+      {/* PRODUCT INTRODUCTION */}
 
       <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
 
@@ -334,22 +335,23 @@ export function ExidePowersafePlusPage() {
 
             </div>
 
-            <button
-              onClick={() => navigate(enquiryUrl)}
+            <a
+              href={enquiryLink}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#101D32] px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#192B46] sm:w-auto sm:text-base"
             >
-              Enquiry About This Battery
+              <MessageCircle className="h-5 w-5 text-[#E8D5A3]" />
+              Enquire About This Battery
               <ArrowRight className="h-5 w-5 text-[#E8D5A3]" />
-            </button>
+            </a>
 
           </div>
 
         </div>
       </section>
 
-      {/* =========================================
-          PRODUCT FEATURES
-      ========================================= */}
+      {/* PRODUCT FEATURES */}
 
       <section className="bg-[#F7F8FA]">
 
@@ -425,9 +427,7 @@ export function ExidePowersafePlusPage() {
         </div>
       </section>
 
-      {/* =========================================
-          FINAL CALL TO ACTION
-      ========================================= */}
+      {/* FINAL CALL TO ACTION */}
 
       <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
 
@@ -459,14 +459,16 @@ export function ExidePowersafePlusPage() {
 
             <div className="relative flex w-full shrink-0 flex-col gap-4 sm:w-auto sm:flex-row">
 
-              <button
-                onClick={() => navigate(enquiryUrl)}
+              <a
+                href={enquiryLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#B88A3B] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#A4782E] sm:w-auto sm:text-base"
               >
                 <MessageCircle className="h-5 w-5" />
-                Enquire Now
+                Enquire on WhatsApp
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </a>
 
               <a
                 href={catalogueUrl}
@@ -487,7 +489,5 @@ export function ExidePowersafePlusPage() {
       </section>
 
     </main>
-   );
+  );
 }
-
-export default ExidePowersafePlusPage;

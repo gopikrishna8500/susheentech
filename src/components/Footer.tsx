@@ -10,12 +10,20 @@ import {
 import { site, navLinks } from "@/lib/site";
 import { useRouter } from "@/lib/router";
 
+const WHATSAPP_NUMBER = "919701803035";
+
+const whatsappMessage =
+  "Hello Susheen Techno Power Systems, I would like to know more about your products and services.";
+
+const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  whatsappMessage
+)}`;
+
 export function Footer() {
   const { navigate } = useRouter();
 
   return (
     <footer className="relative bg-[#101D32] text-slate-300 overflow-hidden">
-
       {/* Gold Accent */}
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#101D32] via-[#B88A3B] to-[#E8D5A3]" />
 
@@ -25,8 +33,6 @@ export function Footer() {
 
           {/* Company Information */}
           <div className="space-y-6">
-
-
             {/* Actual Company Logo */}
             <button
               onClick={() => navigate("/")}
@@ -50,16 +56,19 @@ export function Footer() {
                 </span>
               </span>
             </button>
+
             <p className="text-sm text-slate-400 leading-7 max-w-xs">
               {site.tagline}. Your trusted source for UPS,
               batteries, inverters, and voltage stabilizers
               in Secunderabad.
             </p>
 
+            {/* WhatsApp Enquiry */}
             <a
-              href={`https://wa.me/${site.whatsapp}`}
+              href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Chat with Susheen Techno Power Systems on WhatsApp"
               className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-[#E8D5A3] text-sm font-semibold hover:bg-white/10 hover:border-[#B88A3B]/50 transition-all"
             >
               <MessageCircle className="w-4 h-4" />
@@ -219,7 +228,6 @@ export function Footer() {
         </div>
       </div>
 
-
       {/* Bottom Footer */}
       <div className="border-t border-white/10 bg-[#0C1729]">
         <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
@@ -261,7 +269,7 @@ export function Footer() {
         </div>
       </div>
     </footer>
-
-
   );
 }
+
+export default Footer;

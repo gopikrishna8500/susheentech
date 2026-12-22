@@ -1,3 +1,4 @@
+
 import {
   Download,
   ChevronRight,
@@ -8,12 +9,13 @@ import {
   Radio,
   Sun,
   Server,
+  MessageCircle,
 } from "lucide-react";
-
-import { site } from "@/lib/site";
 
 const brochureUrl =
   "https://hblbatteries.com/12V-smf-vrla-optimuz-series-product-leaflet.pdf";
+
+const phoneNumber = "919701803035";
 
 const applications = [
   {
@@ -46,19 +48,39 @@ const applications = [
   },
 ];
 
-export function HBLVRLA12VPage() {
-  const enquiryEmail = site.emails[0];
+const handleEnquiry = () => {
+  const message = `Hello Susheen Techno Power Systems,
 
-  const enquiryUrl = `mailto:${enquiryEmail}?subject=${encodeURIComponent(
-    "HBL VRLA 12V Battery Enquiry"
+I am interested in the HBL VRLA 12V Battery - Optimuz Series.
+
+Please share the following details:
+
+- Available models and capacities
+- Latest pricing and discounts
+- Technical specifications
+- Battery warranty details
+- Availability and delivery
+- Quotation
+
+My application:
+Telecom / Renewable Energy / Data Center / Industrial UPS
+
+Please contact me with the product details and quotation.
+
+Thank you.`;
+
+  const enquiryUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+    message
   )}`;
 
+  window.open(enquiryUrl, "_blank", "noopener,noreferrer");
+};
+
+export function HBLVRLA12VPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-white">
 
-      {/* =========================================
-          HERO SECTION
-      ========================================= */}
+      {/* HERO SECTION */}
 
       <section className="relative overflow-hidden bg-gradient-to-br from-[#101D32] via-[#192B46] to-[#263B58] pt-[125px]">
 
@@ -70,8 +92,6 @@ export function HBLVRLA12VPage() {
 
         <div className="relative mx-auto max-w-[1400px] px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
 
-          {/* Breadcrumb */}
-
           <div className="mb-8 flex flex-wrap items-center gap-2 text-xs font-semibold text-white/60 sm:text-sm">
 
             <a href="/" className="transition hover:text-[#E8D5A3]">
@@ -80,10 +100,7 @@ export function HBLVRLA12VPage() {
 
             <ChevronRight className="h-4 w-4" />
 
-            <a
-              href="/products"
-              className="transition hover:text-[#E8D5A3]"
-            >
+            <a href="/products" className="transition hover:text-[#E8D5A3]">
               Products
             </a>
 
@@ -147,13 +164,13 @@ export function HBLVRLA12VPage() {
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
 
-              <a
-                href={enquiryUrl}
+              <button
+                onClick={handleEnquiry}
                 className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#B88A3B] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#A4782E] sm:w-auto sm:text-base"
               >
-                <BatteryCharging className="h-5 w-5" />
+                <MessageCircle className="h-5 w-5" />
                 Enquire Now
-              </a>
+              </button>
 
               <a
                 href={brochureUrl}
@@ -171,9 +188,7 @@ export function HBLVRLA12VPage() {
         </div>
       </section>
 
-      {/* =========================================
-          BREADCRUMB BAR
-      ========================================= */}
+      {/* BREADCRUMB BAR */}
 
       <div className="border-b border-[#101D32]/10 bg-[#F7F5F0]">
 
@@ -185,10 +200,7 @@ export function HBLVRLA12VPage() {
 
           <ChevronRight className="h-3.5 w-3.5" />
 
-          <a
-            href="/products"
-            className="transition hover:text-[#B88A3B]"
-          >
+          <a href="/products" className="transition hover:text-[#B88A3B]">
             Products
           </a>
 
@@ -210,9 +222,7 @@ export function HBLVRLA12VPage() {
 
       </div>
 
-      {/* =========================================
-          PRODUCT DETAILS
-      ========================================= */}
+      {/* PRODUCT DETAILS */}
 
       <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
 
@@ -385,22 +395,20 @@ export function HBLVRLA12VPage() {
 
             </div>
 
-            <a
-              href={enquiryUrl}
+            <button
+              onClick={handleEnquiry}
               className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#101D32] px-7 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#192B46] sm:w-auto sm:text-base"
             >
               Enquire About HBL VRLA 12V
               <ChevronRight className="h-5 w-5 text-[#E8D5A3]" />
-            </a>
+            </button>
 
           </div>
 
         </div>
       </section>
 
-      {/* =========================================
-          APPLICATIONS SECTION
-      ========================================= */}
+      {/* APPLICATIONS SECTION */}
 
       <section className="bg-[#F7F8FA]">
 
@@ -437,8 +445,6 @@ export function HBLVRLA12VPage() {
                   className="group min-w-0 overflow-hidden rounded-2xl border border-[#101D32]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#B88A3B]/50 hover:shadow-[0_15px_40px_rgba(16,29,50,0.12)]"
                 >
 
-                  {/* APPLICATION IMAGE */}
-
                   <div className="relative h-48 overflow-hidden bg-[#E8ECF1] sm:h-52">
 
                     <img
@@ -454,8 +460,6 @@ export function HBLVRLA12VPage() {
                     </span>
 
                   </div>
-
-                  {/* APPLICATION DETAILS */}
 
                   <div className="p-5 sm:p-6">
 
@@ -480,9 +484,7 @@ export function HBLVRLA12VPage() {
         </div>
       </section>
 
-      {/* =========================================
-          FINAL ENQUIRY SECTION
-      ========================================= */}
+      {/* FINAL ENQUIRY SECTION */}
 
       <section className="mx-auto max-w-[1400px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
 
@@ -514,13 +516,13 @@ export function HBLVRLA12VPage() {
 
             <div className="relative flex w-full shrink-0 flex-col gap-4 sm:w-auto sm:flex-row">
 
-              <a
-                href={enquiryUrl}
+              <button
+                onClick={handleEnquiry}
                 className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-[#B88A3B] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-[#A4782E] sm:w-auto sm:text-base"
               >
-                <BatteryCharging className="h-5 w-5" />
+                <MessageCircle className="h-5 w-5" />
                 Send Enquiry
-              </a>
+              </button>
 
               <a
                 href={brochureUrl}
@@ -543,4 +545,5 @@ export function HBLVRLA12VPage() {
     </main>
   );
 }
+
 export default HBLVRLA12VPage;

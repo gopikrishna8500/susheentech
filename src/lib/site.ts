@@ -11,8 +11,11 @@ export const site = {
 
   Mobile1: "+91 9701803035",
   Mobile2: "+91 9347060861",
-  whatsapp: "+91 9701803035",
 
+  // WhatsApp Number
+  whatsapp: "919701803035",
+
+  // Email Addresses
   emails: [
     "susheentech@live.com",
     "susheentech@gmail.com",
@@ -21,8 +24,7 @@ export const site = {
   // Website
   website: "susheentech.com",
 
-  // Existing Supabase product categories
- 
+  // Product Categories
   categories: [
     "On-Line UPS",
     "Off-Line UPS",
@@ -34,6 +36,7 @@ export const site = {
   ],
 };
 
+// Navigation Links
 export const navLinks = [
   { label: "Home", path: "/" },
   { label: "About Us", path: "/about" },
@@ -42,3 +45,18 @@ export const navLinks = [
   { label: "Blogs", path: "/blogs" },
   { label: "Contact", path: "/contact" },
 ];
+
+// WhatsApp Helper
+export const getWhatsAppLink = (message: string) => {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+};
+
+// Phone Helper
+export const getPhoneLink = (phone: string) => {
+  return `tel:${phone.replace(/\s/g, "")}`;
+};
+
+// Email Helper
+export const getEmailLink = (email: string) => {
+  return `mailto:${email}`;
+};

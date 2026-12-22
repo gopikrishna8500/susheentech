@@ -9,7 +9,6 @@ import {
   Activity,
   MessageCircle,
 } from "lucide-react";
-import { site } from "@/lib/site";
 
 const prices = [
   ["5KVA 240V", "₹1,19,232.00", "₹1,11,262.00"],
@@ -124,6 +123,31 @@ const features = [
   "Protections against output overvoltage, undervoltage, overload, short circuit, battery and solar input faults",
 ];
 
+const PHONE_NUMBER = "919701803035";
+
+const enquiryMessage = `Hello Susheen Techno Power Systems,
+
+I am interested in your MARS Online Solar PCU.
+
+Please share the following details:
+
+- Available models (5KVA, 8KVA, 10KVA, 15KVA and 20KVA)
+- Latest pricing and discounts
+- Technical specifications
+- Solar panel configuration requirements
+- Battery configuration
+- Warranty details
+- Availability and delivery
+- Installation and service support
+
+Please help me select the suitable model for my requirements.
+
+Thank you.`;
+
+const enquiryLink = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(
+  enquiryMessage
+)}`;
+
 function DataTable({ rows }: { rows: string[][] }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
@@ -236,14 +260,7 @@ function ModelTable() {
 }
 
 export function MarsOnlineSolarPCUPage() {
-  const email = site.emails[0];
   const [imageFailed, setImageFailed] = useState(false);
-
-  const enquiryLink = `mailto:${email}?subject=${encodeURIComponent(
-    "Mars Online Solar PCU Enquiry"
-  )}&body=${encodeURIComponent(
-    "Hello,\n\nI am interested in Mars Online Solar PCU. Please share product details and pricing.\n\nThank you."
-  )}`;
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#F7F5F0] text-slate-800">
@@ -497,10 +514,12 @@ export function MarsOnlineSolarPCUPage() {
           </div>
           <a
             href={enquiryLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-[#E8D5A3] px-7 py-4 text-sm font-extrabold text-[#101D32] transition hover:bg-[#B88A3B] sm:w-auto"
           >
             <MessageCircle size={19} />
-            Enquire Now
+            Enquire on WhatsApp
             <ChevronRight size={18} />
           </a>
         </div>
@@ -508,4 +527,5 @@ export function MarsOnlineSolarPCUPage() {
     </main>
   );
 }
+
 export default MarsOnlineSolarPCUPage;

@@ -40,21 +40,28 @@ export default function ProductCategoryPage({
     products,
     applications,
 }: Props) {
+
     const enquiry = (product: string) => {
+        const phoneNumber = "919701803035";
+
         const message = `Hello Susheen Techno Power Systems,
 
 I am interested in your ${product}.
 
-Please share the product specifications, pricing and quotation details.
+Please share the following details:
+- Product specifications
+- Latest pricing and discounts
+- Availability
+- Warranty details
+- Quotation
 
 Thank you.`;
 
-        window.open(
-            `https://wa.me/?text=${encodeURIComponent(message)}`,
-            "_blank",
-            "noopener,noreferrer"
-        );
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
     };
+
 
     return (
         <main className="min-h-screen bg-[#F7F9FC]">

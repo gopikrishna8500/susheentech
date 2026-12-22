@@ -12,12 +12,42 @@ import {
   Building2,
   Wifi,
   HeartPulse,
+  MessageCircle,
 } from "lucide-react";
-
-import { site } from "@/lib/site";
 
 const brochureUrl =
   "https://lentoindia.com/storage/products/Lento%20zector%20series%20%281Kva%20~%203Kva%29_compressed.pdf?utm_source=chatgpt.com";
+
+const phoneNumber = "919701803035";
+
+const handleEnquiry = () => {
+  const message = `Hello Susheen Techno Power Systems,
+
+I am interested in the Lento Zector Series Online UPS (1 kVA - 3 kVA).
+
+Please share the following details:
+
+- Available models (Zector 901, 902 and 903)
+- Latest pricing and discounts
+- Technical specifications
+- Battery backup and configuration details
+- Warranty details
+- Availability and delivery
+- Quotation
+
+Application:
+Data Center / Healthcare / IT and Networking / Industrial
+
+Please contact me with the product details and quotation.
+
+Thank you.`;
+
+  const enquiryUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
+    message
+  )}`;
+
+  window.open(enquiryUrl, "_blank", "noopener,noreferrer");
+};
 
 const applications = [
   {
@@ -63,6 +93,7 @@ export default function LentoZector1To3KVA() {
     <main className="min-h-screen bg-white overflow-hidden">
 
       {/* HERO BANNER */}
+
       <section className="relative bg-[#101D32] overflow-hidden pt-[125px]">
         <div className="absolute inset-0 bg-gradient-to-r from-[#101D32] via-[#192B46] to-[#263C58]" />
 
@@ -109,11 +140,20 @@ export default function LentoZector1To3KVA() {
               </span>
             </div>
 
+            <button
+              onClick={handleEnquiry}
+              className="inline-flex items-center justify-center gap-3 mt-8 px-7 py-4 bg-[#B88A3B] text-white rounded-lg font-extrabold text-sm sm:text-base hover:bg-[#A4782E] hover:-translate-y-1 transition-all duration-300 shadow-lg"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Enquire on WhatsApp
+            </button>
+
           </div>
         </div>
       </section>
 
       {/* BREADCRUMB */}
+
       <div className="bg-[#F7F5F0] border-b border-gray-200">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-5">
 
@@ -146,11 +186,13 @@ export default function LentoZector1To3KVA() {
       </div>
 
       {/* PRODUCT DETAILS */}
+
       <section className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
 
         <div className="grid lg:grid-cols-[0.85fr_1.4fr] gap-8 lg:gap-14 items-start">
 
           {/* LEFT IMAGE AND BROCHURE */}
+
           <div className="lg:sticky lg:top-28 min-w-0">
 
             <div className="bg-white rounded-2xl border border-gray-200 shadow-[0_12px_40px_rgba(16,29,50,0.08)] p-4 sm:p-7">
@@ -212,6 +254,7 @@ export default function LentoZector1To3KVA() {
           </div>
 
           {/* RIGHT DESCRIPTION */}
+
           <div className="min-w-0">
 
             <div className="flex items-center gap-3 mb-5">
@@ -266,6 +309,7 @@ export default function LentoZector1To3KVA() {
             </div>
 
             {/* TECHNICAL SPECIFICATIONS */}
+
             <div className="mt-10">
 
               <div className="mb-5">
@@ -314,6 +358,7 @@ export default function LentoZector1To3KVA() {
             </div>
 
             {/* PRODUCT HIGHLIGHTS */}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-9">
 
               <div className="bg-[#F7F5F0] rounded-xl p-5 border border-gray-100 hover:border-[#B88A3B]/50 hover:shadow-md transition">
@@ -366,11 +411,21 @@ export default function LentoZector1To3KVA() {
 
             </div>
 
+            <button
+              onClick={handleEnquiry}
+              className="inline-flex items-center justify-center gap-3 mt-8 px-7 py-4 bg-[#101D32] text-white rounded-lg font-extrabold text-sm sm:text-base hover:bg-[#192B46] hover:-translate-y-1 transition-all duration-300"
+            >
+              <MessageCircle className="w-5 h-5 text-[#E8D5A3]" />
+              Enquire About Lento Zector
+              <ChevronRight className="w-5 h-5 text-[#E8D5A3]" />
+            </button>
+
           </div>
         </div>
       </section>
 
       {/* APPLICATIONS */}
+
       <section className="bg-[#F7F5F0] border-y border-gray-200">
 
         <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20">
@@ -432,6 +487,7 @@ export default function LentoZector1To3KVA() {
       </section>
 
       {/* ENQUIRY SECTION */}
+
       <section className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-14">
 
         <div className="relative overflow-hidden bg-[#101D32] rounded-2xl p-7 sm:p-10 lg:p-14 text-center">
@@ -459,13 +515,14 @@ export default function LentoZector1To3KVA() {
               Series 1–3 kVA enquiries and product information.
             </p>
 
-            <a
-              href={`mailto:${site.emails[0]}?subject=${encodeURIComponent("Lento Zector Series 1-3 kVA Enquiry")}`}
+            <button
+              onClick={handleEnquiry}
               className="inline-flex w-full sm:w-auto items-center justify-center gap-3 mt-7 px-7 sm:px-8 py-4 bg-[#B88A3B] text-white rounded-lg font-extrabold text-sm sm:text-base hover:bg-[#A4782E] hover:-translate-y-1 transition-all duration-300 shadow-lg"
             >
-              Enquire Now
+              <MessageCircle className="w-5 h-5" />
+              Enquire on WhatsApp
               <ChevronRight className="w-5 h-5" />
-            </a>
+            </button>
 
           </div>
         </div>

@@ -34,6 +34,12 @@ export function ContactPage() {
 
   const [error, setError] = useState("");
 
+  const whatsappNumber = site.whatsapp.replace(/\D/g, "");
+
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Hello Susheen Techno Power Systems, I would like to know more about your products and services."
+  )}`;
+
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -75,7 +81,10 @@ export function ContactPage() {
         if (emailError) {
           console.error("Contact email notification failed:", emailError);
         } else if (!emailResult?.success) {
-          console.error("Contact email notification was not successful:", emailResult);
+          console.error(
+            "Contact email notification was not successful:",
+            emailResult
+          );
         }
       } catch (emailErr) {
         console.error("Contact email notification error:", emailErr);
@@ -162,7 +171,7 @@ export function ContactPage() {
               <div className="flex flex-wrap gap-4 mt-9">
 
                 <a
-                  href={`https://wa.me/${site.whatsapp}`}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-3 px-7 py-4 rounded-lg bg-[#101D32] text-white font-semibold text-sm hover:bg-[#192B46] transition-all shadow-md"
@@ -173,7 +182,7 @@ export function ContactPage() {
                 </a>
 
                 <a
-                  href={`tel:${site.Mobile1}`}
+                  href={`tel:${site.Mobile1.replace(/\s/g, "")}`}
                   className="inline-flex items-center gap-3 px-7 py-4 rounded-lg bg-white border border-[#D9DDE4] text-[#101D32] font-semibold text-sm hover:border-[#B88A3B] transition-all"
                 >
                   <Phone className="w-4 h-4 text-[#B88A3B]" />
@@ -351,9 +360,56 @@ export function ContactPage() {
                       {c.label}
                     </p>
 
-                    <p className="text-sm mt-2 text-[#101D32] whitespace-pre-line leading-6 break-words">
-                      {c.value}
-                    </p>
+                    {c.label === "Call Us" ? (
+                      <div className="text-sm mt-2 text-[#101D32] leading-6">
+                        <p>
+                          Mobile 1:{" "}
+                          <a
+                            href={`tel:${site.Mobile1.replace(/\s/g, "")}`}
+                            className="hover:text-[#B88A3B] transition-colors"
+                          >
+                            {site.Mobile1}
+                          </a>
+                        </p>
+                        <p>
+                          Mobile 2:{" "}
+                          <a
+                            href={`tel:${site.Mobile2.replace(/\s/g, "")}`}
+                            className="hover:text-[#B88A3B] transition-colors"
+                          >
+                            {site.Mobile2}
+                          </a>
+                        </p>
+                      </div>
+                    ) : c.label === "Email Us" ? (
+                      <div className="text-sm mt-2 text-[#101D32] leading-6 break-words">
+                        {site.emails.map((email) => (
+                          <p key={email}>
+                            <a
+                              href={`mailto:${email}`}
+                              className="hover:text-[#B88A3B] transition-colors"
+                            >
+                              {email}
+                            </a>
+                          </p>
+                        ))}
+                      </div>
+                    ) : c.label === "Website" ? (
+                      <p className="text-sm mt-2 text-[#101D32] leading-6">
+                        <a
+                          href={`https://${site.website}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:text-[#B88A3B] transition-colors"
+                        >
+                          {c.value}
+                        </a>
+                      </p>
+                    ) : (
+                      <p className="text-sm mt-2 text-[#101D32] whitespace-pre-line leading-6 break-words">
+                        {c.value}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
@@ -361,7 +417,7 @@ export function ContactPage() {
             </div>
 
             <a
-              href={`https://wa.me/${site.whatsapp}`}
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-3 mt-5 py-4 px-5 rounded-xl bg-[#192B46] text-white font-semibold text-sm hover:bg-[#101D32] transition-all shadow-md"
@@ -543,7 +599,7 @@ export function ContactPage() {
           <div className="rounded-2xl overflow-hidden border border-[#E7E1D5] h-80 md:h-[440px] bg-white shadow-md">
             <iframe
               title="Susheen Techno Power Systems location map"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=78.49%2C17.43%2C78.55%2C17.49&layer=mapnik&marker=17.46,17.52"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=78.49%2C17.43%2C78.55%2C17.49&layer=mapnik&marker=78.52,17.46"
               className="w-full h-full"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -587,7 +643,7 @@ export function ContactPage() {
               <div className="flex flex-wrap items-center justify-center gap-4 mt-9">
 
                 <a
-                  href={`tel:${site.Mobile1}`}
+                  href={`tel:${site.Mobile1.replace(/\s/g, "")}`}
                   className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg bg-[#E8D5A3] text-[#101D32] font-bold hover:bg-white transition-all shadow-md"
                 >
                   <Phone className="w-5 h-5" />
@@ -595,7 +651,7 @@ export function ContactPage() {
                 </a>
 
                 <a
-                  href={`https://wa.me/${site.whatsapp}`}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg border border-[#E8D5A3]/50 text-[#E8D5A3] font-bold hover:bg-[#E8D5A3] hover:text-[#101D32] transition-all"

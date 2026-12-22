@@ -190,13 +190,21 @@ const features = [
 
 export default function SolarInvertersPage() {
     const handleQuote = (productName: string) => {
-        const message = `Hello Susheen Techno Power Systems, I am interested in ${productName}. Please share the quotation and technical details.`;
+        const phoneNumber = "919701803035"; // Replace with your WhatsApp number
 
-        window.open(
-            `https://wa.me/?text=${encodeURIComponent(message)}`,
-            "_blank",
-            "noopener,noreferrer"
-        );
+        const message = `Hello Susheen Techno Power Systems,
+
+I am interested in the following product:
+
+Product: ${productName}
+
+Please share the quotation, pricing, availability and technical details.
+
+Thank you.`;
+
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
     };
 
     return (

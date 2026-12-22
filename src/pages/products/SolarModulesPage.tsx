@@ -152,13 +152,21 @@ export default function SolarModulesPage() {
     const { navigate } = useRouter();
 
     const handleQuote = (productName: string) => {
-        const message = `Hello Susheen Techno Power Systems, I am interested in getting a quotation for ${productName}. Please share the pricing and technical details.`;
+        const phoneNumber = "919701803035";
 
-        window.open(
-            `https://wa.me/?text=${encodeURIComponent(message)}`,
-            "_blank",
-            "noopener,noreferrer"
-        );
+        const message = `Hello Susheen Techno Power Systems,
+
+I am interested in the following product:
+
+Product: ${productName}
+
+Please share the quotation, pricing, availability and technical details.
+
+Thank you.`;
+
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
     };
 
     const handleCalculator = () => {

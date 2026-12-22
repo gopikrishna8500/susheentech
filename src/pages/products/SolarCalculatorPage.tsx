@@ -121,34 +121,30 @@ export default function SolarCalculatorPage() {
             return;
         }
 
+        const phoneNumber = "919701803035";
+
         const message = [
             "Hello Susheen Techno Power Systems,",
             "",
             "I used your Solar Savings Calculator and would like a solar installation quotation.",
             "",
-            `Monthly electricity bill: ${formatCurrency(
-                Number(monthlyBill)
-            )}`,
+            `Monthly electricity bill: ${formatCurrency(Number(monthlyBill))}`,
             `Electricity unit cost: ₹${unitCost}/kWh`,
             `Recommended solar capacity: ${results.recommendedKW.toFixed(1)} kW`,
-            `Estimated monthly generation: ${Math.round(
-                results.monthlyGeneration
-            )} units`,
-            `Estimated monthly savings: ${formatCurrency(
-                results.monthlySavings
-            )}`,
-            `Estimated annual savings: ${formatCurrency(
-                results.annualSavings
-            )}`,
+            `Estimated monthly generation: ${Math.round(results.monthlyGeneration)} units`,
+            `Estimated monthly savings: ${formatCurrency(results.monthlySavings)}`,
+            `Estimated annual savings: ${formatCurrency(results.annualSavings)}`,
+            `Estimated system cost: ${formatCurrency(results.estimatedCost)}`,
+            `Estimated payback period: ${results.paybackYears.toFixed(1)} years`,
             "",
             "Please contact me with a detailed solar proposal.",
+            "",
+            "Thank you."
         ].join("\n");
 
-        window.open(
-            `https://wa.me/?text=${encodeURIComponent(message)}`,
-            "_blank",
-            "noopener,noreferrer"
-        );
+        const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
     };
 
     const resultCards = results

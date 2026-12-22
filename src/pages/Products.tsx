@@ -84,19 +84,15 @@ const PRODUCT_IMAGES = {
   amaron:
     "https://prasa-pl.com/wp-content/uploads/2022/06/HWS_product.png",
 
-  // SOLAR MODULES IMAGE
   solarModules:
     "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&auto=format&fit=crop&q=85",
 
-  // SOLAR INVERTER IMAGE
   solarInverter:
     "https://5.imimg.com/data5/SELLER/Default/2024/7/437401275/ZZ/ZS/VO/75301453/mars-online-solar-pcu-3ph-in-1ph-out-15-240-500x500.jpg",
 
-  // SERVO STABILIZER IMAGE
   servoStabilizer:
     "https://www.servokon.com/images/servo-voltage-stabilizer-single-phase-img.png",
 
-  // TRANSFORMER IMAGE
   transformer:
     "https://www.zbbtransformer.com/uploadfile/202504/10kVSG%28B%29-30~2500KVAseriesofnon-encapsulatedwindingenvironment-friendlydry-typetransformer.webp",
 };
@@ -447,7 +443,6 @@ function CategoryTile({
 
   return (
     <article className="group relative overflow-hidden rounded-2xl border border-[#101D32]/10 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#B88A3B]/50 hover:shadow-xl">
-      {/* PRODUCT IMAGE */}
       <div className="relative h-52 overflow-hidden bg-[#101D32]">
         {image && !imageFailed ? (
           <img
@@ -473,7 +468,6 @@ function CategoryTile({
         </div>
       </div>
 
-      {/* CATEGORY DETAILS */}
       <div className="relative p-5 sm:p-6">
         <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-[#B88A3B]/10 transition-transform duration-500 group-hover:scale-150" />
 
@@ -551,6 +545,18 @@ export function ProductsPage() {
 
   const [activeCategory, setActiveCategory] = useState("All");
 
+  // STPS WHATSAPP NUMBER
+  const WHATSAPP_NUMBER = "919701803035";
+
+  // OPEN WHATSAPP WITH PREFILLED MESSAGE
+  const openWhatsApp = (message: string) => {
+    const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      message
+    )}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  };
+
   const go = (url: string, external = false) => {
     if (external || url.startsWith("http")) {
       window.open(url, "_blank", "noopener,noreferrer");
@@ -625,9 +631,22 @@ export function ProductsPage() {
                 <ArrowRight className="h-4 w-4" />
               </button>
 
+              {/* WHATSAPP ENQUIRY BUTTON */}
               <button
                 type="button"
-                onClick={() => go("/contact")}
+                onClick={() =>
+                  openWhatsApp(
+                    [
+                      "Hello Susheen Techno Power Systems,",
+                      "",
+                      "I would like to know more about your products and power solutions.",
+                      "",
+                      "Please share the product details, pricing and available options.",
+                      "",
+                      "Thank you.",
+                    ].join("\n")
+                  )
+                }
                 className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#101D32]/15 bg-white px-5 py-3.5 text-sm font-extrabold text-[#101D32] transition-all duration-300 hover:border-[#B88A3B] hover:text-[#B88A3B] min-[420px]:w-auto sm:px-6 sm:py-4"
               >
                 Enquire Now
@@ -955,9 +974,22 @@ export function ProductsPage() {
             battery solution for your application.
           </p>
 
+          {/* WHATSAPP ENQUIRY BUTTON */}
           <button
             type="button"
-            onClick={() => go("/contact")}
+            onClick={() =>
+              openWhatsApp(
+                [
+                  "Hello Susheen Techno Power Systems,",
+                  "",
+                  "I am looking for a suitable power solution for my requirements.",
+                  "",
+                  "Please help me with product recommendations, pricing and quotations.",
+                  "",
+                  "Thank you.",
+                ].join("\n")
+              )
+            }
             className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-[#101D32] px-6 py-3.5 text-sm font-extrabold text-[#E8D5A3] transition-all duration-300 hover:-translate-y-1 hover:bg-[#B88A3B] min-[420px]:w-auto sm:mt-8 sm:px-7 sm:py-4"
           >
             Send An Enquiry

@@ -26,6 +26,27 @@ import { Reveal } from "@/lib/useReveal";
 export function ServicesPage() {
   const { navigate } = useRouter();
 
+  // WhatsApp enquiry handler
+  const handleWhatsAppEnquiry = (service: string) => {
+    const phoneNumber = "919701803035";
+
+    const message = [
+      "Hello Susheen Techno Power Systems,",
+      "",
+      "I am interested in your services.",
+      "",
+      `Service: ${service}`,
+      "",
+      "Please share the details, pricing, availability and quotation.",
+      "",
+      "Thank you.",
+    ].join("\n");
+
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  };
+
   const services = [
     {
       icon: Power,
@@ -601,7 +622,9 @@ export function ServicesPage() {
               <div className="flex flex-col min-[480px]:flex-row gap-3 sm:gap-4 mt-7 sm:mt-9">
 
                 <button
-                  onClick={() => navigate("/contact")}
+                  onClick={() =>
+                    handleWhatsAppEnquiry("General Power Solutions")
+                  }
                   className="group w-full min-[480px]:w-auto inline-flex items-center justify-center gap-3 px-5 sm:px-7 py-4 rounded-xl bg-[#101D32] text-white font-semibold text-sm shadow-lg hover:bg-[#192B46] hover:shadow-xl transition-all duration-300"
                 >
                   Discuss Your Requirements
@@ -903,7 +926,11 @@ export function ServicesPage() {
                 </p>
 
                 <button
-                  onClick={() => navigate("/contact")}
+                  onClick={() =>
+                    handleWhatsAppEnquiry(
+                      "Product Guidance and Technical Support"
+                    )
+                  }
                   className="group inline-flex items-center gap-3 mt-6 px-6 py-3.5 rounded-xl bg-[#101D32] text-white text-sm font-semibold hover:bg-[#192B46] transition-all duration-300"
                 >
                   Talk to Our Team
@@ -1084,7 +1111,9 @@ export function ServicesPage() {
               </p>
 
               <button
-                onClick={() => navigate("/contact")}
+                onClick={() =>
+                  handleWhatsAppEnquiry("Service Enquiry and Quotation")
+                }
                 className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 mt-7 sm:mt-9 px-7 sm:px-9 py-4 rounded-xl bg-[#E8D5A3] text-[#101D32] font-bold hover:bg-white transition-all duration-300 shadow-xl hover:shadow-[#E8D5A3]/10 hover:-translate-y-1"
               >
                 Request a Quote

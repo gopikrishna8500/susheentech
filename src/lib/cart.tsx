@@ -1,9 +1,21 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+
 import type { CartItem, Product } from "./supabase";
 
 type CartContextType = {
   items: CartItem[];
-  addToCart: (product: Product, capacityOption: string, quantity?: number) => void;
+  addToCart: (
+    product: Product,
+    capacityOption: string,
+    quantity?: number
+  ) => void;
   removeItem: (index: number) => void;
   updateQuantity: (index: number, qty: number) => void;
   updateCapacity: (index: number, capacity: string) => void;
@@ -12,6 +24,8 @@ type CartContextType = {
   isOpen: boolean;
   setOpen: (open: boolean) => void;
 };
+
+const STORAGE_KEY = "stps-shopping-cart";
 
 const CartContext = createContext<CartContextType>({
   items: [],
@@ -25,45 +39,153 @@ const CartContext = createContext<CartContextType>({
   setOpen: () => {},
 });
 
-export function CartProvider({ children }: { children: ReactNode }) {
+export function CartProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setOpen] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
-  const addToCart = (product: Product, capacityOption: string, quantity = 1) => {
+  // Restore cart items when the application loads.
+  useEffect(() => {
+    try {
+      const savedCart = localStorage.getItem(STORAGE_KEY);
+
+      if (savedCart) {
+        const parsedCart = JSON.parse(savedCart);
+
+        if (Array.isArray(parsedCart)) {
+          const validItems = parsedCart.filter(
+            (item): item is CartItem =>
+              item &&
+              typeof item === "object" &&
+              item.product &&
+              typeof item.product.id === "string" &&
+              typeof item.capacityOption === "string" &&
+              Number.isFinite(item.quantity) &&
+              item.quantity >= 1
+          );
+
+          setItems(validItems);
+        }
+      }
+    } catch (error) {
+      console.error("Unable to restore shopping cart:", error);
+      localStorage.removeItem(STORAGE_KEY);
+    } finally {
+      setIsLoaded(true);
+    }
+  }, []);
+
+  // Save cart changes to localStorage.
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch (error) {
+      console.error("Unable to save shopping cart:", error);
+    }
+  }, [items, isLoaded]);
+
+  const addToCart = (
+    product: Product,
+    capacityOption: string,
+    quantity = 1
+  ) => {
+    const safeQuantity = Math.max(
+      1,
+      Math.floor(Number(quantity) || 1)
+    );
+
     setItems((prev) => {
-      const existing = prev.findIndex(
-        (i) => i.product.id === product.id && i.capacityOption === capacityOption
+      const existingIndex = prev.findIndex(
+        (item) =>
+          item.product.id === product.id &&
+          item.capacityOption === capacityOption
       );
-      if (existing >= 0) {
-        return prev.map((i, idx) =>
-          idx === existing ? { ...i, quantity: i.quantity + quantity } : i
+
+      if (existingIndex >= 0) {
+        return prev.map((item, index) =>
+          index === existingIndex
+            ? {
+                ...item,
+                product,
+                quantity: item.quantity + safeQuantity,
+              }
+            : item
         );
       }
-      return [...prev, { product, capacityOption, quantity }];
+
+      return [
+        ...prev,
+        {
+          product,
+          capacityOption,
+          quantity: safeQuantity,
+        },
+      ];
     });
+
     setOpen(true);
   };
 
-  const removeItem = (index: number) =>
-    setItems((prev) => prev.filter((_, i) => i !== index));
-
-  const updateQuantity = (index: number, qty: number) =>
+  const removeItem = (index: number) => {
     setItems((prev) =>
-      prev.map((i, idx) => (idx === index ? { ...i, quantity: Math.max(1, qty) } : i))
+      prev.filter((_, itemIndex) => itemIndex !== index)
+    );
+  };
+
+  const updateQuantity = (index: number, qty: number) => {
+    const safeQuantity = Math.max(
+      1,
+      Math.floor(Number(qty) || 1)
     );
 
-  const updateCapacity = (index: number, capacity: string) =>
     setItems((prev) =>
-      prev.map((i, idx) => (idx === index ? { ...i, capacityOption: capacity } : i))
+      prev.map((item, itemIndex) =>
+        itemIndex === index
+          ? { ...item, quantity: safeQuantity }
+          : item
+      )
     );
+  };
 
-  const clearCart = () => setItems([]);
+  const updateCapacity = (index: number, capacity: string) => {
+    setItems((prev) =>
+      prev.map((item, itemIndex) =>
+        itemIndex === index
+          ? { ...item, capacityOption: capacity }
+          : item
+      )
+    );
+  };
 
-  const totalQuantity = items.reduce((sum, i) => sum + i.quantity, 0);
+  const clearCart = () => {
+    setItems([]);
+    localStorage.removeItem(STORAGE_KEY);
+  };
+
+  const totalQuantity = items.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
 
   return (
     <CartContext.Provider
-      value={{ items, addToCart, removeItem, updateQuantity, updateCapacity, clearCart, totalQuantity, isOpen, setOpen }}
+      value={{
+        items,
+        addToCart,
+        removeItem,
+        updateQuantity,
+        updateCapacity,
+        clearCart,
+        totalQuantity,
+        isOpen,
+        setOpen,
+      }}
     >
       {children}
     </CartContext.Provider>
