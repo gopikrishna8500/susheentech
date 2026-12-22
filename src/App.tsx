@@ -29,6 +29,15 @@ import LentoZector1To3KVA from "@/pages/products/LentoZector1To3KVA";
 import LentoRector10To120KVA from "@/pages/products/LentoRector10To120KVA";
 import LentoZector6To10KVA from "@/pages/products/LentoZector6To10KVA";
 
+
+import SolarModulesPage from "./pages/products/SolarModulesPage";
+import SolarInvertersPage from "./pages/products/SolarInvertersPage";
+import SolarCalculatorPage from "./pages/products/SolarCalculatorPage";
+
+import ServoStabilizersPage from "@/pages/products/ServoStabilizersPage";
+import TransformersPage from "@/pages/products/TransformersPage";
+
+
 function Routes() {
   const { path } = useRouter();
   const clean = path.split("?")[0];
@@ -75,6 +84,27 @@ if (clean === "/products/lento-rector-10-120kva") {
 if (clean === "/products/lento-zector-6-10kva") {
   return <LentoZector6To10KVA />;
 }
+  // NEW SOLAR PAGES
+  if (clean === "/products/solar-modules") {
+    return <SolarModulesPage />;
+  }
+
+  if (clean === "/products/solar-inverters") {
+    return <SolarInvertersPage />;
+  }
+
+  if (clean === "/solar-calculator") {
+    return <SolarCalculatorPage />;
+  }
+
+  if (clean === "/products/servo-stabilizers") {
+  return <ServoStabilizersPage />;
+}
+
+if (clean === "/products/transformers") {
+  return <TransformersPage />;
+}
+
   // GENERAL PRODUCT DETAILS
   if (clean.startsWith("/products/")) {
     return <ProductDetailPage slug={clean.split("/")[2]} />;

@@ -11,6 +11,7 @@ import {
   BatteryCharging,
   Zap,
   Sun,
+  Settings,
   ShieldCheck,
 } from "lucide-react";
 
@@ -157,13 +158,13 @@ const categoryItems: {
   label: string;
   icon: typeof Zap;
 }[] = [
-  { id: "onlineUPS", label: "1.1 Numax Online UPS", icon: Zap },
-  { id: "lento", label: "1.2 Lento UPS", icon: Zap },
-  { id: "solarPCU", label: "1.3 UTL Online Solar PCU", icon: Sun },
-  { id: "batteries", label: "2. Batteries", icon: BatteryCharging },
-  { id: "solar", label: "3. Solar", icon: Sun },
-  { id: "stabilizer", label: "4. Stabilizer", icon: ShieldCheck },
-];
+    { id: "onlineUPS", label: "1.1 Numax Online UPS", icon: Zap },
+    { id: "lento", label: "1.2 Lento UPS", icon: Zap },
+    { id: "solarPCU", label: "1.3 UTL Online Solar PCU", icon: Sun },
+    { id: "batteries", label: "2. Batteries", icon: BatteryCharging },
+    { id: "solar", label: "3. Solar", icon: Sun },
+    { id: "stabilizer", label: "4. Stabilizer", icon: ShieldCheck },
+  ];
 
 // ============================================
 // NAVBAR COMPONENT
@@ -245,11 +246,10 @@ export function Navbar() {
       <button
         type="button"
         onClick={() => selectCategory(category)}
-        className={`group flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 ${
-          active
-            ? "bg-[#B88A3B] text-white shadow-lg"
-            : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
-        }`}
+        className={`group flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3.5 text-left transition-all duration-200 ${active
+          ? "bg-[#B88A3B] text-white shadow-lg"
+          : "text-white/80 hover:bg-white/10 hover:text-[#E8D5A3]"
+          }`}
       >
         <span className="flex min-w-0 items-center gap-3">
           <Icon className="h-5 w-5 shrink-0" />
@@ -257,9 +257,8 @@ export function Navbar() {
         </span>
 
         <ChevronRight
-          className={`h-4 w-4 shrink-0 transition-transform ${
-            active ? "translate-x-1" : "group-hover:translate-x-1"
-          }`}
+          className={`h-4 w-4 shrink-0 transition-transform ${active ? "translate-x-1" : "group-hover:translate-x-1"
+            }`}
         />
       </button>
     );
@@ -271,11 +270,10 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-white/95 shadow-[0_8px_30px_rgba(16,29,50,0.12)] backdrop-blur-xl"
-          : "bg-white shadow-[0_3px_15px_rgba(16,29,50,0.05)]"
-      }`}
+      className={`fixed left-0 right-0 top-0 z-50 w-full transition-all duration-300 ${scrolled
+        ? "bg-white/95 shadow-[0_8px_30px_rgba(16,29,50,0.12)] backdrop-blur-xl"
+        : "bg-white shadow-[0_3px_15px_rgba(16,29,50,0.05)]"
+        }`}
     >
       {/* ========================================
           TOP CONTACT BAR
@@ -349,19 +347,21 @@ export function Navbar() {
             />
           </span>
 
-          <span className="flex min-w-0 flex-col items-start justify-center leading-tight">
-            <span className="text-[14px] font-extrabold tracking-tight text-[#ee0707] sm:text-lg lg:text-[22px]">
+
+          <span className="flex min-w-0 flex-col items-start justify-center leading-none">
+            <span className="whitespace-nowrap text-[15px] font-black tracking-tight text-[#D90000] drop-shadow-[0_1px_1px_rgba(217,0,0,0.12)] sm:text-[20px] lg:text-[25px]">
               Susheen Techno
             </span>
 
-            <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.13em] text-[#ee0707] sm:text-[11px] sm:tracking-[0.20em] lg:text-xs">
+            <span className="mt-1.5 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#B00000] sm:text-[12px] sm:tracking-[0.22em] lg:text-[13px]">
               Power Systems
             </span>
 
-            <span className="mt-1.5 hidden text-[9px] font-semibold uppercase tracking-[0.12em] text-[#192B46]/65 sm:block lg:text-[10px] lg:tracking-[0.17em]">
+            <span className="mt-2 hidden text-[9px] font-bold uppercase tracking-[0.15em] text-[#101D32]/75 sm:block lg:text-[10px]">
               House of Power Devices
             </span>
           </span>
+
         </button>
 
         {/* ========================================
@@ -382,30 +382,27 @@ export function Navbar() {
                     type="button"
                     onClick={() => go("/products")}
                     onFocus={() => setDesktopProductsOpen(true)}
-                    className={`flex items-center gap-1 px-3 py-4 text-sm font-bold tracking-wide transition-colors xl:px-4 ${
-                      isProductPage || isBatteryActive
-                        ? "text-[#B88A3B]"
-                        : "text-[#192B46] hover:text-[#B88A3B]"
-                    }`}
+                    className={`flex items-center gap-1 px-3 py-4 text-sm font-bold tracking-wide transition-colors xl:px-4 ${isProductPage || isBatteryActive
+                      ? "text-[#B88A3B]"
+                      : "text-[#192B46] hover:text-[#B88A3B]"
+                      }`}
                     aria-expanded={desktopProductsOpen}
                   >
                     {link.label}
 
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform duration-300 ${
-                        desktopProductsOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 transition-transform duration-300 ${desktopProductsOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
                   {/* DESKTOP MEGA MENU */}
 
                   <div
-                    className={`absolute left-1/2 top-full z-50 w-[min(1080px,calc(100vw-32px))] -translate-x-1/2 pt-3 transition-all duration-200 ${
-                      desktopProductsOpen
-                        ? "visible translate-y-0 opacity-100"
-                        : "invisible -translate-y-2 opacity-0"
-                    }`}
+                    className={`absolute left-1/2 top-full z-50 w-[min(1080px,calc(100vw-32px))] -translate-x-1/2 pt-3 transition-all duration-200 ${desktopProductsOpen
+                      ? "visible translate-y-0 opacity-100"
+                      : "invisible -translate-y-2 opacity-0"
+                      }`}
                   >
                     <div className="overflow-hidden rounded-2xl border border-[#B88A3B]/25 bg-white shadow-[0_20px_60px_rgba(16,29,50,0.18)]">
 
@@ -678,51 +675,125 @@ export function Navbar() {
                           {/* SOLAR */}
 
                           {activeProductCategory === "solar" && (
-                            <div className="py-10 text-center">
-                              <Sun className="mx-auto mb-4 h-12 w-12 text-[#B88A3B]" />
+                            <div>
+                              <div className="mb-6 flex items-center justify-between border-b border-[#B88A3B]/30 pb-5">
+                                <div>
+                                  <h3 className="text-xl font-extrabold text-[#101D32]">
+                                    Solar Energy Solutions
+                                  </h3>
+                                  <p className="mt-1 text-sm text-gray-500">
+                                    Explore our complete range of solar products and solutions.
+                                  </p>
+                                </div>
 
-                              <h3 className="text-xl font-extrabold text-[#101D32]">
-                                Solar Solutions
-                              </h3>
+                                <Sun className="h-10 w-10 text-[#B88A3B]" />
+                              </div>
 
-                              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-gray-500">
-                                Explore solar power products and solutions
-                                from Susheen Techno Power Systems.
-                              </p>
+                              <div className="grid grid-cols-1 gap-4">
+                                {/* SOLAR MODULES */}
+                                <button
+                                  type="button"
+                                  onClick={() => go("/products/solar-modules")}
+                                  className="group flex items-center gap-4 rounded-xl border border-[#101D32]/10 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#B88A3B] hover:bg-[#B88A3B]/[0.04] hover:shadow-lg"
+                                >
+                                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#101D32] text-[#E8D5A3] transition-colors group-hover:bg-[#B88A3B]">
+                                    <Sun className="h-6 w-6" />
+                                  </span>
 
-                              <button
-                                type="button"
-                                onClick={() => go("/products")}
-                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#101D32] px-5 py-3 text-sm font-bold text-[#E8D5A3] transition-all hover:bg-[#B88A3B] hover:text-white"
-                              >
-                                Explore Products
-                                <ArrowRight className="h-4 w-4" />
-                              </button>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-base font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                      1. Solar Modules
+                                    </span>
+                                    <span className="mt-1 block text-xs leading-5 text-gray-500">
+                                      Explore high-efficiency solar panels from leading manufacturers.
+                                    </span>
+                                  </span>
+
+                                  <ChevronRight className="h-5 w-5 shrink-0 text-[#B88A3B] transition-transform group-hover:translate-x-1" />
+                                </button>
+
+                                {/* SOLAR INVERTERS */}
+                                <button
+                                  type="button"
+                                  onClick={() => go("/products/solar-inverters")}
+                                  className="group flex items-center gap-4 rounded-xl border border-[#101D32]/10 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#B88A3B] hover:bg-[#B88A3B]/[0.04] hover:shadow-lg"
+                                >
+                                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#101D32] text-[#E8D5A3] transition-colors group-hover:bg-[#B88A3B]">
+                                    <Zap className="h-6 w-6" />
+                                  </span>
+
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-base font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                      2. Solar Inverters
+                                    </span>
+                                    <span className="mt-1 block text-xs leading-5 text-gray-500">
+                                      Discover grid-tie, hybrid and off-grid solar inverter solutions.
+                                    </span>
+                                  </span>
+
+                                  <ChevronRight className="h-5 w-5 shrink-0 text-[#B88A3B] transition-transform group-hover:translate-x-1" />
+                                </button>
+
+                                {/* SOLAR CALCULATOR */}
+                                <button
+                                  type="button"
+                                  onClick={() => go("/solar-calculator")}
+                                  className="group flex items-center gap-4 rounded-xl border border-[#101D32]/10 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#B88A3B] hover:bg-[#B88A3B]/[0.04] hover:shadow-lg"
+                                >
+                                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#101D32] text-[#E8D5A3] transition-colors group-hover:bg-[#B88A3B]">
+                                    <ShieldCheck className="h-6 w-6" />
+                                  </span>
+
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-base font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                      3. Solar Calculation
+                                    </span>
+                                    <span className="mt-1 block text-xs leading-5 text-gray-500">
+                                      Calculate your estimated solar savings using your electricity bill.
+                                    </span>
+                                  </span>
+
+                                  <ChevronRight className="h-5 w-5 shrink-0 text-[#B88A3B] transition-transform group-hover:translate-x-1" />
+                                </button>
+                              </div>
                             </div>
                           )}
-
-                          {/* STABILIZER */}
-
                           {activeProductCategory === "stabilizer" && (
-                            <div className="py-10 text-center">
-                              <ShieldCheck className="mx-auto mb-4 h-12 w-12 text-[#B88A3B]" />
-
-                              <h3 className="text-xl font-extrabold text-[#101D32]">
-                                Voltage Stabilizers
-                              </h3>
-
-                              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-gray-500">
-                                Explore voltage stabilizer products and
-                                solutions from Susheen Techno Power Systems.
-                              </p>
+                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                              <button
+                                onClick={() => go("/products/servo-stabilizers")}
+                                className="group rounded-2xl border border-gray-200 bg-white p-6 text-left transition hover:-translate-y-1 hover:border-[#D5A64B] hover:shadow-xl"
+                              >
+                                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#101D32] text-[#D5A64B]">
+                                  <Settings size={24} />
+                                </div>
+                                <h3 className="text-lg font-bold text-[#101D32]">
+                                  Servo Stabilizers
+                                </h3>
+                                <p className="mt-2 text-sm leading-6 text-gray-500">
+                                  Residential, air-cooled, oil-cooled and single-phase stabilizer solutions.
+                                </p>
+                                <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#B88A3B]">
+                                  Explore Products <ArrowRight size={16} />
+                                </span>
+                              </button>
 
                               <button
-                                type="button"
-                                onClick={() => go("/products")}
-                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#101D32] px-5 py-3 text-sm font-bold text-[#E8D5A3] transition-all hover:bg-[#B88A3B] hover:text-white"
+                                onClick={() => go("/products/transformers")}
+                                className="group rounded-2xl border border-gray-200 bg-white p-6 text-left transition hover:-translate-y-1 hover:border-[#D5A64B] hover:shadow-xl"
                               >
-                                Explore Products
-                                <ArrowRight className="h-4 w-4" />
+                                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#101D32] text-[#D5A64B]">
+                                  <Zap size={24} />
+                                </div>
+                                <h3 className="text-lg font-bold text-[#101D32]">
+                                  Transformers
+                                </h3>
+                                <p className="mt-2 text-sm leading-6 text-gray-500">
+                                  Isolation transformers, control transformers and power conditioners.
+                                </p>
+                                <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#B88A3B]">
+                                  Explore Products <ArrowRight size={16} />
+                                </span>
                               </button>
                             </div>
                           )}
@@ -762,18 +833,16 @@ export function Navbar() {
                 type="button"
                 key={link.path}
                 onClick={() => go(link.path)}
-                className={`relative px-3 py-4 text-[13px] font-bold tracking-wide transition-colors duration-200 xl:px-4 xl:text-sm ${
-                  isActive(link.path)
-                    ? "text-[#B88A3B]"
-                    : "text-[#192B46] hover:text-[#B88A3B]"
-                }`}
+                className={`relative px-3 py-4 text-[13px] font-bold tracking-wide transition-colors duration-200 xl:px-4 xl:text-sm ${isActive(link.path)
+                  ? "text-[#B88A3B]"
+                  : "text-[#192B46] hover:text-[#B88A3B]"
+                  }`}
               >
                 {link.label}
 
                 <span
-                  className={`absolute bottom-2 left-4 right-4 h-[2px] origin-left rounded-full bg-[#B88A3B] transition-transform duration-300 ${
-                    isActive(link.path) ? "scale-x-100" : "scale-x-0"
-                  }`}
+                  className={`absolute bottom-2 left-4 right-4 h-[2px] origin-left rounded-full bg-[#B88A3B] transition-transform duration-300 ${isActive(link.path) ? "scale-x-100" : "scale-x-0"
+                    }`}
                 />
               </button>
             );
@@ -821,11 +890,10 @@ export function Navbar() {
       ======================================== */}
 
       <div
-        className={`overflow-y-auto border-t border-[#B88A3B]/20 bg-white transition-all duration-300 lg:hidden ${
-          menuOpen
-            ? "visible max-h-[calc(100dvh-76px)] opacity-100 shadow-xl sm:max-h-[calc(100dvh-82px)]"
-            : "invisible max-h-0 opacity-0"
-        }`}
+        className={`overflow-y-auto border-t border-[#B88A3B]/20 bg-white transition-all duration-300 lg:hidden ${menuOpen
+          ? "visible max-h-[calc(100dvh-76px)] opacity-100 shadow-xl sm:max-h-[calc(100dvh-82px)]"
+          : "invisible max-h-0 opacity-0"
+          }`}
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6 sm:py-5">
 
@@ -840,19 +908,17 @@ export function Navbar() {
                     onClick={() =>
                       setMobileProductsOpen((previous) => !previous)
                     }
-                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-extrabold transition-all ${
-                      mobileProductsOpen || isProductPage
-                        ? "bg-[#101D32]/[0.06] text-[#B88A3B]"
-                        : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
-                    }`}
+                    className={`flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-extrabold transition-all ${mobileProductsOpen || isProductPage
+                      ? "bg-[#101D32]/[0.06] text-[#B88A3B]"
+                      : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
+                      }`}
                     aria-expanded={mobileProductsOpen}
                   >
                     Products
 
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${
-                        mobileProductsOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 transition-transform ${mobileProductsOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -965,11 +1031,10 @@ export function Navbar() {
                                   }
                                 >
                                   <ChevronDown
-                                    className={`h-4 w-4 transition-transform ${
-                                      mobileSolarOpen === product.label
-                                        ? "rotate-180"
-                                        : ""
-                                    }`}
+                                    className={`h-4 w-4 transition-transform ${mobileSolarOpen === product.label
+                                      ? "rotate-180"
+                                      : ""
+                                      }`}
                                   />
                                 </button>
                               </div>
@@ -1053,28 +1118,81 @@ export function Navbar() {
                       <div>
                         <div className="mb-3 flex items-center gap-2 px-3">
                           <Sun className="h-4 w-4 text-[#B88A3B]" />
+
                           <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#192B46]">
                             3. Solar
                           </h3>
                         </div>
 
-                        <div className="rounded-xl border border-[#101D32]/10 p-4">
-                          <p className="text-sm font-bold text-[#192B46]">
-                            Solar Solutions
-                          </p>
-                          <p className="mt-1 text-xs leading-5 text-gray-500">
-                            Solar power products and solutions.
-                          </p>
+                        <div className="space-y-2">
+                          {/* SOLAR MODULES */}
                           <button
                             type="button"
-                            onClick={() => go("/products")}
-                            className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#B88A3B]"
+                            onClick={() => go("/products/solar-modules")}
+                            className="group flex w-full items-center gap-3 rounded-xl border border-[#101D32]/10 p-4 text-left transition-all hover:border-[#B88A3B]/50 hover:bg-[#101D32]/[0.04]"
                           >
-                            Explore Products
-                            <ArrowRight className="h-4 w-4" />
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#101D32] text-[#E8D5A3]">
+                              <Sun className="h-5 w-5" />
+                            </span>
+
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                1. Solar Modules
+                              </span>
+                              <span className="mt-1 block text-xs text-gray-500">
+                                High-efficiency solar panels
+                              </span>
+                            </span>
+
+                            <ChevronRight className="h-4 w-4 text-[#B88A3B]" />
+                          </button>
+
+                          {/* SOLAR INVERTERS */}
+                          <button
+                            type="button"
+                            onClick={() => go("/products/solar-inverters")}
+                            className="group flex w-full items-center gap-3 rounded-xl border border-[#101D32]/10 p-4 text-left transition-all hover:border-[#B88A3B]/50 hover:bg-[#101D32]/[0.04]"
+                          >
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#101D32] text-[#E8D5A3]">
+                              <Zap className="h-5 w-5" />
+                            </span>
+
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                2. Solar Inverters
+                              </span>
+                              <span className="mt-1 block text-xs text-gray-500">
+                                Grid-tie, hybrid and off-grid inverters
+                              </span>
+                            </span>
+
+                            <ChevronRight className="h-4 w-4 text-[#B88A3B]" />
+                          </button>
+
+                          {/* SOLAR CALCULATION */}
+                          <button
+                            type="button"
+                            onClick={() => go("/solar-calculator")}
+                            className="group flex w-full items-center gap-3 rounded-xl border border-[#101D32]/10 p-4 text-left transition-all hover:border-[#B88A3B]/50 hover:bg-[#101D32]/[0.04]"
+                          >
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#101D32] text-[#E8D5A3]">
+                              <ShieldCheck className="h-5 w-5" />
+                            </span>
+
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                3. Solar Calculation
+                              </span>
+                              <span className="mt-1 block text-xs text-gray-500">
+                                Estimate your solar savings
+                              </span>
+                            </span>
+
+                            <ChevronRight className="h-4 w-4 text-[#B88A3B]" />
                           </button>
                         </div>
                       </div>
+
 
                       {/* 4. STABILIZER */}
 
@@ -1082,27 +1200,59 @@ export function Navbar() {
                         <div className="mb-3 flex items-center gap-2 px-3">
                           <ShieldCheck className="h-4 w-4 text-[#B88A3B]" />
                           <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#192B46]">
-                            4. Stabilizer
+                            4. Stabilizer & Transformers
                           </h3>
                         </div>
 
-                        <div className="rounded-xl border border-[#101D32]/10 p-4">
-                          <p className="text-sm font-bold text-[#192B46]">
-                            Voltage Stabilizers
-                          </p>
-                          <p className="mt-1 text-xs leading-5 text-gray-500">
-                            Voltage stabilizer products and solutions.
-                          </p>
+                        <div className="space-y-2">
+
+                          {/* SERVO STABILIZERS */}
                           <button
                             type="button"
-                            onClick={() => go("/products")}
-                            className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-[#B88A3B]"
+                            onClick={() => go("/products/servo-stabilizers")}
+                            className="group flex w-full items-center gap-3 rounded-xl border border-[#101D32]/10 p-4 text-left transition-all hover:border-[#B88A3B]/50 hover:bg-[#101D32]/[0.04]"
                           >
-                            Explore Products
-                            <ArrowRight className="h-4 w-4" />
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#101D32] text-[#E8D5A3]">
+                              <Settings className="h-5 w-5" />
+                            </span>
+
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                Servo Stabilizers
+                              </span>
+                              <span className="mt-1 block text-xs text-gray-500">
+                                Residential, air-cooled and oil-cooled stabilizers
+                              </span>
+                            </span>
+
+                            <ChevronRight className="h-4 w-4 shrink-0 text-[#B88A3B]" />
                           </button>
+
+                          {/* TRANSFORMERS */}
+                          <button
+                            type="button"
+                            onClick={() => go("/products/transformers")}
+                            className="group flex w-full items-center gap-3 rounded-xl border border-[#101D32]/10 p-4 text-left transition-all hover:border-[#B88A3B]/50 hover:bg-[#101D32]/[0.04]"
+                          >
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#101D32] text-[#E8D5A3]">
+                              <Zap className="h-5 w-5" />
+                            </span>
+
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-extrabold text-[#192B46] group-hover:text-[#B88A3B]">
+                                Transformers
+                              </span>
+                              <span className="mt-1 block text-xs text-gray-500">
+                                Isolation, control and power transformers
+                              </span>
+                            </span>
+
+                            <ChevronRight className="h-4 w-4 shrink-0 text-[#B88A3B]" />
+                          </button>
+
                         </div>
                       </div>
+
                     </div>
                   )}
                 </div>
@@ -1114,11 +1264,10 @@ export function Navbar() {
                 type="button"
                 key={link.path}
                 onClick={() => go(link.path)}
-                className={`rounded-xl px-4 py-3.5 text-left text-sm font-bold transition-all ${
-                  isActive(link.path)
-                    ? "border-l-[3px] border-[#B88A3B] bg-[#101D32]/[0.06] text-[#B88A3B]"
-                    : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
-                }`}
+                className={`rounded-xl px-4 py-3.5 text-left text-sm font-bold transition-all ${isActive(link.path)
+                  ? "border-l-[3px] border-[#B88A3B] bg-[#101D32]/[0.06] text-[#B88A3B]"
+                  : "text-[#192B46] hover:bg-[#101D32]/[0.04]"
+                  }`}
               >
                 {link.label}
               </button>
